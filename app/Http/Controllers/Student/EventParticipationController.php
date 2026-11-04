@@ -17,10 +17,14 @@ class EventParticipationController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Event::with(['categories', 'pointsCategory'])
+        $student = Auth::user()->studentProfile;
+        $institution = $student ? $student->institution : null;
+
+        $query = Event::with(['categories', 'pointsCategory', 'streams'])
+            ->forInstitution($institution)
             ->orderBy('date', 'asc');
 
-        // 🔹 Apply filters if selected
+        // Ã°Å¸â€Â¹ Apply filters if selected
         if ($request->filled('category_id')) {
             $query->whereHas('categories', function($q) use ($request) {
                 $q->whereIn('categories.id', (array)$request->category_id);
@@ -60,6 +64,11 @@ class EventParticipationController extends Controller
     public function show(Event $event)
     {
         $student = Auth::user()->studentProfile;
+        $institution = $student ? $student->institution : null;
+
+        if (!$event->isAccessibleByInstitution($institution)) {
+            abort(403, 'This event is not available for your institution stream.');
+        }
 
         $isRegistered = EventParticipant::where('event_id', $event->id)
             ->where('student_id', $student->id)
@@ -76,6 +85,11 @@ class EventParticipationController extends Controller
     public function register(Event $event)
     {
         $student = Auth::user()->studentProfile;
+        $institution = $student ? $student->institution : null;
+
+        if (!$event->isAccessibleByInstitution($institution)) {
+            return redirect()->back()->with('error', 'This event is not available for your institution stream.');
+        }
 
         if (!$event->isModeRegistrationOpen()) {
             $modeLabel = $event->event_mode === 'stage' ? 'stage' : 'non-stage';
@@ -103,7 +117,7 @@ class EventParticipationController extends Controller
             'event_id' => $event->id,
             'student_id' => $student->id,
             'institution_id' => $student->institution_id,
-            'category_id' => $student->category_id, // ✅ store student category
+            'category_id' => $student->category_id, // Ã¢Å“â€¦ store student category
         ]);
 
         return redirect()->back()->with('success', 'You have successfully registered for this event!');
@@ -147,7 +161,7 @@ class EventParticipationController extends Controller
                 }
             });
 
-        // 🔹 Filter by participant status (registered, attended, absent, disqualified)
+        // Ã°Å¸â€Â¹ Filter by participant status (registered, attended, absent, disqualified)
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
@@ -175,14 +189,18 @@ class EventParticipationController extends Controller
     public function printAll()
     {
         // Load all events with their relationships
+        $student = Auth::user()->studentProfile;
+        $institution = $student ? $student->institution : null;
+
         $events = Event::with([
             'categories',
             'venues',
             'rules',
             'eligibilities',
             'judges',
-            'pointsCategory'
-        ])->orderBy('date', 'asc')->get();
+            'pointsCategory',
+            'streams'
+        ])->forInstitution($institution)->orderBy('date', 'asc')->get();
 
         // Return the print view
         return view('student.events.print-all', compact('events'));

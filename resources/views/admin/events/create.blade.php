@@ -88,6 +88,18 @@
                 </div>
             </div>
 
+            <div class="mb-3">
+                <label class="form-label">Streams (optional)</label>
+                <select name="stream_ids[]" class="form-select" multiple size="4">
+                    @foreach($streams as $stream)
+                        <option value="{{ $stream->id }}" {{ (is_array(old('stream_ids')) && in_array($stream->id, old('stream_ids'))) ? 'selected' : '' }}>
+                            {{ $stream->name }}
+                        </option>
+                    @endforeach
+                </select>
+                <small class="text-muted">Hold Ctrl (Windows) / Cmd (Mac) to select multiple streams. Leave unselected for all streams.</small>
+            </div>
+
             <hr>
             <!-- Rules -->
             <h5>Rules</h5>

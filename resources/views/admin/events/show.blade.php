@@ -46,19 +46,19 @@
             </div>
         @endif
         <br>
-        <p><strong>Category:</strong> {{ $event->pointsCategory->point_category ?? '—' }}</p>
+        <p><strong>Category:</strong> {{ $event->pointsCategory->point_category ?? '-' }}</p>
         <p><strong>Section:</strong> @if($event->categories->count())
                             {{ $event->categories->pluck('name')->join(', ') }}
                         @else
-                            —
+                            -
                         @endif</p>
-        <p><strong>Date:</strong> {{ $event->date ? $event->date->format('d M Y') : '—' }}</p>
-        <p><strong>Time:</strong> {{ $event->time ? \Carbon\Carbon::parse($event->time)->format('h:i A') : '—' }}</p>
+        <p><strong>Date:</strong> {{ $event->date ? $event->date->format('d M Y') : '-' }}</p>
+        <p><strong>Time:</strong> {{ $event->time ? \Carbon\Carbon::parse($event->time)->format('h:i A') : '-' }}</p>
         <p><strong>Max Participants:</strong> {{ $event->max_participants ?? 'Unlimited' }}</p>
-        <p><strong>Duration:</strong> {{ $event->duration ?? '—' }}</p>
-        <p><strong>Description:</strong><br>{{ $event->description ?? '—' }}</p>
+        <p><strong>Duration:</strong> {{ $event->duration ?? '-' }}</p>
+        <p><strong>Description:</strong><br>{{ $event->description ?? '-' }}</p>
         <p><strong>Event Mode:</strong> {{ ucfirst($event->event_mode) }}</p>
-        <p><strong>Points:</strong> {{ $event->pointsCategory->first ?? '—' }} (First) {{ $event->pointsCategory->second ?? '—' }} (Second) {{ $event->pointsCategory->third ?? '—' }} (Third)</p>
+        <p><strong>Points:</strong> {{ $event->pointsCategory->first ?? '-' }} (First) {{ $event->pointsCategory->second ?? '-' }} (Second) {{ $event->pointsCategory->third ?? '-' }} (Third)</p>
         
 
         <hr>
@@ -74,7 +74,7 @@
         <h5 class="text-secondary mt-4">Judges</h5>
         <ul>
             @forelse($event->judges as $judge)
-                <li><strong>{{ $judge->name }}</strong> — {{ $judge->designation }}</li>
+                <li><strong>{{ $judge->name }}</strong> - {{ $judge->designation }}</li>
             @empty
                 <li>No judges assigned.</li>
             @endforelse
@@ -83,8 +83,8 @@
         <ul>
             @forelse($event->coordinators as $coord)
                 <li>
-                    <strong>{{ $coord->name }}</strong> — {{ $coord->email ?? '' }}
-                    @if($coord->contact_number) — {{ $coord->contact_number }} @endif
+                    <strong>{{ $coord->name }}</strong> - {{ $coord->email ?? '' }}
+                    @if($coord->contact_number) - {{ $coord->contact_number }} @endif
                 </li>
             @empty
                 <li>No coordinators assigned.</li>
@@ -94,7 +94,7 @@
         <h5 class="text-secondary mt-4">Venues</h5>
         <ul>
             @forelse($event->venues as $venue)
-                <li>{{ $venue->name }} — {{ $venue->address ?? '' }} (Capacity: {{ $venue->capacity ?? '—' }})</li>
+                <li>{{ $venue->name }} - {{ $venue->address ?? '' }} (Capacity: {{ $venue->capacity ?? '-' }})</li>
             @empty
                 <li>No venues defined.</li>
             @endforelse

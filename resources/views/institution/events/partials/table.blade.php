@@ -8,6 +8,7 @@
                     <th>Date</th>
                     <th>Time</th>
                     <th>Mode</th>
+                    <th>Stream</th>
                     <th>Category</th>
                     <th>Section</th>
                     <th>Status</th>
@@ -21,13 +22,20 @@
                         <td>{{ $loop->iteration }}</td>
                         <td class="fw-semibold">{{ $event->name }}</td>
                         <td>{{ optional($event->date)->format('d M Y') }}</td>
-                        <td>{{ $event->time ? \Carbon\Carbon::parse($event->time)->format('h:i A') : '—' }}</td>
+                        <td>{{ $event->time ? \Carbon\Carbon::parse($event->time)->format('h:i A') : '-' }}</td>
                         <td>{{ ucfirst($event->event_mode) }}</td>
-                        <td>{{ $event->pointsCategory->point_category ?? '—' }}</td>
+                        <td>
+                            @if($event->stream)
+                                <span class="badge bg-primary">{{ $event->stream->name }}</span>
+                            @else
+                                <span class="badge bg-secondary">All Streams</span>
+                            @endif
+                        </td>
+                        <td>{{ $event->pointsCategory->point_category ?? '-' }}</td>
                         <td>@if($event->categories->count())
                             {{ $event->categories->pluck('name')->join(', ') }}
                         @else
-                                —
+                                -
                             @endif
                         <td>
                             <span class="badge 

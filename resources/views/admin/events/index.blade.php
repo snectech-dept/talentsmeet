@@ -13,7 +13,7 @@
         </div>
     @endif
 
-    {{-- 🔹 Registration Control Card --}}
+    {{-- - Registration Control Card --}}
     @php
         $stageOpen = \App\Models\Setting::isStageRegistrationOpen();
         $nonStageOpen = \App\Models\Setting::isNonStageRegistrationOpen();
@@ -128,14 +128,14 @@
             </div>
 
             {{-- Reset Button --}}
-            @if(request('category_id') || request('event_mode') || request('points_master_id') || request('status'))
+            @if(request('stream_id') || request('category_id') || request('event_mode') || request('points_master_id') || request('status'))
                 <a href="{{ route('admin.events.index') }}" class="btn btn-outline-secondary btn-sm text-nowrap">
                     <i class="fas fa-rotate-left me-1"></i> Reset
                 </a>
             @endif
         </form>
 
-        <!-- 🔹 Create Event Button -->
+        <!-- - Create Event Button -->
         <div>
             <a href="{{ route('admin.events.create') }}" class="btn btn-gradient text-nowrap">
                 <i class="fas fa-plus me-2"></i> Create Event
@@ -158,6 +158,7 @@
                         <th>Time</th>
                         <th>Status</th>
                         <th>Mode</th>
+                        <th>Stream</th>
                         <th>Participants</th>
                         <th>Actions</th>
                     </tr>
@@ -167,16 +168,16 @@
                         <tr>
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $event->name }}</td>
-                            <td>{{ $event->pointsCategory->point_category ?? '—' }}</td>
+                            <td>{{ $event->pointsCategory->point_category ?? '-' }}</td>
                             <td>
                                 @if($event->categories->count())
                                     {{ $event->categories->pluck('name')->join(', ') }}
                                 @else
-                                    —
+                                    -
                                 @endif
                             </td>
-                            <td>{{ $event->date ? $event->date->format('d M Y') : '—' }}</td>
-                            <td>{{ $event->time ? \Carbon\Carbon::parse($event->time)->format('h:i A') : '—' }}</td>
+                            <td>{{ $event->date ? $event->date->format('d M Y') : '-' }}</td>
+                            <td>{{ $event->time ? \Carbon\Carbon::parse($event->time)->format('h:i A') : '-' }}</td>
                             <td>
                                 @switch($event->status)
                                     @case('upcoming')
@@ -199,6 +200,15 @@
                                 @endswitch
                             </td>
                             <td>{{ ucfirst($event->event_mode) }}</td>
+                            <td>
+                                @if($event->streams->isNotEmpty())
+                                    @foreach($event->streams as $s)
+                                        <span class="badge bg-primary mb-1">{{ $s->name }}</span>
+                                    @endforeach
+                                @else
+                                    <span class="badge bg-secondary">All Streams</span>
+                                @endif
+                            </td>
                             <td>
                                 {{ $event->participants_count }}
                             </td>

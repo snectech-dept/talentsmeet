@@ -19,6 +19,8 @@ class UpdateEventRequest extends FormRequest
             // Everything else nullable
             'category_id'       => 'nullable|exists:categories,id',
             'points_master_id'  => 'nullable|exists:points_masters,id',
+            'stream_ids'        => 'nullable|array',
+            'stream_ids.*'      => 'nullable|exists:streams,id',
             'event_mode'        => 'nullable|in:stage,non-stage',
             'description'       => 'nullable|string',
             'poster'            => 'nullable|image|mimes:jpg,jpeg,png|max:2048',

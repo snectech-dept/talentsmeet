@@ -108,6 +108,21 @@
                 </div>
             </div>
 
+            <div class="mb-3">
+                <label class="form-label">Streams (optional)</label>
+                <select name="stream_ids[]" class="form-select" multiple size="4">
+                    @php
+                        $selectedStreams = old('stream_ids', $event->streams->pluck('id')->toArray());
+                    @endphp
+                    @foreach($streams as $stream)
+                        <option value="{{ $stream->id }}" {{ in_array($stream->id, $selectedStreams) ? 'selected' : '' }}>
+                            {{ $stream->name }}
+                        </option>
+                    @endforeach
+                </select>
+                <small class="text-muted">Hold Ctrl (Windows) / Cmd (Mac) to select multiple streams. Leave unselected for all streams.</small>
+            </div>
+
             <hr>
             <h5>Rules</h5>
             <div id="rulesWrapper" class="mb-3">

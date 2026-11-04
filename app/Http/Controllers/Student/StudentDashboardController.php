@@ -23,9 +23,10 @@ class StudentDashboardController extends Controller
         }
 
         $studentId = $student->id;
+        $institution = $student->institution;
 
-        // Total events in the system
-        $totalEvents = Event::count();
+        // Total events available to this student based on institution stream
+        $totalEvents = Event::forInstitution($institution)->count();
 
         // My registered events
         $myEvents = EventParticipant::where(

@@ -7,6 +7,7 @@
                     <th>Name</th>
                     <th>Date</th>
                     <th>Mode</th>
+                    <th>Stream</th>
                     <th>Category</th>
                     <th>Section</th>
                     @if($status === 'upcoming')
@@ -47,11 +48,18 @@
                         <td class="fw-semibold">{{ $event->name }}</td>
                         <td>{{ optional($event->date)->format('d M Y') }}</td>
                         <td>{{ ucfirst($event->event_mode) }}</td>
-                        <td>{{ $event->pointsCategory->point_category ?? '—' }}</td>
+                        <td>
+                            @if($event->stream)
+                                <span class="badge bg-primary">{{ $event->stream->name }}</span>
+                            @else
+                                <span class="badge bg-secondary">All Streams</span>
+                            @endif
+                        </td>
+                        <td>{{ $event->pointsCategory->point_category ?? '-' }}</td>
                         <td>@if($event->categories->count())
                                 {{ $event->categories->pluck('name')->join(', ') }}
                             @else
-                                —
+                                -
                             @endif</td>
 
                         @if($status === 'upcoming')
@@ -89,7 +97,7 @@
                                 @if($studentResult)
                                     <span class="badge bg-warning text-dark">{{ $studentResult }}</span>
                                 @else
-                                    <span class="text-muted">—</span>
+                                    <span class="text-muted">-</span>
                                 @endif
                                 <a href="{{ route('student.events.result', $event) }}" class="btn btn-sm btn-info text-white ms-2">
                                     View Result

@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Institution;
 
 use App\Http\Controllers\Controller;
 use App\Models\Event;
-use App\Models\Result;
 use App\Models\Category;
 use App\Models\PointsMaster;
 use App\Models\EventParticipant;
@@ -18,7 +17,8 @@ class InstitutionEventController extends Controller
     {
         $institution = Auth::user()->institutionAccount;
 
-        $query = Event::with(['categories', 'pointsCategory'])
+        $query = Event::with(['categories', 'pointsCategory', 'streams'])
+            ->forInstitution($institution)
             ->withCount([
                 // Count only participants from this institution
                 'participants as institution_participants_count' => function ($q) use ($institution) {
@@ -27,13 +27,12 @@ class InstitutionEventController extends Controller
             ])
             ->orderBy('date', 'asc');
 
-        // 🔹 Apply filters
+        // Apply filters
         if ($request->filled('category_id')) {
             $query->whereHas('categories', function($q) use ($request) {
                 $q->whereIn('categories.id', (array)$request->category_id);
             });
         }
-
 
         if ($request->filled('event_mode')) {
             $query->where('event_mode', $request->event_mode);
@@ -67,27 +66,35 @@ class InstitutionEventController extends Controller
     {
         $institution = Auth::user()->institutionAccount;
 
+        if (!$event->isAccessibleByInstitution($institution)) {
+            abort(403, 'This event is not available for your institution stream.');
+        }
+
         // Count how many of this institution's students are registered
         $registeredCount = EventParticipant::where('event_id', $event->id)
             ->where('institution_id', $institution->id)
             ->count();
 
         // Load related models for display
-        $event->load(['categories', 'pointsCategory', 'rules', 'judges', 'venues', 'eligibilities']);
+        $event->load(['categories', 'pointsCategory', 'rules', 'judges', 'venues', 'eligibilities', 'streams']);
 
         return view('institution.events.show', compact('event', 'registeredCount'));
     }
 
-
     public function registerForm(Event $event)
     {
+        $institution = Auth::user()->institutionAccount;
+
+        if (!$event->isAccessibleByInstitution($institution)) {
+            return redirect()->route('institution.events.index')
+                ->with('error', 'This event is not available for your institution stream.');
+        }
+
         if (!$event->isModeRegistrationOpen()) {
             $modeLabel = $event->event_mode === 'stage' ? 'stage' : 'non-stage';
             return redirect()->route('institution.events.show', $event)
                 ->with('error', "Registration for {$modeLabel} events is currently closed.");
         }
-
-        $institution = Auth::user()->institutionAccount;
 
         // Get category IDs linked to this event
         $eventCategoryIds = $event->categories->pluck('id')->toArray();
@@ -106,11 +113,14 @@ class InstitutionEventController extends Controller
         return view('institution.events.register', compact('event', 'students', 'registeredStudentIds'));
     }
 
-
     public function register(Request $request, Event $event)
     {
         $request->validate(['student_id' => 'required|exists:students,id']);
         $institution = Auth::user()->institutionAccount;
+
+        if (!$event->isAccessibleByInstitution($institution)) {
+            return back()->with('error', 'This event is not available for your institution stream.');
+        }
 
         if (!$event->isModeRegistrationOpen()) {
             $modeLabel = $event->event_mode === 'stage' ? 'stage' : 'non-stage';
@@ -121,15 +131,17 @@ class InstitutionEventController extends Controller
             ->where('institution_id', $institution->id)
             ->firstOrFail();
 
-        if ($event->status !== 'upcoming')
+        if ($event->status !== 'upcoming') {
             return back()->with('error', 'Registration closed for this event.');
+        }
 
         $exists = EventParticipant::where('event_id', $event->id)
             ->where('student_id', $student->id)
             ->exists();
 
-        if ($exists)
+        if ($exists) {
             return back()->with('info', 'Student already registered.');
+        }
 
         EventParticipant::create([
             'event_id' => $event->id,
@@ -153,45 +165,39 @@ class InstitutionEventController extends Controller
         $query = EventParticipant::with(['event.categories', 'event.pointsCategory', 'student'])
             ->where('institution_id', $institution->id);
 
-        // 🔹 Filters
+        // Filters
         if ($request->filled('event_id')) {
             $query->where('event_id', $request->event_id);
         }
 
         if ($request->filled('category_id')) {
-        $query->whereHas('student', function ($q) use ($request) {
-            $q->whereIn('category_id', (array)$request->category_id);
-        });
-    }
-
+            $query->whereHas('event.categories', function($q) use ($request) {
+                $q->where('categories.id', $request->category_id);
+            });
+        }
 
         if ($request->filled('points_master_id')) {
-            $query->whereHas('event', fn($q) => $q->where('points_master_id', $request->points_master_id));
+            $query->whereHas('event', function($q) use ($request) {
+                $q->where('points_master_id', $request->points_master_id);
+            });
         }
 
-        if ($request->filled('event_mode')) {
-            $query->whereHas('event', fn($q) => $q->where('event_mode', $request->event_mode));
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
         }
 
-        if ($request->filled('event_status')) {
-            $query->whereHas('event', fn($q) => $q->where('status', $request->event_status));
-        }
-
-        if ($request->filled('participant_status')) {
-            $query->where('status', $request->participant_status);
-        }
-
-        $participations = $query->get();
+        $participations = $query->orderBy('created_at', 'desc')->get();
 
         $categories = Category::orderBy('name')->get();
         $pointsCategories = PointsMaster::orderBy('point_category')->get();
-        $events = \App\Models\Event::orderBy('name')->get();
+        $events = \App\Models\Event::forInstitution($institution)->orderBy('name')->get();
 
         $participantStatuses = [
             'registered' => 'Registered',
             'attended' => 'Attended',
             'absent' => 'Absent',
             'disqualified' => 'Disqualified',
+            'completed' => 'Completed',
         ];
 
         return view('institution.events.participations', compact(
@@ -202,19 +208,20 @@ class InstitutionEventController extends Controller
             'events'
         ));
     }
+
     public function printAll()
     {
-        // Load all events with their relationships
+        $institution = Auth::user()->institutionAccount;
         $events = Event::with([
             'categories',
             'venues',
             'rules',
             'eligibilities',
             'judges',
-            'pointsCategory'
-        ])->orderBy('date', 'asc')->get();
+            'pointsCategory',
+            'streams'
+        ])->forInstitution($institution)->orderBy('date', 'asc')->get();
 
-        // Return the print view
         return view('institution.events.print-all', compact('events'));
     }
 
@@ -235,5 +242,4 @@ class InstitutionEventController extends Controller
 
         return view('institution.events.result', compact('event', 'students'));
     }
-
 }
