@@ -14,10 +14,10 @@
             <div class="events-container" id="eventsContainer">
                 @foreach($events as $event)
                     <div class="event-card" data-aos="fade-up" data-aos-delay="{{ $loop->iteration * 100 }}">
-                        <div class="event-image">
-                            <div class="event-image">
-                                <img src="{{ asset('assets/images/logo.png') }}" alt="{{ $event->name }}">
-                            </div>
+                        <div class="event-image d-flex align-items-center justify-content-center p-3"
+                            style="background: #f8fafc;">
+                            <img src="{{ asset('assets/images/1-01.png') }}" alt="{{ $event->name }}"
+                                style="object-fit: contain; max-height: 150px; width: auto;">
                         </div>
                         <div class="event-details">
                             <h3>{{ $event->name }}</h3>
@@ -25,13 +25,14 @@
                             <p>Section: @if($event->categories->count())
                                 {{ $event->categories->pluck('name')->join(', ') }}
                             @else
-                                —
-                            @endif</p>
+                                    —
+                                @endif
+                            </p>
                             <p>Mode: {{ $event->event_mode ?? 'N/A' }}</p>
                             <!-- <div class="event-meta">
-                                <span><i class="far fa-calendar"></i> {{ \Carbon\Carbon::parse($event->date)->format('d M Y') }}</span>
-                                <span><i class="fas fa-map-marker-alt"></i> {{ $event->venue ?? 'Venue TBD' }}</span>
-                            </div> -->
+                                    <span><i class="far fa-calendar"></i> {{ \Carbon\Carbon::parse($event->date)->format('d M Y') }}</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> {{ $event->venue ?? 'Venue TBD' }}</span>
+                                </div> -->
                         </div>
                     </div>
                 @endforeach

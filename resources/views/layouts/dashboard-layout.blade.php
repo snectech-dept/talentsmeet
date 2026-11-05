@@ -9,7 +9,7 @@
     <!-- âœ… Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <link rel="icon" type="image/png" href="{{ asset('assets/images/logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/1-01.png') }}">
     <!-- âœ… Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
@@ -333,7 +333,7 @@
                     </form>
                 @endif
                 <div class="header-logo">
-                    <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" height="60">
+                    <img src="{{ asset('assets/images/1-01.png') }}" alt="Logo" height="60">
                 </div>
             </div>
         </header>

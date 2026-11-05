@@ -1,2 +1,1 @@
-<img src="{{ asset('assets/images/logo.png') }}" alt="Logo" width="200" />
-
+<img src="{{ asset('assets/images/1-01.png') }}" alt="Logo" {{ $attributes->merge(['class' => 'h-16 w-auto object-contain']) }} />
