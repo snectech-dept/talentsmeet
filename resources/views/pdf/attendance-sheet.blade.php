@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Attendance Sheet - {{ $institution->name }}</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 8mm 10mm 8mm 10mm;
+        }
+
+        @font-face {
+            font-family: 'kartika';
+            src: url('{{ str_replace('\\', '/', public_path('fonts/kartika.ttf')) }}') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'kartika';
+            src: url('{{ str_replace('\\', '/', public_path('fonts/kartika.ttf')) }}') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'kartika';
+            src: url('{{ str_replace('\\', '/', public_path('fonts/kartika.ttf')) }}') format('truetype');
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'kartika', sans-serif;
+        }
+
+        body {
+            font-family: 'kartika', sans-serif;
+            color: #000;
+            background: #fff;
+            font-size: 9pt;
+            line-height: 1.2;
+        }
+
+        /* Full-width Attendance Table */
+        table.sheet-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1.5px solid #000;
+            margin: 0;
+            table-layout: fixed;
+            font-family: 'kartika', sans-serif;
+        }
+
+        table.sheet-table th,
+        table.sheet-table td {
+            border: 1px solid #000;
+            vertical-align: middle;
+            padding: 4px 6px;
+            font-family: 'kartika', sans-serif;
+        }
+
+        /* Institution Header Row */
+        .institution-row th {
+            background-color: #fff;
+            color: #000;
+            text-align: left;
+            font-size: 10.5pt;
+            font-weight: bold;
+            padding: 6px 10px;
+            border-bottom: 1.5px solid #000;
+            letter-spacing: 0.3px;
+            font-family: 'kartika', sans-serif;
+        }
+
+        .institution-row .inst-title {
+            text-transform: uppercase;
+        }
+
+        .institution-row .inst-meta {
+            font-size: 9pt;
+            font-weight: normal;
+            color: #333;
+            margin-left: 12px;
+        }
+
+        /* Column Headers Row */
+        .header-row th {
+            background-color: #f7fafc;
+            color: #000;
+            font-size: 9pt;
+            font-weight: bold;
+            text-align: center;
+            padding: 6px 4px;
+            border-bottom: 1.5px solid #000;
+            font-family: 'kartika', sans-serif;
+        }
+
+        /* Column Widths (Sum = 100%) */
+        .col-sl      { width: 4.5%; text-align: center; }
+        .col-photo   { width: 8.5%; text-align: center; }
+        .col-uid     { width: 8.5%; text-align: center; }
+        .col-name    { width: 20%;  text-align: left; }
+        .col-section { width: 13%;  text-align: center; }
+        .col-item    { width: 23%;  text-align: left; }
+        .col-sign    { width: 11.5%; text-align: center; }
+        .col-remarks { width: 11%;  text-align: center; }
+
+        /* Student Data Cells */
+        tbody td {
+            height: 68px;
+            font-size: 8.5pt;
+            font-family: 'kartika', sans-serif;
+        }
+
+        .td-sl {
+            text-align: center;
+            font-weight: bold;
+            font-size: 9pt;
+        }
+
+        .td-photo {
+            text-align: center;
+            padding: 3px !important;
+        }
+
+        .photo-img {
+            width: 48px;
+            height: 60px;
+            display: inline-block;
+            border: 1px solid #444;
+        }
+
+        .photo-blank {
+            width: 48px;
+            height: 60px;
+            line-height: 58px;
+            font-size: 7pt;
+            color: #888;
+            border: 1px dashed #aaa;
+            text-align: center;
+            display: inline-block;
+            background: #fafafa;
+            font-weight: bold;
+        }
+
+        .td-uid {
+            text-align: center;
+            font-weight: bold;
+            font-size: 9pt;
+        }
+
+        .td-name {
+            text-align: left;
+            font-weight: bold;
+            font-size: 8.5pt;
+            text-transform: uppercase;
+            padding-left: 8px;
+        }
+
+        .td-section {
+            text-align: center;
+            font-size: 9pt;
+            font-family: 'kartika', sans-serif !important;
+        }
+
+        .td-item {
+            text-align: left;
+            padding: 4px 6px;
+            font-size: 8.5pt;
+            line-height: 1.35;
+            font-family: 'kartika', sans-serif !important;
+        }
+
+        .item-line {
+            display: block;
+            padding: 1px 0;
+            font-family: 'kartika', sans-serif !important;
+        }
+
+        .no-item {
+            color: #888;
+            font-style: italic;
+            font-size: 7.5pt;
+        }
+
+        .td-sign {
+            text-align: center;
+            height: 68px;
+        }
+
+        .td-remarks {
+            text-align: center;
+            height: 68px;
+        }
+
+        /* Page break styling */
+        tr {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+
+    <table class="sheet-table">
+        <thead>
+            {{-- Institution Header at the very top of the table --}}
+            <tr class="institution-row">
+                <th colspan="8">
+                    <span class="inst-title">Institution: {{ $institution->name }}</span>
+                    @if($institution->stream)
+                        <span class="inst-meta">(Stream: {{ $institution->stream->name }} &nbsp;|&nbsp; Code: {{ $institution->code ?? $institution->id }})</span>
+                    @elseif($institution->code)
+                        <span class="inst-meta">(Code: {{ $institution->code }})</span>
+                    @endif
+                </th>
+            </tr>
+            {{-- Column Headers --}}
+            <tr class="header-row">
+                <th class="col-sl">Sl. No</th>
+                <th class="col-photo">Photo</th>
+                <th class="col-uid">UID</th>
+                <th class="col-name">Name</th>
+                <th class="col-section">Section</th>
+                <th class="col-item">Item</th>
+                <th class="col-sign">Sign</th>
+                <th class="col-remarks">Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse($students as $student)
+                <tr>
+                    <td class="col-sl td-sl">{{ $loop->iteration }}</td>
+
+                    {{-- Student Photo --}}
+                    <td class="col-photo td-photo">
+                        @php
+                            $photoSrc = null;
+                            if (!empty($student->profile_photo)) {
+                                $fullPhotoPath = storage_path('app/public/' . $student->profile_photo);
+                                if (file_exists($fullPhotoPath)) {
+                                    $photoData = @file_get_contents($fullPhotoPath);
+                                    if ($photoData) {
+                                        $photoType = strtolower(pathinfo($fullPhotoPath, PATHINFO_EXTENSION));
+                                        if ($photoType === 'jpg') $photoType = 'jpeg';
+                                        $photoSrc = 'data:image/' . $photoType . ';base64,' . base64_encode($photoData);
+                                    }
+                                }
+                            }
+                        @endphp
+
+                        @if($photoSrc)
+                            <img src="{{ $photoSrc }}" class="photo-img" alt="Photo" width="48" height="60">
+                        @else
+                            <div class="photo-blank">PHOTO</div>
+                        @endif
+                    </td>
+
+                    {{-- UID / Chest No --}}
+                    <td class="col-uid td-uid">
+                        {{ $student->chest_no ?? $student->id }}
+                    </td>
+
+                    {{-- Student Name --}}
+                    <td class="col-name td-name">
+                        {{ $student->name }}
+                    </td>
+
+                    {{-- Section (Category) --}}
+                    <td class="col-section td-section">
+                        {{ $student->category?->name ?? '-' }}
+                    </td>
+
+                    {{-- Registered Items / Events --}}
+                    <td class="col-item td-item">
+                        @php
+                            $participations = $student->participations ?? collect();
+                        @endphp
+                        @if($participations->isNotEmpty())
+                            @foreach($participations as $p)
+                                @if($p->event)
+                                    <span class="item-line">{{ $p->event->name }}</span>
+                                @endif
+                            @endforeach
+                        @else
+                            <span class="no-item">-</span>
+                        @endif
+                    </td>
+
+                    {{-- Sign Box (Empty for signature) --}}
+                    <td class="col-sign td-sign"></td>
+
+                    {{-- Remarks Box --}}
+                    <td class="col-remarks td-remarks"></td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 25px; color: #666; font-size: 10pt;">
+                        No students found for this institution.
+                    </td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
+
+</body>
+</html>

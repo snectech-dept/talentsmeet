@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Institution;
 use App\Models\User;
 use App\Models\Stream;
+use App\Models\Setting;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -66,7 +68,7 @@ class InstitutionController extends Controller
         'office_incharge_contact' => 'nullable|string|max:20',
     ]);
 
-    // 1️⃣ Create the user first
+    // 1ï¸âƒ£ Create the user first
     $user = User::create([
         'name' => $request->name,
         'email' => $request->email,
@@ -74,7 +76,7 @@ class InstitutionController extends Controller
         'role' => 'institution',
     ]);
 
-    // 2️⃣ Create the institution linked to this user
+    // 2ï¸âƒ£ Create the institution linked to this user
     $institution = new Institution([
         'name' => $request->name,
         'email' => $request->email,
@@ -96,7 +98,7 @@ class InstitutionController extends Controller
     $institution->user_id = $user->id;
     $institution->save();
 
-    // 3️⃣ Link user back to institution
+    // 3ï¸âƒ£ Link user back to institution
     $user->update(['institution_id' => $institution->id]);
 
     return redirect()
@@ -137,7 +139,7 @@ class InstitutionController extends Controller
         'office_incharge_contact' => 'nullable|string|max:20',
     ]);
 
-    // 🔹 Update institution
+    // ðŸ”¹ Update institution
     $institution->update([
         'name' => $request->name,
         'email' => $request->email,
@@ -155,7 +157,7 @@ class InstitutionController extends Controller
         'office_incharge_contact' => $request->office_incharge_contact,
     ]);
 
-    // 🔹 Sync linked user (if exists)
+    // ðŸ”¹ Sync linked user (if exists)
     if ($institution->user) {
         $userData = [
             'name' => $request->name,
@@ -223,5 +225,32 @@ class InstitutionController extends Controller
     {
         $institution->update(['is_approved' => false]);
         return back()->with('success', 'Institution rejected successfully!');
+    }
+    /**
+     * Download attendance sheet PDF for a specific institution.
+     */
+    public function downloadAttendanceSheet(Institution $institution)
+    {
+        $institution->load('stream');
+
+        $students = $institution->students()
+            ->with(['category', 'participations.event'])
+            ->orderBy('chest_no')
+            ->orderBy('name')
+            ->get();
+
+        $siteName = Setting::get('site_name', "SNEC TalentsMeet '26");
+
+        $pdf = Pdf::loadView('pdf.attendance-sheet', [
+            'institution' => $institution,
+            'students'    => $students,
+            'siteName'    => $siteName,
+        ]);
+
+        $pdf->setPaper('a4', 'landscape');
+
+        $filename = 'attendance-sheet-' . \Illuminate\Support\Str::slug($institution->name) . '.pdf';
+
+        return $pdf->download($filename);
     }
 }

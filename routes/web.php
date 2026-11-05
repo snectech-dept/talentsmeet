@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -235,6 +235,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     // Institution management (CRUD + approve/reject)
+    Route::get('/institutions/{institution}/attendance-sheet', [InstitutionController::class, 'downloadAttendanceSheet'])->name('institutions.attendanceSheet');
     Route::resource('institutions', InstitutionController::class);
     Route::patch('/institutions/{institution}/approve', [InstitutionController::class, 'approve'])
         ->name('institutions.approve');

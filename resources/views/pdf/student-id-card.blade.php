@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
@@ -13,8 +13,20 @@
             margin: 0;
             padding: 0;
         }
+        @font-face {
+            font-family: 'MalayalamFont';
+            src: url('{{ public_path('fonts/AnekMalayalam-Regular.ttf') }}') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Kartika';
+            src: url('{{ public_path('fonts/kartika.ttf') }}') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
         body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-family: 'MalayalamFont', 'Kartika', 'DejaVu Sans', sans-serif;
             color: #2d3748;
             background: #ffffff;
             -webkit-print-color-adjust: exact;

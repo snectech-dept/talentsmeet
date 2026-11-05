@@ -48,7 +48,7 @@ class InstitutionStudentController extends Controller
             'password' => 'required|min:8|confirmed',
             'phone' => 'nullable|string|max:20',
             'chest_no' => 'nullable|string|unique:students,chest_no',
-            'profile_photo' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'profile_photo' => 'required|image|mimes:jpg,jpeg,png|max:2048',
             'category_id' => 'nullable|exists:categories,id',
 
         ]);
@@ -109,7 +109,7 @@ class InstitutionStudentController extends Controller
             'email' => 'required|email|unique:users,email,' . $student->user_id,
             'phone' => 'nullable|string|max:20',
             'chest_no' => 'nullable|string|unique:students,chest_no,' . $student->id,
-            'profile_photo' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'profile_photo' => 'required|image|mimes:jpg,jpeg,png|max:2048',
             'category_id' => 'nullable|exists:categories,id',
         ]);
 

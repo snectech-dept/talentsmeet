@@ -49,7 +49,11 @@
 
         </form>
 
-        <a href="{{ route('admin.institutions.create') }}" class="btn btn-gradient text-nowrap">
+                <div class="d-flex align-items-center gap-2">
+            <button type="button" class="btn btn-primary text-nowrap" data-bs-toggle="modal" data-bs-target="#attendanceSheetModal">
+                <i class="fas fa-file-signature me-1"></i> Download Attendance Sheet
+            </button>
+            <a href="{{ route('admin.institutions.create') }}" class="btn btn-gradient text-nowrap">
             <i class="fas fa-plus me-2"></i> Add Institution
         </a>
 
@@ -66,7 +70,7 @@
                         <th>Stream</th>
                         <th>Students</th>
                         <th>Status</th>
-                        <th width="220">Actions</th>
+                        <th width="260">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -75,7 +79,7 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $institution->name }}</td>
                             <td>{{ $institution->email }}</td>
-                            <td>{{ $institution->stream->name ?? '—' }}</td>
+                            <td>{{ $institution->stream->name ?? 'Ã¢â‚¬â€' }}</td>
                             <td>{{ $institution->students_count }}</td>
                             <td>
                                 @if($institution->is_approved)
@@ -103,6 +107,9 @@
                                     </form>
                                 @endif
 
+                                <a href="{{ route('admin.institutions.attendanceSheet', $institution) }}" class="btn btn-sm btn-primary text-white" title="Download Attendance Sheet">
+                                    <i class="fas fa-file-signature"></i>
+                                </a>
                                 <a href="{{ route('admin.institutions.show', $institution) }}" class="btn btn-sm btn-info text-white" title="View">
                                     <i class="fas fa-eye"></i>
                                 </a>
@@ -213,5 +220,52 @@ document.addEventListener('DOMContentLoaded', function () {
         ]
     });
 });
+</script>
+{{-- Attendance Sheet Selection Modal --}}
+<div class="modal fade" id="attendanceSheetModal" tabindex="-1" aria-labelledby="attendanceSheetModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="attendanceSheetModalLabel">
+                    <i class="fas fa-file-signature me-2"></i>Download Attendance Sheet
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted small">Select an institution below to generate and download its A4 Landscape Attendance Sheet containing student photos, chest numbers, names, sections, and registered items.</p>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Select Institution <span class="text-danger">*</span></label>
+                    <select id="attendanceInstitutionSelect" class="form-select select2">
+                        <option value="">-- Choose Institution --</option>
+                        @foreach($institutions as $inst)
+                            <option value="{{ route('admin.institutions.attendanceSheet', $inst) }}">
+                                {{ $inst->name }} ({{ $inst->students_count }} students)
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="downloadSelectedAttendanceSheet()">
+                    <i class="fas fa-download me-1"></i> Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function downloadSelectedAttendanceSheet() {
+    const select = document.getElementById('attendanceInstitutionSelect');
+    if (!select.value) {
+        alert('Please select an institution first.');
+        return;
+    }
+    window.location.href = select.value;
+    const modalEl = document.getElementById('attendanceSheetModal');
+    const modal = bootstrap.Modal.getInstance(modalEl);
+    if (modal) modal.hide();
+}
 </script>
 @endsection
