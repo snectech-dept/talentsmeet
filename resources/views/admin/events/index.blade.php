@@ -78,6 +78,20 @@
         <!-- Filters Form -->
         <form method="GET" action="{{ route('admin.events.index') }}" class="d-flex flex-wrap align-items-center gap-3">
 
+            {{-- Stream Filter --}}
+            <div class="d-flex align-items-center">
+                <label class="me-2 fw-semibold text-nowrap">Stream:</label>
+                <select name="stream_id" class="form-select" style="width: 170px;" onchange="this.form.submit()">
+                    <option value="">All Events</option>
+                    <option value="all" {{ request('stream_id') === 'all' ? 'selected' : '' }}>Open to All Streams Only</option>
+                    @foreach($streams as $stream)
+                        <option value="{{ $stream->id }}" {{ request('stream_id') == $stream->id ? 'selected' : '' }}>
+                            {{ $stream->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
             {{-- Points Category Filter --}}
             <div class="d-flex align-items-center">
                 <label class="me-2 fw-semibold text-nowrap">Category:</label>
