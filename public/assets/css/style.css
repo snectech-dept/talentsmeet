@@ -1,12 +1,17 @@
 :root {
-    --primary: #4a00e0;
-    --secondary: #8e2de2;
-    --accent: #ff6b6b;
+    --primary: #1DB0A8;
+    --primary-dark: #106E69;
+    --secondary: #106E69;
+    --accent: #E14A4E;
+    --accent-coral: #F55A5F;
+    --accent-green: #96C227;
+    --accent-yellow: #F7BD35;
     --light: #f8f9fa;
     --dark: #212529;
-    --success: #28a745;
-    --warning: #ffc107;
-    --info: #17a2b8;
+    --success: #96C227;
+    --warning: #F7BD35;
+    --danger: #E14A4E;
+    --info: #1DB0A8;
 }
 
 * {
@@ -897,7 +902,7 @@ footer {
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--primary), #4a6baf, var(--primary));
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
 }
 
 
@@ -961,7 +966,7 @@ footer {
 .feature-icon {
     width: 80px;
     height: 80px;
-    background: linear-gradient(135deg, var(--primary), #4a6baf);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
     border-radius: 20px;
     display: flex;
     align-items: center;
@@ -983,7 +988,7 @@ footer {
     left: -10px;
     right: -10px;
     bottom: -10px;
-    background: linear-gradient(135deg, rgba(74, 107, 175, 0.1), rgba(74, 107, 175, 0.05));
+    background: linear-gradient(135deg, rgba(29, 176, 168, 0.1), rgba(29, 176, 168, 0.05));
     border-radius: 25px;
     z-index: 1;
 }
@@ -1090,7 +1095,7 @@ footer {
 .banner-icon-large {
     width: 120px;
     height: 120px;
-    background: linear-gradient(135deg, var(--primary), #4a6baf);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
     border-radius: 30px;
     display: flex;
     align-items: center;
@@ -1107,7 +1112,7 @@ footer {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(74, 107, 175, 0.1), rgba(74, 107, 175, 0.05));
+    background: linear-gradient(135deg, rgba(29, 176, 168, 0.1), rgba(29, 176, 168, 0.05));
     border-radius: 20px;
 }
 

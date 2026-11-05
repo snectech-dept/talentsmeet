@@ -8,7 +8,8 @@
 
         <div class="section-title" data-aos="fade-up">
             <h2>Leaderboards</h2>
-            <p>Discover the top-performing institutions and categories at Talents Meet 2025. See who leads the charts and celebrates their achievements!</p>
+            <p>Discover the top-performing institutions and categories at Talents Meet 2025. See who leads the charts
+                and celebrates their achievements!</p>
         </div>
 
 
@@ -23,10 +24,13 @@
         {{-- Tabs --}}
         <ul class="nav nav-tabs justify-content-center mb-5" id="fullLeaderboardTabs" role="tablist">
             <li class="nav-item" role="presentation">
-                <button class="nav-link active fw-bold text-uppercase text-dark px-4 py-2 rounded-pill" id="full-institution-tab" data-bs-toggle="tab" data-bs-target="#full-institution" type="button" role="tab">Institutions</button>
+                <button class="nav-link active fw-bold text-uppercase text-dark px-4 py-2 rounded-pill"
+                    id="full-institution-tab" data-bs-toggle="tab" data-bs-target="#full-institution" type="button"
+                    role="tab">Institutions</button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link fw-bold text-uppercase text-dark px-4 py-2 rounded-pill" id="full-category-tab" data-bs-toggle="tab" data-bs-target="#full-category" type="button" role="tab">Sections</button>
+                <button class="nav-link fw-bold text-uppercase text-dark px-4 py-2 rounded-pill" id="full-category-tab"
+                    data-bs-toggle="tab" data-bs-target="#full-category" type="button" role="tab">Sections</button>
             </li>
         </ul>
 
@@ -45,7 +49,7 @@
                         </thead>
                         <tbody>
                             @foreach($institutionLeaderboard as $key => $inst)
-                                <tr class="@if($key<3) podium-row @endif">
+                                <tr class="@if($key < 3) podium-row @endif">
                                     <td>
                                         @if($key == 0) 🥇
                                         @elseif($key == 1) 🥈
@@ -69,14 +73,15 @@
                         $allInstitutions = $institutionLeaderboard->pluck('institution', 'institution_id');
                     @endphp
                     <table class="table table-hover align-middle text-center leaderboard-table">
-                        <thead style="background: linear-gradient(90deg, #0a3d62, #2c7be5); color: #fff;">
-                            <tr>
-                                <th>Institution</th>
-                                @foreach($allCategories as $category)
-                                    <th>{{ $category }}</th>
-                                @endforeach
-                            </tr>
-                        </thead>
+                            <thead
+                                style="background: linear-gradient(90deg, var(--primary), var(--secondary)); color: #fff;">
+                                <tr>
+                                    <th>Institution</th>
+                                    @foreach($allCategories as $category)
+                                        <th>{{ $category }}</th>
+                                    @endforeach
+                                </tr>
+                            </thead>
                         <tbody>
                             @foreach($allInstitutions as $instId => $inst)
                                 <tr>
@@ -84,8 +89,8 @@
                                     @foreach($allCategories as $cat)
                                         @php
                                             $points = $categoryLeaderboard->where('category_name', $cat)
-                                                    ->where('institution_id', $instId)
-                                                    ->first()->total_points ?? 0;
+                                                ->where('institution_id', $instId)
+                                                ->first()->total_points ?? 0;
                                         @endphp
                                         <td>{{ $points }}</td>
                                     @endforeach
@@ -102,22 +107,24 @@
 </section>
 
 <style>
-.leaderboard-table {
-    border-radius: 12px;
-    overflow: hidden;
-}
-.leaderboard-table tbody tr {
-    background: #ffffff;
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-.leaderboard-table tbody tr:hover {
-    transform: translateX(8px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-}
-.podium-row {
-    background: linear-gradient(90deg, #fff8e1, #ffe0b2);
-    font-weight: 700;
-    font-size: 1.1rem;
-}
-</style>
+    .leaderboard-table {
+        border-radius: 12px;
+        overflow: hidden;
+    }
 
+    .leaderboard-table tbody tr {
+        background: #ffffff;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .leaderboard-table tbody tr:hover {
+        transform: translateX(8px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .podium-row {
+        background: linear-gradient(90deg, #fff8e1, #ffe0b2);
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+</style>

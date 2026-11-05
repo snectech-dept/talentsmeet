@@ -1,10 +1,18 @@
-/* 🌈 TalentsMeet 2025 Dashboard Theme */
+/* 🌈 TalentsMeet 2026 Dashboard Theme */
 :root {
-    --primary: #4a00e0;
-    --secondary: #8e2de2;
-    --accent: #ff6b6b;
-    --light: #f8f9fa;
-    --dark: #212529;
+    --primary: #1DB0A8;
+    --primary-dark: #106E69;
+    --secondary: #106E69;
+    --accent: #E14A4E;
+    --accent-coral: #F55A5F;
+    --accent-green: #96C227;
+    --accent-yellow: #F7BD35;
+    --success: #96C227;
+    --warning: #F7BD35;
+    --danger: #E14A4E;
+    --info: #1DB0A8;
+    --light: #f8fafc;
+    --dark: #1e293b;
 }
 
 /* Base */
@@ -106,7 +114,7 @@ body {
 }
 
 .sidebar form button:hover {
-    background: #ff4b4b;
+    background: #c83d41;
 }
 
 /* Main Layout */
@@ -186,13 +194,13 @@ body {
 }
 
 .btn-warning-gradient {
-    background: linear-gradient(to right, #f7971e, #ffd200);
-    color: white !important;
+    background: linear-gradient(to right, #F7BD35, #e0a520);
+    color: #1e293b !important;
 }
 
 .btn-outline-danger {
-    border-color: #dc3545;
-    color: #dc3545 !important;
+    border-color: var(--danger);
+    color: var(--danger) !important;
 }
 
 /* Tables */
@@ -276,10 +284,10 @@ body {
 }
 
 .bg-gradient-primary {
-    background: linear-gradient(to right, var(--primary), var(--secondary))
+    background: linear-gradient(to right, var(--primary), var(--secondary));
 }
 
 .bg-gradient-success {
-    background: linear-gradient(to right, var(--primary), var(--secondary))
+    background: linear-gradient(to right, var(--success), #7ba619);
 }
     

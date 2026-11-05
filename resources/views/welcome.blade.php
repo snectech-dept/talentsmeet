@@ -1,23 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Talents Meet 2025</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Add AOS CSS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
         :root {
-            --primary: #4a00e0;
-            --secondary: #8e2de2;
-            --accent: #ff6b6b;
+            --primary: #1DB0A8;
+            --primary-dark: #106E69;
+            --secondary: #106E69;
+            --accent: #E14A4E;
+            --accent-coral: #F55A5F;
+            --accent-green: #96C227;
+            --accent-yellow: #F7BD35;
             --light: #f8f9fa;
             --dark: #212529;
-            --success: #28a745;
-            --warning: #ffc107;
-            --info: #17a2b8;
+            --success: #96C227;
+            --warning: #F7BD35;
+            --danger: #E14A4E;
+            --info: #1DB0A8;
         }
 
         * {
@@ -277,11 +284,13 @@
             padding: 20px 0;
             scroll-behavior: smooth;
             gap: 20px;
-            scrollbar-width: none; /* Hide scrollbar for Firefox */
+            scrollbar-width: none;
+            /* Hide scrollbar for Firefox */
         }
 
         .events-container::-webkit-scrollbar {
-            display: none; /* Hide scrollbar for Chrome, Safari and Opera */
+            display: none;
+            /* Hide scrollbar for Chrome, Safari and Opera */
         }
 
         .event-card {
@@ -620,7 +629,7 @@
             .hero h1 {
                 font-size: 2.8rem;
             }
-            
+
             .section-title h2 {
                 font-size: 2rem;
             }
@@ -643,23 +652,23 @@
                 justify-content: center;
                 transition: all 0.3s ease;
             }
-            
+
             .nav-links.active {
                 left: 0;
             }
-            
+
             .nav-links li {
                 margin: 15px 0;
             }
-            
+
             .hamburger {
                 display: block;
             }
-            
+
             .hero h1 {
                 font-size: 2.3rem;
             }
-            
+
             .countdown-number {
                 font-size: 2rem;
             }
@@ -669,21 +678,22 @@
             .hero h1 {
                 font-size: 2rem;
             }
-            
+
             .countdown-item {
                 margin: 0 8px;
             }
-            
+
             .countdown-number {
                 font-size: 1.8rem;
             }
-            
+
             .section {
                 padding: 60px 0;
             }
         }
     </style>
 </head>
+
 <body>
     <!-- Header & Navigation -->
     <header>
@@ -712,8 +722,9 @@
         <div class="container">
             <div class="hero-content">
                 <h1 data-aos="fade-up" data-aos-delay="200">Talents Meet 2025</h1>
-                <p data-aos="fade-up" data-aos-delay="300">Where Creativity Meets Opportunity - A Platform for Young Talents to Shine</p>
-                
+                <p data-aos="fade-up" data-aos-delay="300">Where Creativity Meets Opportunity - A Platform for Young
+                    Talents to Shine</p>
+
                 <div class="countdown" data-aos="fade-up" data-aos-delay="400">
                     <div class="countdown-item">
                         <div class="countdown-number" id="days">00</div>
@@ -732,7 +743,7 @@
                         <div class="countdown-label">Seconds</div>
                     </div>
                 </div>
-                
+
                 <a href="#events" class="btn" data-aos="fade-up" data-aos-delay="500">Explore Events</a>
             </div>
         </div>
@@ -743,19 +754,25 @@
         <div class="container">
             <div class="section-title" data-aos="fade-up">
                 <h2>About The Event</h2>
-                <p>Talents Meet 2025 is a premier inter-collegiate festival that brings together the brightest minds and most talented individuals from across the region.</p>
+                <p>Talents Meet 2025 is a premier inter-collegiate festival that brings together the brightest minds and
+                    most talented individuals from across the region.</p>
             </div>
-            
+
             <div class="about-content">
                 <div class="about-text" data-aos="fade-right" data-aos-delay="200">
                     <h3>Where Talent Meets Opportunity</h3>
-                    <p>Talents Meet is an annual cultural and technical extravaganza that provides a platform for students to showcase their skills, learn from experts, and compete with the best talents from various institutions.</p>
-                    <p>With over 50 events spanning technical, cultural, literary, and fine arts categories, Talents Meet 2025 promises to be bigger and better than ever before.</p>
-                    <p>Our mission is to foster creativity, innovation, and healthy competition among the youth while providing them with opportunities for personal and professional growth.</p><br>
+                    <p>Talents Meet is an annual cultural and technical extravaganza that provides a platform for
+                        students to showcase their skills, learn from experts, and compete with the best talents from
+                        various institutions.</p>
+                    <p>With over 50 events spanning technical, cultural, literary, and fine arts categories, Talents
+                        Meet 2025 promises to be bigger and better than ever before.</p>
+                    <p>Our mission is to foster creativity, innovation, and healthy competition among the youth while
+                        providing them with opportunities for personal and professional growth.</p><br>
                     <a href="#" class="btn">Download Brochure</a>
                 </div>
                 <div class="about-image" data-aos="fade-left" data-aos-delay="300">
-                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About Talents Meet">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="About Talents Meet">
                 </div>
             </div>
         </div>
@@ -766,32 +783,36 @@
         <div class="container">
             <div class="section-title" data-aos="fade-up">
                 <h2>Events & Competitions</h2>
-                <p>Explore our diverse range of stage and non-stage events that cater to various talents and interests.</p>
+                <p>Explore our diverse range of stage and non-stage events that cater to various talents and interests.
+                </p>
             </div>
-            
+
             <div class="events-wrapper" style="position: relative;">
                 <div class="event-nav prev" id="eventPrev">
                     <i class="fas fa-chevron-left"></i>
                 </div>
-                
+
                 <div class="events-container" id="eventsContainer">
                     <div class="event-card" data-aos="fade-up" data-aos-delay="100">
                         <div class="event-image">
-                            <img src="https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg" alt="Dance Competition">
+                            <img src="https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg"
+                                alt="Dance Competition">
                         </div>
                         <div class="event-details">
                             <h3>Dance Competition</h3>
-                            <p>Showcase your dancing skills in solo or group categories. Various dance forms are welcome.</p>
+                            <p>Showcase your dancing skills in solo or group categories. Various dance forms are
+                                welcome.</p>
                             <div class="event-meta">
                                 <span><i class="far fa-calendar"></i> 15 Oct 2025</span>
                                 <span><i class="fas fa-map-marker-alt"></i> Main Stage</span>
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="event-card" data-aos="fade-up" data-aos-delay="200">
                         <div class="event-image">
-                            <img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Coding Challenge">
+                            <img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                alt="Coding Challenge">
                         </div>
                         <div class="event-details">
                             <h3>Coding Challenge</h3>
@@ -802,10 +823,11 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="event-card" data-aos="fade-up" data-aos-delay="300">
                         <div class="event-image">
-                            <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Music Battle">
+                            <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                alt="Music Battle">
                         </div>
                         <div class="event-details">
                             <h3>Music Battle</h3>
@@ -816,10 +838,11 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="event-card" data-aos="fade-up" data-aos-delay="400">
                         <div class="event-image">
-                            <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Robotics Workshop">
+                            <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                alt="Robotics Workshop">
                         </div>
                         <div class="event-details">
                             <h3>Robotics Workshop</h3>
@@ -830,10 +853,11 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="event-card" data-aos="fade-up" data-aos-delay="500">
                         <div class="event-image">
-                            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Debate Competition">
+                            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                alt="Debate Competition">
                         </div>
                         <div class="event-details">
                             <h3>Debate Competition</h3>
@@ -845,12 +869,12 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="event-nav next" id="eventNext">
                     <i class="fas fa-chevron-right"></i>
                 </div>
             </div>
-            
+
             <div style="text-align: center; margin-top: 30px;" data-aos="fade-up">
                 <a href="#" class="btn">View All Events</a>
             </div>
@@ -864,7 +888,7 @@
                 <h2>Gallery</h2>
                 <p>Take a look at moments from previous editions of Talents Meet.</p>
             </div>
-            
+
             <div class="gallery-grid">
                 <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
                     <img src="https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg" alt="Gallery Image">
@@ -872,57 +896,64 @@
                         <h4>Dance Performance</h4>
                     </div>
                 </div>
-                
+
                 <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
-                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gallery Image">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Gallery Image">
                     <div class="gallery-overlay">
                         <h4>Coding Competition</h4>
                     </div>
                 </div>
-                
+
                 <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
-                    <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gallery Image">
+                    <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Gallery Image">
                     <div class="gallery-overlay">
                         <h4>Robotics Exhibition</h4>
                     </div>
                 </div>
-                
+
                 <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400">
-                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gallery Image">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Gallery Image">
                     <div class="gallery-overlay">
                         <h4>Art Display</h4>
                     </div>
                 </div>
-                
+
                 <div class="gallery-item" data-aos="zoom-in" data-aos-delay="500">
-                    <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gallery Image">
+                    <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Gallery Image">
                     <div class="gallery-overlay">
                         <h4>Music Performance</h4>
                     </div>
                 </div>
-                
+
                 <div class="gallery-item" data-aos="zoom-in" data-aos-delay="600">
-                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gallery Image">
+                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Gallery Image">
                     <div class="gallery-overlay">
                         <h4>Drama Act</h4>
                     </div>
                 </div>
 
                 <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
-                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gallery Image">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Gallery Image">
                     <div class="gallery-overlay">
                         <h4>Coding Competition</h4>
                     </div>
                 </div>
 
                 <div class="gallery-item" data-aos="zoom-in" data-aos-delay="500">
-                    <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gallery Image">
+                    <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Gallery Image">
                     <div class="gallery-overlay">
                         <h4>Music Performance</h4>
                     </div>
                 </div>
             </div>
-            
+
             <div style="text-align: center; margin-top: 30px;" data-aos="fade-up">
                 <a href="#" class="btn">View Full Gallery</a>
             </div>
@@ -936,7 +967,7 @@
                 <h2>Frequently Asked Questions</h2>
                 <p>Find answers to common questions about Talents Meet 2025.</p>
             </div>
-            
+
             <div class="faq-container">
                 <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
                     <div class="faq-question">
@@ -944,47 +975,57 @@
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer">
-                        <p>Talents Meet 2025 is open to all undergraduate and postgraduate students from recognized colleges and universities. Some events may have specific eligibility criteria which will be mentioned in the event rules.</p>
+                        <p>Talents Meet 2025 is open to all undergraduate and postgraduate students from recognized
+                            colleges and universities. Some events may have specific eligibility criteria which will be
+                            mentioned in the event rules.</p>
                     </div>
                 </div>
-                
+
                 <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
                     <div class="faq-question">
                         <span>How can I register for events?</span>
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer">
-                        <p>You can register for events through our official website. Create an account, select the events you wish to participate in, and complete the registration process. Some events may require additional information or auditions.</p>
+                        <p>You can register for events through our official website. Create an account, select the
+                            events you wish to participate in, and complete the registration process. Some events may
+                            require additional information or auditions.</p>
                     </div>
                 </div>
-                
+
                 <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
                     <div class="faq-question">
                         <span>Is there a registration fee?</span>
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer">
-                        <p>Registration fees vary by event. Some events are free to participate in, while others may have a nominal fee to cover materials and resources. Check the individual event pages for specific fee information.</p>
+                        <p>Registration fees vary by event. Some events are free to participate in, while others may
+                            have a nominal fee to cover materials and resources. Check the individual event pages for
+                            specific fee information.</p>
                     </div>
                 </div>
-                
+
                 <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
                     <div class="faq-question">
                         <span>Can I participate in multiple events?</span>
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer">
-                        <p>Yes, you can participate in multiple events as long as the event schedules don't conflict. We recommend checking the event timetable before registering to avoid any scheduling issues.</p>
+                        <p>Yes, you can participate in multiple events as long as the event schedules don't conflict. We
+                            recommend checking the event timetable before registering to avoid any scheduling issues.
+                        </p>
                     </div>
                 </div>
-                
+
                 <div class="faq-item" data-aos="fade-up" data-aos-delay="500">
                     <div class="faq-question">
                         <span>How will the results be announced?</span>
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="faq-answer">
-                        <p>Results will be announced on our website and through our mobile app. Winners will be notified personally and prizes will be distributed during the closing ceremony or through your institution coordinator.</p>
+                        <p>Results will be announced on our website and through our mobile app. Winners will be notified
+                            personally and prizes will be distributed during the closing ceremony or through your
+                            institution coordinator.</p>
                     </div>
                 </div>
             </div>
@@ -998,12 +1039,13 @@
                 <h2>Contact Us</h2>
                 <p>Have questions or need assistance? Get in touch with our team.</p>
             </div>
-            
+
             <div class="contact-container">
                 <div class="contact-info" data-aos="fade-right" data-aos-delay="200">
                     <h3>Get In Touch</h3>
-                    <p>We're here to answer any questions you may have about Talents Meet 2025. Reach out to us and we'll respond as soon as we can.</p>
-                    
+                    <p>We're here to answer any questions you may have about Talents Meet 2025. Reach out to us and
+                        we'll respond as soon as we can.</p>
+
                     <div class="contact-details">
                         <div>
                             <i class="fas fa-map-marker-alt"></i>
@@ -1023,29 +1065,29 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="contact-form" data-aos="fade-left" data-aos-delay="300">
                     <form>
                         <div class="form-group">
                             <label for="name">Full Name</label>
                             <input type="text" id="name" class="form-control" placeholder="Your Name">
                         </div>
-                        
+
                         <div class="form-group">
                             <label for="email">Email Address</label>
                             <input type="email" id="email" class="form-control" placeholder="Your Email">
                         </div>
-                        
+
                         <div class="form-group">
                             <label for="subject">Subject</label>
                             <input type="text" id="subject" class="form-control" placeholder="Subject">
                         </div>
-                        
+
                         <div class="form-group">
                             <label for="message">Message</label>
                             <textarea id="message" class="form-control" placeholder="Your Message"></textarea>
                         </div>
-                        
+
                         <button type="submit" class="btn">Send Message</button>
                     </form>
                 </div>
@@ -1068,7 +1110,7 @@
                         <a href="#"><i class="fab fa-youtube"></i></a>
                     </div>
                 </div>
-                
+
                 <div class="footer-column" data-aos="fade-up" data-aos-delay="200">
                     <h3>Quick Links</h3>
                     <ul>
@@ -1080,7 +1122,7 @@
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="footer-column" data-aos="fade-up" data-aos-delay="300">
                     <h3>Important Links</h3>
                     <ul>
@@ -1092,7 +1134,7 @@
                         <li><a href="#">Certificates</a></li>
                     </ul>
                 </div>
-                
+
                 <div class="footer-column" data-aos="fade-up" data-aos-delay="400">
                     <h3>Newsletter</h3>
                     <p>Subscribe to our newsletter to get the latest updates about events and schedules.</p><br>
@@ -1104,7 +1146,7 @@
                     </form>
                 </div>
             </div>
-            
+
             <div class="copyright">
                 <p>&copy; 2025 Talents Meet. All Rights Reserved.</p>
             </div>
@@ -1127,21 +1169,21 @@
             const eventDate = new Date('October 15, 2025 00:00:00').getTime();
             const now = new Date().getTime();
             const distance = eventDate - now;
-            
+
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
             const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-            
+
             document.getElementById('days').innerText = days.toString().padStart(2, '0');
             document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
             document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
             document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
         }
-        
+
         setInterval(updateCountdown, 1000);
         updateCountdown();
-        
+
         // FAQ Toggle
         document.querySelectorAll('.faq-question').forEach(question => {
             question.addEventListener('click', () => {
@@ -1149,15 +1191,15 @@
                 item.classList.toggle('active');
             });
         });
-        
+
         // Mobile Navigation
         const hamburger = document.querySelector('.hamburger');
         const navLinks = document.querySelector('.nav-links');
-        
+
         hamburger.addEventListener('click', () => {
             navLinks.classList.toggle('active');
         });
-        
+
         // Header Scroll Effect
         window.addEventListener('scroll', () => {
             const header = document.querySelector('header');
@@ -1167,22 +1209,22 @@
                 header.classList.remove('scrolled');
             }
         });
-        
+
         // Smooth Scrolling for Navigation Links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
+            anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                
+
                 const targetId = this.getAttribute('href');
                 if (targetId === '#') return;
-                
+
                 const targetElement = document.querySelector(targetId);
                 if (targetElement) {
                     window.scrollTo({
                         top: targetElement.offsetTop - 80,
                         behavior: 'smooth'
                     });
-                    
+
                     // Close mobile menu if open
                     navLinks.classList.remove('active');
                 }
@@ -1195,16 +1237,16 @@
         const eventNext = document.getElementById('eventNext');
         const eventCards = document.querySelectorAll('.event-card');
         const cardWidth = eventCards[0].offsetWidth + 20; // Width + gap
-        
+
         // Manual navigation
         eventPrev.addEventListener('click', () => {
             eventsContainer.scrollBy({ left: -cardWidth, behavior: 'smooth' });
         });
-        
+
         eventNext.addEventListener('click', () => {
             eventsContainer.scrollBy({ left: cardWidth, behavior: 'smooth' });
         });
-        
+
         // Auto-scroll
         let autoScrollInterval = setInterval(() => {
             // Check if we're at the end
@@ -1216,12 +1258,12 @@
                 eventsContainer.scrollBy({ left: cardWidth, behavior: 'smooth' });
             }
         }, 3000); // Scroll every 3 seconds
-        
+
         // Pause auto-scroll on hover
         eventsContainer.addEventListener('mouseenter', () => {
             clearInterval(autoScrollInterval);
         });
-        
+
         eventsContainer.addEventListener('mouseleave', () => {
             autoScrollInterval = setInterval(() => {
                 if (eventsContainer.scrollLeft + eventsContainer.offsetWidth >= eventsContainer.scrollWidth - 10) {
@@ -1233,4 +1275,5 @@
         });
     </script>
 </body>
+
 </html>

@@ -50,18 +50,18 @@
             border-radius: 12px;
             overflow: hidden;
             background: #ffffff;
-            border: 1.5px solid #6366f1;
+            border: 1.5px solid #1DB0A8;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
             position: relative;
         }
 
         /* Top Header */
         .card-header {
-            background: #4f46e5;
+            background: #106E69;
             color: #ffffff;
             text-align: center;
             padding: 10px 8px 8px 8px;
-            border-bottom: 3px solid #f59e0b;
+            border-bottom: 3px solid #F7BD35;
         }
         .fest-title {
             font-size: 13pt;
@@ -114,7 +114,7 @@
             height: 85px;
             margin: 0 auto;
             border-radius: 6px;
-            border: 2px solid #4f46e5;
+            border: 2px solid #1DB0A8;
             padding: 2px;
             background: #ffffff;
             display: inline-block;
@@ -200,7 +200,7 @@
             line-height: 1.3;
             max-height: 38px;
             overflow: hidden;
-            border-left: 3px solid #4f46e5;
+            border-left: 3px solid #1DB0A8;
         }
         .events-strip strong {
             color: #334155;
