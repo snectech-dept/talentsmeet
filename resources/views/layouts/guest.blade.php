@@ -18,18 +18,18 @@
 
 <body class="font-sans text-gray-900 antialiased">
     <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100 dark:bg-gray-900">
-            <div class="mb-2">
-                <a href="/">
-                    <img src="{{ asset('assets/images/1-01.png') }}" alt="Talents Meet 2026 Logo"
-                        class="h-20 w-auto max-w-[280px] object-contain transition-transform duration-200 hover:scale-105">
-                </a>
-            </div>
-
-            <div
-                class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
+        <div class="mb-2">
+            <a href="/">
+                <img src="{{ asset('assets/images/1-01.png') }}" alt="Talents Meet 2026 Logo"
+                    class="h-20 w-auto max-w-[280px] object-contain transition-transform duration-200 hover:scale-105">
+            </a>
         </div>
+
+        <div
+            class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg">
+            {{ $slot }}
+        </div>
+    </div>
 </body>
 
 </html>

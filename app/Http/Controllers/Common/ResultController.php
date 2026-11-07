@@ -166,108 +166,150 @@ class ResultController extends Controller
     }
     public function leaderboard()
     {
-        // Fetch all events with results and points
-        $events = Event::with(['result', 'categories', 'pointsCategory'])
-            ->where('status', 'result_published')
-            ->orderBy('name')
-            ->get();
+        try {
+            // Fetch all events with results and points
+            $events = Event::with(['result', 'categories', 'pointsCategory'])
+                ->where('status', 'result_published')
+                ->orderBy('name')
+                ->get();
 
-        // Collect all student IDs from results
-        $eventParticipantIds = [];
-        foreach ($events as $event) {
-            if ($event->result) {
-                $eventParticipantIds = array_merge(
-                    $eventParticipantIds,
-                    $event->result->first ?? [],
-                    $event->result->second ?? [],
-                    $event->result->third ?? []
-                );
+            // Collect all student IDs from results
+            $eventParticipantIds = [];
+            foreach ($events as $event) {
+                if ($event->result) {
+                    $eventParticipantIds = array_merge(
+                        $eventParticipantIds,
+                        $event->result->first ?? [],
+                        $event->result->second ?? [],
+                        $event->result->third ?? []
+                    );
+                }
             }
-        }
 
-        // Get students and their slots
-        $students = Student::whereIn('id', $eventParticipantIds)->get()->keyBy('id');
-        $slots = Slot::whereIn('student_id', $students->keys())->get()->groupBy('student_id');
+            // Get students and their slots
+            $students = Student::whereIn('id', $eventParticipantIds)->get()->keyBy('id');
+            $slots = collect();
 
-        // Get all institutions and categories
-        $institutions = Institution::orderBy('name')->get()->keyBy('id');
-        $allStudentCategories = Category::orderBy('name')->pluck('name')->toArray();
-
-        // Initialize points arrays with 0
-        $institutionPoints = [];
-        $categoryInstitutionPoints = [];
-        foreach ($institutions as $instId => $inst) {
-            $institutionPoints[$instId] = 0;
-            foreach ($allStudentCategories as $cat) {
-                $categoryInstitutionPoints[$cat][$instId] = 0;
-            }
-        }
-
-        // Calculate points
-        foreach ($events as $event) {
-            $points = $event->pointsCategory;
-            if (!$points || !$event->result) continue;
-
-            $prizes = ['first' => $points->first, 'second' => $points->second, 'third' => $points->third];
-
-            foreach ($prizes as $position => $value) {
-                $winnerIds = $event->result->$position ?? [];
-                if (empty($winnerIds)) continue;
-
-                $groupedBySlot = [];
-                foreach ($winnerIds as $sid) {
-                    $slotNo = optional($slots->get($sid)->first())->slot_no ?? null;
-                    $groupedBySlot[$slotNo ?? "solo_{$sid}"][] = $sid;
+            try {
+                // Defensive class existence check and fallback for Linux case-sensitivity
+                if (!class_exists(\App\Models\Slot::class, false)) {
+                    $candidates = [
+                        app_path('Models/Slot.php'),
+                        app_path('Models/slot.php'),
+                    ];
+                    foreach ($candidates as $candidate) {
+                        if (file_exists($candidate)) {
+                            require_once $candidate;
+                            break;
+                        }
+                    }
                 }
 
-                foreach ($groupedBySlot as $slotKey => $members) {
-                    $awarded = false;
-                    foreach ($members as $sid) {
-                        $student = $students[$sid] ?? null;
-                        if (!$student) continue;
+                if (class_exists(\App\Models\Slot::class)) {
+                    $slots = Slot::whereIn('student_id', $students->keys())->get()->groupBy('student_id');
+                }
+            } catch (\Throwable $slotException) {
+                \Log::warning('Slot model lookup failed in leaderboard: ' . $slotException->getMessage());
+                $slots = collect();
+            }
 
-                        $instId = $student->institution_id ?? null;
-                        $studentCategory = $student->category->name ?? 'Uncategorized';
+            // Get all institutions and categories
+            $institutions = Institution::orderBy('name')->get()->keyBy('id');
+            $allStudentCategories = Category::orderBy('name')->pluck('name')->toArray();
 
-                        if (!$awarded && $instId) {
-                            $institutionPoints[$instId] += $value;
-                            $categoryInstitutionPoints[$studentCategory][$instId] += $value;
-                            $awarded = true;
+            // Initialize points arrays with 0
+            $institutionPoints = [];
+            $categoryInstitutionPoints = [];
+            foreach ($institutions as $instId => $inst) {
+                $institutionPoints[$instId] = 0;
+                foreach ($allStudentCategories as $cat) {
+                    $categoryInstitutionPoints[$cat][$instId] = 0;
+                }
+            }
+
+            // Calculate points
+            foreach ($events as $event) {
+                $points = $event->pointsCategory;
+                if (!$points || !$event->result) continue;
+
+                $prizes = ['first' => $points->first, 'second' => $points->second, 'third' => $points->third];
+
+                foreach ($prizes as $position => $value) {
+                    $winnerIds = $event->result->$position ?? [];
+                    if (empty($winnerIds)) continue;
+
+                    $groupedBySlot = [];
+                    foreach ($winnerIds as $sid) {
+                        $slotRecord = $slots->has($sid) ? $slots->get($sid)?->first() : null;
+                        $slotNo = $slotRecord?->slot_no ?? null;
+                        $groupedBySlot[$slotNo ?? "solo_{$sid}"][] = $sid;
+                    }
+
+                    foreach ($groupedBySlot as $slotKey => $members) {
+                        $awarded = false;
+                        foreach ($members as $sid) {
+                            $student = $students[$sid] ?? null;
+                            if (!$student) continue;
+
+                            $instId = $student->institution_id ?? null;
+                            $studentCategory = $student->category->name ?? 'Uncategorized';
+
+                            if (!$awarded && $instId) {
+                                $institutionPoints[$instId] += $value;
+                                $categoryInstitutionPoints[$studentCategory][$instId] += $value;
+                                $awarded = true;
+                            }
                         }
                     }
                 }
             }
-        }
 
-        // Persist points
-        InstitutionLeaderboard::truncate();
-        foreach ($institutionPoints as $instId => $points) {
-            InstitutionLeaderboard::create([
-                'institution_id' => $instId,
-                'total_points'   => $points
-            ]);
-        }
-
-        CategoryLeaderboard::truncate();
-        foreach ($categoryInstitutionPoints as $cat => $instPoints) {
-            foreach ($instPoints as $instId => $points) {
-                CategoryLeaderboard::create([
-                    'category_name'  => $cat,
+            // Persist points
+            InstitutionLeaderboard::truncate();
+            foreach ($institutionPoints as $instId => $points) {
+                InstitutionLeaderboard::create([
                     'institution_id' => $instId,
                     'total_points'   => $points
                 ]);
             }
+
+            CategoryLeaderboard::truncate();
+            foreach ($categoryInstitutionPoints as $cat => $instPoints) {
+                foreach ($instPoints as $instId => $points) {
+                    CategoryLeaderboard::create([
+                        'category_name'  => $cat,
+                        'institution_id' => $instId,
+                        'total_points'   => $points
+                    ]);
+                }
+            }
+
+            // Sort institution points descending
+            arsort($institutionPoints);
+
+            return view('leaderboard.index', compact(
+                'institutionPoints',
+                'categoryInstitutionPoints',
+                'institutions',
+                'allStudentCategories'
+            ));
+        } catch (\Throwable $e) {
+            \Log::error('Leaderboard calculation failed: ' . $e->getMessage(), [
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            $institutions = Institution::orderBy('name')->get()->keyBy('id');
+            $allStudentCategories = Category::orderBy('name')->pluck('name')->toArray();
+            $institutionPoints = [];
+            $categoryInstitutionPoints = [];
+
+            return view('leaderboard.index', compact(
+                'institutionPoints',
+                'categoryInstitutionPoints',
+                'institutions',
+                'allStudentCategories'
+            ))->with('error', 'Leaderboard points could not be calculated: ' . $e->getMessage());
         }
-
-        // Sort institution points descending
-        arsort($institutionPoints);
-
-        return view('leaderboard.index', compact(
-            'institutionPoints',
-            'categoryInstitutionPoints',
-            'institutions',
-            'allStudentCategories'
-        ));
     }
 
 }
