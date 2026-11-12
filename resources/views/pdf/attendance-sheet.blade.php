@@ -201,9 +201,109 @@
         tr {
             page-break-inside: avoid;
         }
+
+        /* Top Header with Logo */
+        .top-header {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 3.5mm;
+        }
+
+        .top-header td {
+            border: none;
+            vertical-align: middle;
+            padding: 0;
+        }
+
+        .top-logo-cell {
+            width: 25%;
+            text-align: left;
+        }
+
+        .top-logo-img {
+            max-height: 48px;
+            max-width: 160px;
+            display: inline-block;
+        }
+
+        .top-title-cell {
+            width: 50%;
+            text-align: center;
+        }
+
+        .festival-name {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #106E69;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .sheet-title {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #1e293b;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 2px;
+        }
+
+        .top-meta-cell {
+            width: 25%;
+            text-align: right;
+            font-size: 8pt;
+            color: #475569;
+            line-height: 1.4;
+        }
     </style>
 </head>
 <body>
+
+@php
+    $logoBase64 = null;
+    $possibleLogos = [
+        public_path('assets/images/attendance-logo.png'),
+        public_path('assets/images/logo-badge.png'),
+        public_path('assets/images/1-01.png'),
+        public_path('assets/images/logo.png'),
+    ];
+
+    if (\App\Models\Setting::get('logo')) {
+        array_unshift($possibleLogos, storage_path('app/public/' . \App\Models\Setting::get('logo')));
+    }
+
+    foreach ($possibleLogos as $path) {
+        if ($path && file_exists($path)) {
+            $data = @file_get_contents($path);
+            if ($data) {
+                $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+                if ($ext === 'jpg') $ext = 'jpeg';
+                $logoBase64 = 'data:image/' . $ext . ';base64,' . base64_encode($data);
+                break;
+            }
+        }
+    }
+@endphp
+
+    {{-- Top Header with Logo --}}
+    <table class="top-header">
+        <tr>
+            <td class="top-logo-cell">
+                @if($logoBase64)
+                    <img src="{{ $logoBase64 }}" class="top-logo-img" alt="Logo">
+                @endif
+            </td>
+            <td class="top-title-cell">
+                <div class="festival-name">{{ $siteName ?? "SNEC Talents Meet '26" }}</div>
+                <div class="sheet-title">PARTICIPANT ATTENDANCE SHEET</div>
+            </td>
+            <td class="top-meta-cell">
+                <div><strong>Date:</strong> {{ date('d M Y') }}</div>
+                <div><strong>Total Students:</strong> {{ $students->count() }}</div>
+            </td>
+        </tr>
+    </table>
 
     <table class="sheet-table">
         <thead>

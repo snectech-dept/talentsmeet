@@ -1,7 +1,13 @@
 {
     "kartika": {
         "normal": "D:\\Laravel Project\\talents_meet\\talents_meet\\storage\\fonts\/kartika_normal_8ac77bb1c3dbc3e661f342e7c266310b",
-        "bold": "D:\\Laravel Project\\talents_meet\\talents_meet\\storage\\fonts\/kartika_bold_8ac77bb1c3dbc3e661f342e7c266310b",
-        "600": "kartika_600_8ac77bb1c3dbc3e661f342e7c266310b"
+        "bold": "kartika_bold_8ac77bb1c3dbc3e661f342e7c266310b"
+    },
+    "anekmalayalam": {
+        "normal": "anekmalayalam_normal_b2c8a896dcb794b2d198a25cbb42ca5b"
+    },
+    "poppins": {
+        "bold": "D:\\Laravel Project\\talents_meet\\talents_meet\\storage\\fonts\/poppins_bold_b475bcae3e579b9878143f2dd5d8b22f",
+        "bold_italic": "poppins_bold_italic_dd1921f0f7505e7b14a6551fe1b11b9f"
     }
 }

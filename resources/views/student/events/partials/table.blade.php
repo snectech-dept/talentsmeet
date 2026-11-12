@@ -34,7 +34,7 @@
                         $result = $event->result ?? null;
                         $studentResult = null;
                         $hasCategory = $student 
-                            ? $event->categories->pluck('id')->contains($student->category_id)
+                            ? $event->isStudentEligible($student)
                             : false;
 
                         if($result && $student){

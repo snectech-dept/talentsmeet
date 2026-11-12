@@ -1,348 +1,439 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>Student ID Cards - {{ $siteName ?? "Talents Meet" }}</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Talent ID - {{ $siteName ?? 'SNEC Talents Meet 2026' }}</title>
     <style>
         @page {
-            margin: 8mm;
+            margin: 8mm 6mm;
             size: A4 portrait;
         }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
+
         @font-face {
-            font-family: 'MalayalamFont';
+            font-family: 'Poppins';
+            src: url('{{ public_path('fonts/Poppins-Bold.ttf') }}') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Poppins';
+            src: url('{{ public_path('fonts/Poppins-BoldItalic.ttf') }}') format('truetype');
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        @font-face {
+            font-family: 'AnekMalayalam';
             src: url('{{ public_path('fonts/AnekMalayalam-Regular.ttf') }}') format('truetype');
             font-weight: normal;
             font-style: normal;
         }
-        @font-face {
-            font-family: 'Kartika';
-            src: url('{{ public_path('fonts/kartika.ttf') }}') format('truetype');
-            font-weight: normal;
-            font-style: normal;
-        }
+
         body {
-            font-family: 'MalayalamFont', 'Kartika', 'DejaVu Sans', sans-serif;
-            color: #2d3748;
+            font-family: 'Poppins', 'AnekMalayalam', 'Helvetica', 'Arial', sans-serif;
+            color: #ffffff;
             background: #ffffff;
             -webkit-print-color-adjust: exact;
         }
 
-        .card-wrapper {
-            margin: 0 auto;
+        .pass-wrapper {
+            margin: 0 auto 8mm auto;
             page-break-inside: avoid;
-            page-break-after: always;
-            padding: 10px 0;
+            width: 198mm;
         }
 
-        .card-wrapper:last-child {
-            page-break-after: avoid;
+        /* Dotted cut line between passes */
+        .cut-guide {
+            text-align: center;
+            font-size: 6pt;
+            color: #94a3b8;
+            letter-spacing: 2px;
+            margin-bottom: 2mm;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 1mm;
         }
 
-        .id-card {
-            width: 86mm;
-            height: 125mm;
-            margin: 0 auto;
-            border-radius: 12px;
-            overflow: hidden;
-            background: #ffffff;
-            border: 1.5px solid #1DB0A8;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        /* ID Card Container matching official vector artwork proportions (2.828 : 1) */
+        .card-container {
             position: relative;
-        }
-
-        /* Top Header */
-        .card-header {
-            background: #106E69;
-            color: #ffffff;
-            text-align: center;
-            padding: 10px 8px 8px 8px;
-            border-bottom: 3px solid #F7BD35;
-        }
-        .fest-title {
-            font-size: 13pt;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            line-height: 1.2;
-            color: #ffffff;
-        }
-        .fest-subtitle {
-            font-size: 7.5pt;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: #fbbf24;
-            margin-top: 2px;
-        }
-
-        /* Badge section for chest number */
-        .chest-badge-container {
-            text-align: center;
-            margin-top: 6px;
-            margin-bottom: 4px;
-        }
-        .chest-badge {
-            display: inline-block;
-            background: #1e1b4b;
-            color: #fbbf24;
-            padding: 3px 14px;
-            border-radius: 14px;
-            font-size: 9pt;
-            font-weight: 700;
-            letter-spacing: 1px;
-            border: 1px dashed #f59e0b;
-        }
-        .chest-badge .chest-num {
-            font-size: 13pt;
-            font-weight: 900;
-            color: #ffffff;
-            margin-left: 4px;
-        }
-
-        /* Photo Area */
-        .photo-container {
-            text-align: center;
-            margin: 4px auto 6px auto;
-        }
-        .photo-frame {
-            width: 75px;
-            height: 85px;
-            margin: 0 auto;
+            width: 198mm;
+            height: 70mm;
+            overflow: hidden;
             border-radius: 6px;
-            border: 2px solid #1DB0A8;
-            padding: 2px;
-            background: #ffffff;
-            display: inline-block;
         }
-        .photo-frame img {
+
+        /* Vector background template */
+        .card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 198mm;
+            height: 70mm;
+            z-index: 1;
+        }
+
+        /* Student Photo Box (aligned over vector placeholder) */
+        .photo-box {
+            position: absolute;
+            left: 7.17%;
+            top: 35.60%;
+            width: 12.77%;
+            height: 43.99%;
+            z-index: 10;
+            overflow: hidden;
+            border-radius: 4px;
+            background: #000000;
+        }
+
+        .photo-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 4px;
             display: block;
         }
+
         .photo-placeholder {
             width: 100%;
             height: 100%;
-            background: #e2e8f0;
-            border-radius: 4px;
-            line-height: 85px;
-            font-size: 8pt;
-            color: #64748b;
+            background: #1e293b;
+            color: #94a3b8;
+            font-size: 6.5pt;
+            font-weight: bold;
             text-align: center;
-            font-weight: 600;
+            line-height: 30mm;
+            letter-spacing: 1px;
         }
 
-        /* Student Name */
-        .student-name {
+        /* Student Details Area (Right Panel Top) */
+        .student-info {
+            position: absolute;
+            left: 35.82%;
+            top: 2%;
+            width: 48%;
+            z-index: 10;
+            color: #ffffff;
+        }
+
+        .student-tbl {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        /* Chest No: Poppins Bold Italic */
+        .chest-row {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14pt;
+            font-weight: bold;
+            font-style: italic;
+            line-height: 1.0;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            padding-bottom: 2px;
+        }
+
+        /* Name, Section, Institution: Poppins Bold */
+        .lbl {
+            font-family: 'Poppins', sans-serif;
+            width: 56px;
+            font-size: 7.2pt;
+            font-weight: bold;
+            font-style: normal;
+            color: #ffffff;
+            vertical-align: top;
+            padding: 0.8px 0;
+            letter-spacing: 0.3px;
+        }
+
+        .sep {
+            font-family: 'Poppins', sans-serif;
+            width: 8px;
+            font-size: 7.2pt;
+            font-weight: bold;
+            font-style: normal;
+            color: #ffffff;
+            vertical-align: top;
             text-align: center;
-            font-size: 11pt;
-            font-weight: 800;
-            color: #1e1b4b;
-            text-transform: uppercase;
-            padding: 0 10px;
-            margin-bottom: 2px;
+            padding: 0.8px 0;
+        }
+
+        .val {
+            font-family: 'Poppins', sans-serif;
+            font-size: 7.2pt;
+            font-weight: bold;
+            font-style: normal;
+            color: #ffffff;
+            vertical-align: top;
+            padding: 0.8px 0;
             line-height: 1.2;
         }
 
-        .student-role {
-            text-align: center;
-            font-size: 7.5pt;
-            font-weight: 700;
-            color: #059669;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 6px;
-        }
-
-        /* Info Table */
-        .info-table {
-            width: 90%;
-            margin: 0 auto;
-            border-collapse: collapse;
-            font-size: 7.5pt;
-        }
-        .info-table td {
-            padding: 2.5px 4px;
-            vertical-align: top;
-        }
-        .info-label {
-            font-weight: 700;
-            color: #475569;
-            width: 28%;
-            text-transform: uppercase;
-            font-size: 6.8pt;
-        }
-        .info-colon {
-            width: 3%;
+        .val-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 8pt;
             font-weight: bold;
-            color: #64748b;
-        }
-        .info-value {
-            font-weight: 600;
-            color: #0f172a;
-            width: 69%;
+            font-style: normal;
+            text-transform: uppercase;
         }
 
-        /* Registered Events Pill */
-        .events-strip {
-            width: 90%;
-            margin: 6px auto 0 auto;
-            background: #f1f5f9;
-            border-radius: 5px;
-            padding: 4px 6px;
-            font-size: 6.5pt;
-            line-height: 1.3;
-            max-height: 38px;
+        .val-sec {
+            font-family: 'Poppins', sans-serif;
+            font-size: 7.2pt;
+            font-weight: bold;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+
+        .val-inst {
+            font-family: 'Poppins', sans-serif;
+            font-size: 6.2pt;
+            font-weight: bold;
+            font-style: normal;
+            text-transform: uppercase;
+            line-height: 1.15;
+            max-height: 8.5mm;
             overflow: hidden;
-            border-left: 3px solid #1DB0A8;
-        }
-        .events-strip strong {
-            color: #334155;
-            text-transform: uppercase;
-            font-size: 6.5pt;
-            display: block;
-            margin-bottom: 1px;
+            opacity: 0.95;
         }
 
-        /* Footer */
-        .card-footer {
+        /* Translucent Events Container (Right Panel Middle/Bottom) */
+        .events-box {
             position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: #1e1b4b;
-            color: #e2e8f0;
-            padding: 5px 8px;
-            text-align: center;
-            font-size: 6.5pt;
-            border-top: 2px solid #f59e0b;
+            left: 33.27%;
+            top: 37.38%;
+            width: 49.94%;
+            height: 52.54%;
+            z-index: 10;
+            padding: 3.5mm 3.5mm;
+            color: #ffffff;
+            overflow: hidden;
         }
-        .card-footer .auth-sign {
-            display: inline-block;
-            float: right;
-            border-top: 1px solid #94a3b8;
-            padding-top: 1px;
-            font-size: 6pt;
-            color: #cbd5e1;
-        }
-        .card-footer .id-number {
-            display: inline-block;
-            float: left;
-            font-size: 6pt;
-            color: #fbbf24;
+
+        .events-header {
+            font-family: 'Poppins', sans-serif;
+            font-size: 9.5pt;
             font-weight: bold;
+            font-style: italic;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+            margin-bottom: 2mm;
         }
-        .clear {
-            clear: both;
+
+        .events-list {
+            font-family: 'AnekMalayalam', 'Poppins', sans-serif;
+            font-size: 7.5pt;
+            font-weight: normal;
+            color: #ffffff;
+            line-height: 1.4;
+            max-height: 25mm;
+            overflow: hidden;
+        }
+
+        .event-item {
+            margin-bottom: 0.8mm;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .event-bullet {
+            display: inline-block;
+            margin-right: 3px;
         }
     </style>
 </head>
+
 <body>
 
-@foreach($students as $student)
-    <div class="card-wrapper">
-        <div class="id-card">
-            {{-- Header --}}
-            <div class="card-header">
-                <div class="fest-title">{{ $siteName ?? 'SNEC TalentsMeet \'25' }}</div>
-                <div class="fest-subtitle">{{ $headerText ?? 'Official Participant Identity Card' }}</div>
-            </div>
+    @php
+        /**
+         * Category / Section Template Resolver
+         * - Sanaviyya:        #1DB0A8 -> template_sanaviyya_{mode}.png
+         * - Sanaviyya Ulya:   #E14A4E -> template_ulya_{mode}.png
+         * - Bakalooriyya:     #96C227 -> template_bakalooriyya_{mode}.png
+         * - Majesteer:        #F7BD35 -> template_majesteer_{mode}.png
+         * - Other sections:   #1DB0A8 -> template_sanaviyya_{mode}.png
+         */
+        function getTemplateFile(?string $categoryName, string $mode): string
+        {
+            $raw = strtoupper(trim($categoryName ?? ''));
+            $cname = 'sanaviyya'; // Default / other
 
-            {{-- Chest No Badge --}}
-            <div class="chest-badge-container">
-                <span class="chest-badge">
-                    CHEST NO: <span class="chest-num">{{ $student->chest_no ?? 'N/A' }}</span>
-                </span>
-            </div>
+            if (str_contains($raw, 'ULYA') || str_contains($raw, 'OOLYA')) {
+                $cname = 'ulya';
+            } elseif (str_contains($raw, 'BAKALOOR') || str_contains($raw, 'DEGREE')) {
+                $cname = 'bakalooriyya';
+            } elseif (str_contains($raw, 'MAJEST') || str_contains($raw, 'PG')) {
+                $cname = 'majesteer';
+            }
 
-            {{-- Photo --}}
-            <div class="photo-container">
-                <div class="photo-frame">
-                    @php
-                        $photoSrc = null;
-                        if (!empty($student->profile_photo)) {
-                            $fullPhotoPath = storage_path('app/public/' . $student->profile_photo);
-                            if (file_exists($fullPhotoPath)) {
-                                $photoData = @file_get_contents($fullPhotoPath);
-                                if ($photoData) {
-                                    $photoType = pathinfo($fullPhotoPath, PATHINFO_EXTENSION);
-                                    $photoSrc = 'data:image/' . $photoType . ';base64,' . base64_encode($photoData);
-                                }
-                            }
-                        }
-                    @endphp
+            $m = ($mode === 'stage') ? 'stage' : 'nonstage';
+            return "template_{$cname}_{$m}.png";
+        }
 
-                    @if($photoSrc)
-                        <img src="{{ $photoSrc }}" alt="Photo">
+        // Helper to convert file to base64
+        function fileToBase64($path, $mime = 'image/png')
+        {
+            if (!file_exists($path)) {
+                return null;
+            }
+            $raw = @file_get_contents($path);
+            return $raw ? "data:{$mime};base64," . base64_encode($raw) : null;
+        }
+
+        // Cache base64 templates so disk is read only once
+        $templateCache = [];
+
+        // Build pass list with Stage and Non-Stage split
+        $passes = [];
+        foreach ($students as $student) {
+            // Collect photo
+            $photoSrc = null;
+            if (!empty($student->profile_photo)) {
+                $fullPath = storage_path('app/public/' . $student->profile_photo);
+                if (file_exists($fullPath)) {
+                    $ext = strtolower(pathinfo($fullPath, PATHINFO_EXTENSION));
+                    $mime = in_array($ext, ['jpg', 'jpeg']) ? 'image/jpeg' : 'image/png';
+                    $photoSrc = fileToBase64($fullPath, $mime);
+                }
+            }
+
+            // Separate Stage vs Non-Stage events
+            $stageEvents = $student->participations->filter(fn($p) => strtolower($p->event?->event_mode ?? '') === 'stage');
+            $nonStageEvents = $student->participations->filter(fn($p) => strtolower($p->event?->event_mode ?? '') !== 'stage');
+
+            // 1. Stage Pass
+            if ($stageEvents->isNotEmpty()) {
+                $tplName = getTemplateFile($student->category?->name ?? '', 'stage');
+                if (!isset($templateCache[$tplName])) {
+                    $tplPath = public_path('assets/images/id-cards/' . $tplName);
+                    $templateCache[$tplName] = fileToBase64($tplPath);
+                }
+
+                $passes[] = [
+                    'type' => 'stage',
+                    'student' => $student,
+                    'photo' => $photoSrc,
+                    'template' => $templateCache[$tplName],
+                    'header' => 'Stage Events :',
+                    'events' => $stageEvents->map(fn($p) => $p->event?->name)->filter()->values()->all(),
+                ];
+            }
+
+            // 2. Non-Stage Pass
+            if ($nonStageEvents->isNotEmpty()) {
+                $tplName = getTemplateFile($student->category?->name ?? '', 'nonstage');
+                if (!isset($templateCache[$tplName])) {
+                    $tplPath = public_path('assets/images/id-cards/' . $tplName);
+                    $templateCache[$tplName] = fileToBase64($tplPath);
+                }
+
+                $passes[] = [
+                    'type' => 'non-stage',
+                    'student' => $student,
+                    'photo' => $photoSrc,
+                    'template' => $templateCache[$tplName],
+                    'header' => 'Non-Stage Events :',
+                    'events' => $nonStageEvents->map(fn($p) => $p->event?->name)->filter()->values()->all(),
+                ];
+            }
+
+            // 3. Fallback if no registered events
+            if ($stageEvents->isEmpty() && $nonStageEvents->isEmpty()) {
+                $tplName = getTemplateFile($student->category?->name ?? '', 'nonstage');
+                if (!isset($templateCache[$tplName])) {
+                    $tplPath = public_path('assets/images/id-cards/' . $tplName);
+                    $templateCache[$tplName] = fileToBase64($tplPath);
+                }
+
+                $passes[] = [
+                    'type' => 'non-stage',
+                    'student' => $student,
+                    'photo' => $photoSrc,
+                    'template' => $templateCache[$tplName],
+                    'header' => 'Non-Stage Events :',
+                    'events' => ['General Entry / All Events'],
+                ];
+            }
+        }
+    @endphp
+
+    @foreach($passes as $pass)
+        @php
+            $st = $pass['student'];
+            $isStage = ($pass['type'] === 'stage');
+
+            // Institution name with stream
+            $instCode = $st->institution?->code ? ($st->institution->code . ' - ') : '';
+            $instFull = $instCode . ($st->institution?->name ?? 'N/A');
+            if ($st->institution?->stream?->name) {
+                $instFull .= ' (' . $st->institution->stream->name . ')';
+            }
+        @endphp
+
+        <div class="pass-wrapper">
+            <div class="cut-guide">&minus; &minus; &minus; &minus; &minus; &minus; &minus; &minus; &minus; &minus; &minus; CUT HERE &minus; &minus; &minus; &minus; &minus; &minus; &minus; &minus; &minus; &minus; &minus;</div>
+
+            <div class="card-container">
+                {{-- Background vector artwork matching official Talent ID design --}}
+                @if($pass['template'])
+                    <img class="card-bg" src="{{ $pass['template'] }}" alt="ID Card Template">
+                @endif
+
+                {{-- Student Photo (placed over black placeholder) --}}
+                <div class="photo-box">
+                    @if($pass['photo'])
+                        <img src="{{ $pass['photo'] }}" alt="Photo">
                     @else
                         <div class="photo-placeholder">PHOTO</div>
                     @endif
                 </div>
-            </div>
 
-            {{-- Student Name & Role --}}
-            <div class="student-name">{{ $student->name }}</div>
-            <div class="student-role">â˜… Participant â˜…</div>
-
-            {{-- Details Table --}}
-            <table class="info-table">
-                <tr>
-                    <td class="info-label">Reg ID</td>
-                    <td class="info-colon">:</td>
-                    <td class="info-value">#{{ $student->id }}</td>
-                </tr>
-                <tr>
-                    <td class="info-label">College</td>
-                    <td class="info-colon">:</td>
-                    <td class="info-value">{{ $student->institution?->name ?? 'N/A' }}</td>
-                </tr>
-                @if($student->institution?->stream?->name)
-                <tr>
-                    <td class="info-label">Stream</td>
-                    <td class="info-colon">:</td>
-                    <td class="info-value">{{ $student->institution->stream->name }}</td>
-                </tr>
-                @endif
-                <tr>
-                    <td class="info-label">Section</td>
-                    <td class="info-colon">:</td>
-                    <td class="info-value">{{ $student->category?->name ?? 'N/A' }}</td>
-                </tr>
-                @if($student->phone)
-                <tr>
-                    <td class="info-label">Contact</td>
-                    <td class="info-colon">:</td>
-                    <td class="info-value">{{ $student->phone }}</td>
-                </tr>
-                @endif
-            </table>
-
-            {{-- Registered Events list if any --}}
-            @php
-                $participations = $student->participations ?? collect();
-            @endphp
-            @if($participations->isNotEmpty())
-                <div class="events-strip">
-                    <strong>Events ({{ $participations->count() }}):</strong>
-                    {{ $participations->map(fn($p) => $p->event?->name)->filter()->join(', ') }}
+                {{-- Student Details (Chest No, Name, Section, Institution) --}}
+                <div class="student-info">
+                    <table class="student-tbl">
+                        <tr>
+                            <td colspan="3" class="chest-row">{{ $st->chest_no ?? 'N/A' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Name</td>
+                            <td class="sep">:</td>
+                            <td class="val val-name">{{ $st->name }}</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Section</td>
+                            <td class="sep">:</td>
+                            <td class="val val-sec">{{ $st->category?->name ?? 'GENERAL' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Institution</td>
+                            <td class="sep">:</td>
+                            <td class="val val-inst">{{ $instFull }}</td>
+                        </tr>
+                    </table>
                 </div>
-            @endif
 
-            {{-- Footer --}}
-            <div class="card-footer">
-                <span class="id-number">REG-{{ str_pad($student->id, 4, '0', STR_PAD_LEFT) }}</span>
-                <span class="auth-sign">Authorized Signatory</span>
-                <div class="clear"></div>
+                {{-- Translucent Events Container --}}
+                <div class="events-box">
+                    <div class="events-header">{{ $pass['header'] }}</div>
+                    <div class="events-list">
+                        @foreach($pass['events'] as $evName)
+                            <div class="event-item">
+                                <span class="event-bullet">&bull;</span> {{ $evName }}
+                            </div>
+                        @endforeach
+                    </div>
+            </div>
             </div>
         </div>
-    </div>
-@endforeach
+    @endforeach
 
 </body>
 </html>

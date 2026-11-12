@@ -41,7 +41,7 @@
                             <option value="">Search by name or reg no...</option>
                             @forelse($students as $student)
                                 <option value="{{ $student->id }}" {{ in_array($student->id, $registeredStudentIds) ? 'disabled' : '' }}>
-                                    {{ $student->name }} ({{ $student->chest_no ?? 'ID:' . $student->id }})
+                                    {{ $student->name }} ({{ $student->chest_no ?? 'ID:' . $student->id }}){{ $student->category ? ' — ' . $student->category->name : '' }}{{ in_array($student->id, $registeredStudentIds) ? ' [Already Registered]' : '' }}
                                 </option>
                             @empty
                                 <option value="">No eligible students found for this event.</option>

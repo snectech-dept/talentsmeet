@@ -100,8 +100,9 @@ class EventParticipationController extends Controller
             return redirect()->back()->with('error', 'Registration is closed for this event.');
         }
 
-        // Check if student category matches event
-        if (! $event->categories->pluck('id')->contains($student->category_id)) {
+        // Check if student category matches event (General events allow any student)
+        $event->load('categories');
+        if (! $event->isStudentEligible($student)) {
             return redirect()->back()->with('error', 'You are not eligible for this event.');
         }
 
@@ -145,12 +146,12 @@ class EventParticipationController extends Controller
     {
         $student = Auth::user()->studentProfile;
 
-        $query = \App\Models\EventParticipant::with(['event.categories', 'event.pointsCategory'])
+        $query = EventParticipant::with(['event.categories', 'event.pointsCategory'])
             ->where('student_id', $student->id)
             ->whereHas('event', function ($q) use ($request) {
                 if ($request->filled('category_id')) {
-                    $query->whereHas('categories', function($q) use ($request) {
-                        $q->whereIn('categories.id', (array)$request->category_id);
+                    $q->whereHas('categories', function ($cq) use ($request) {
+                        $cq->whereIn('categories.id', (array)$request->category_id);
                     });
                 }
                 if ($request->filled('event_mode')) {
@@ -167,8 +168,8 @@ class EventParticipationController extends Controller
         }
 
         $participations = $query->get();
-        $categories = \App\Models\Category::orderBy('name')->get();
-        $pointsCategories = \App\Models\PointsMaster::orderBy('point_category')->get();
+        $categories = Category::orderBy('name')->get();
+        $pointsCategories = PointsMaster::orderBy('point_category')->get();
 
         // Available statuses
         $statuses = [

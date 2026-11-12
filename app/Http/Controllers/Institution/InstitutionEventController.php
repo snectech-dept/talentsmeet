@@ -29,8 +29,8 @@ class InstitutionEventController extends Controller
 
         // Apply filters
         if ($request->filled('category_id')) {
-            $query->whereHas('categories', function($q) use ($request) {
-                $q->whereIn('categories.id', (array)$request->category_id);
+            $query->whereHas('categories', function ($q) use ($request) {
+                $q->whereIn('categories.id', (array) $request->category_id);
             });
         }
 
@@ -96,14 +96,23 @@ class InstitutionEventController extends Controller
                 ->with('error', "Registration for {$modeLabel} events is currently closed.");
         }
 
-        // Get category IDs linked to this event
-        $eventCategoryIds = $event->categories->pluck('id')->toArray();
+        $event->load('categories');
 
-        // Fetch students from this institution who belong to event categories
-        $students = $institution->students()
-            ->whereIn('category_id', $eventCategoryIds)
-            ->orderBy('name')
-            ->get();
+        // Fetch students from this institution
+        // If event is general, all students of this institution are eligible; otherwise filter by allowed categories
+        if ($event->isGeneral()) {
+            $students = $institution->students()
+                ->with('category')
+                ->orderBy('name')
+                ->get();
+        } else {
+            $eventCategoryIds = $event->categories->pluck('id')->toArray();
+            $students = $institution->students()
+                ->with('category')
+                ->whereIn('category_id', $eventCategoryIds)
+                ->orderBy('name')
+                ->get();
+        }
 
         // Already registered students for this event
         $registeredStudentIds = EventParticipant::where('event_id', $event->id)
@@ -130,6 +139,11 @@ class InstitutionEventController extends Controller
         $student = Student::where('id', $request->student_id)
             ->where('institution_id', $institution->id)
             ->firstOrFail();
+
+        // Validate category eligibility (General events allow any student)
+        if (!$event->isStudentEligible($student)) {
+            return back()->with('error', 'This student is not eligible for this event category.');
+        }
 
         if ($event->status !== 'upcoming') {
             return back()->with('error', 'Registration closed for this event.');
@@ -171,13 +185,13 @@ class InstitutionEventController extends Controller
         }
 
         if ($request->filled('category_id')) {
-            $query->whereHas('event.categories', function($q) use ($request) {
+            $query->whereHas('event.categories', function ($q) use ($request) {
                 $q->where('categories.id', $request->category_id);
             });
         }
 
         if ($request->filled('points_master_id')) {
-            $query->whereHas('event', function($q) use ($request) {
+            $query->whereHas('event', function ($q) use ($request) {
                 $q->where('points_master_id', $request->points_master_id);
             });
         }
@@ -190,7 +204,7 @@ class InstitutionEventController extends Controller
 
         $categories = Category::orderBy('name')->get();
         $pointsCategories = PointsMaster::orderBy('point_category')->get();
-        $events = \App\Models\Event::forInstitution($institution)->orderBy('name')->get();
+        $events = Event::forInstitution($institution)->orderBy('name')->get();
 
         $participantStatuses = [
             'registered' => 'Registered',

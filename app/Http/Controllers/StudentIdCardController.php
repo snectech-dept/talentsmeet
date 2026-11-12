@@ -127,7 +127,10 @@ class StudentIdCardController extends Controller
      */
     protected function generatePdf($students, string $filename)
     {
-        $siteName = Setting::get('site_name', "SNEC TalentsMeet '25");
+        ini_set('memory_limit', '512M');
+        set_time_limit(300);
+
+        $siteName = Setting::get('site_name', "SNEC TalentsMeet '26");
         $headerText = Setting::get('header_text', 'Official Participant Identity Card');
 
         $pdf = Pdf::loadView('pdf.student-id-card', [

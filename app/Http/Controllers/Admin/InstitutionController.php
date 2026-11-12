@@ -231,6 +231,9 @@ class InstitutionController extends Controller
      */
     public function downloadAttendanceSheet(Institution $institution)
     {
+        ini_set('memory_limit', '512M');
+        set_time_limit(300);
+
         $institution->load('stream');
 
         $students = $institution->students()

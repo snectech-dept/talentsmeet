@@ -153,4 +153,35 @@ class Event extends Model
 
         return true;
     }
+
+    /**
+     * Check if this event is a General event (open to all categories/sections).
+     * Events with no categories or with a category named 'GENERAL' are considered general.
+     */
+    public function isGeneral(): bool
+    {
+        if ($this->categories->isEmpty()) {
+            return true;
+        }
+
+        return $this->categories->contains(function ($cat) {
+            return strtoupper(trim($cat->name ?? '')) === 'GENERAL';
+        });
+    }
+
+    /**
+     * Check if a student is eligible for this event based on category.
+     */
+    public function isStudentEligible(?Student $student): bool
+    {
+        if (!$student) {
+            return false;
+        }
+
+        if ($this->isGeneral()) {
+            return true;
+        }
+
+        return $this->categories->contains('id', $student->category_id);
+    }
 }
