@@ -275,12 +275,48 @@
 
     foreach ($possibleLogos as $path) {
         if ($path && file_exists($path)) {
-            $data = @file_get_contents($path);
-            if ($data) {
+            try {
                 $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
-                if ($ext === 'jpg') $ext = 'jpeg';
-                $logoBase64 = 'data:image/' . $ext . ';base64,' . base64_encode($data);
-                break;
+                $srcImg = null;
+                if (in_array($ext, ['jpg','jpeg']) && function_exists('imagecreatefromjpeg')) {
+                    $srcImg = @imagecreatefromjpeg($path);
+                } elseif ($ext === 'png' && function_exists('imagecreatefrompng')) {
+                    $srcImg = @imagecreatefrompng($path);
+                }
+                if ($srcImg) {
+                    $origW = imagesx($srcImg);
+                    $origH = imagesy($srcImg);
+                    // Max logo size 150x80 for the header
+                    $maxW = 150; $maxH = 80;
+                    $ratio = min($maxW / max($origW,1), $maxH / max($origH,1));
+                    $newW = (int)round($origW * $ratio);
+                    $newH = (int)round($origH * $ratio);
+                    $thumb = imagecreatetruecolor($newW, $newH);
+                    // Transparent background for PNG
+                    imagefill($thumb, 0, 0, imagecolorallocate($thumb, 255, 255, 255));
+                    imagecopyresampled($thumb, $srcImg, 0, 0, 0, 0, $newW, $newH, $origW, $origH);
+                    imagedestroy($srcImg);
+                    ob_start();
+                    imagepng($thumb, null, 6);
+                    imagedestroy($thumb);
+                    $logoData = ob_get_clean();
+                    $logoBase64 = 'data:image/png;base64,' . base64_encode($logoData);
+                    unset($logoData);
+                    break;
+                }
+                // Fallback for small files
+                $filesize = @filesize($path);
+                if ($filesize && $filesize < 100000) {
+                    $data = @file_get_contents($path);
+                    if ($data) {
+                        $mimeExt = $ext === 'jpg' ? 'jpeg' : $ext;
+                        $logoBase64 = 'data:image/' . $mimeExt . ';base64,' . base64_encode($data);
+                        unset($data);
+                        break;
+                    }
+                }
+            } catch (\Throwable $e) {
+                $logoBase64 = null;
             }
         }
     }
@@ -342,11 +378,49 @@
                             if (!empty($student->profile_photo)) {
                                 $fullPhotoPath = storage_path('app/public/' . $student->profile_photo);
                                 if (file_exists($fullPhotoPath)) {
-                                    $photoData = @file_get_contents($fullPhotoPath);
-                                    if ($photoData) {
-                                        $photoType = strtolower(pathinfo($fullPhotoPath, PATHINFO_EXTENSION));
-                                        if ($photoType === 'jpg') $photoType = 'jpeg';
-                                        $photoSrc = 'data:image/' . $photoType . ';base64,' . base64_encode($photoData);
+                                    try {
+                                        // Resize to thumbnail (max 48x60) to save memory
+                                        $ext = strtolower(pathinfo($fullPhotoPath, PATHINFO_EXTENSION));
+                                        $srcImg = null;
+                                        if (in_array($ext, ['jpg','jpeg']) && function_exists('imagecreatefromjpeg')) {
+                                            $srcImg = @imagecreatefromjpeg($fullPhotoPath);
+                                        } elseif ($ext === 'png' && function_exists('imagecreatefrompng')) {
+                                            $srcImg = @imagecreatefrompng($fullPhotoPath);
+                                        } elseif ($ext === 'gif' && function_exists('imagecreatefromgif')) {
+                                            $srcImg = @imagecreatefromgif($fullPhotoPath);
+                                        } elseif ($ext === 'webp' && function_exists('imagecreatefromwebp')) {
+                                            $srcImg = @imagecreatefromwebp($fullPhotoPath);
+                                        }
+                                        if ($srcImg) {
+                                            $origW = imagesx($srcImg);
+                                            $origH = imagesy($srcImg);
+                                            $maxW = 48; $maxH = 60;
+                                            $ratio = min($maxW / $origW, $maxH / $origH);
+                                            $newW = (int)round($origW * $ratio);
+                                            $newH = (int)round($origH * $ratio);
+                                            $thumb = imagecreatetruecolor($newW, $newH);
+                                            imagecopyresampled($thumb, $srcImg, 0, 0, 0, 0, $newW, $newH, $origW, $origH);
+                                            imagedestroy($srcImg);
+                                            ob_start();
+                                            imagejpeg($thumb, null, 70);
+                                            imagedestroy($thumb);
+                                            $photoData = ob_get_clean();
+                                            $photoSrc = 'data:image/jpeg;base64,' . base64_encode($photoData);
+                                            unset($photoData);
+                                        } else {
+                                            // Fallback: read raw (small files only)
+                                            $filesize = filesize($fullPhotoPath);
+                                            if ($filesize && $filesize < 200000) {
+                                                $photoData = @file_get_contents($fullPhotoPath);
+                                                if ($photoData) {
+                                                    $mimeExt = $ext === 'jpg' ? 'jpeg' : $ext;
+                                                    $photoSrc = 'data:image/' . $mimeExt . ';base64,' . base64_encode($photoData);
+                                                    unset($photoData);
+                                                }
+                                            }
+                                        }
+                                    } catch (\Throwable $e) {
+                                        $photoSrc = null;
                                     }
                                 }
                             }

@@ -49,62 +49,62 @@ class InstitutionController extends Controller
      * Store a new institution + user.
      */
     public function store(Request $request)
-{
-    $request->validate([
-        'name' => 'required|string|max:255',
-        'email' => 'required|email|unique:users,email',
-        'password' => 'required|min:8|confirmed',
-        'address' => 'nullable|string|max:255',
-        'contact_number' => 'nullable|string|max:20',
-        'stream_id' => 'required|exists:streams,id',
-        'district' => 'nullable|string|max:255',
-        'affiliation_number' => 'nullable|string|max:255',
-        'postal_address' => 'nullable|string|max:255',
-        'principal_name' => 'nullable|string|max:255',
-        'principal_contact' => 'nullable|string|max:20',
-        'vice_principal_name' => 'nullable|string|max:255',
-        'vice_principal_contact' => 'nullable|string|max:20',
-        'office_incharge_name' => 'nullable|string|max:255',
-        'office_incharge_contact' => 'nullable|string|max:20',
-    ]);
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:8|confirmed',
+            'address' => 'nullable|string|max:255',
+            'contact_number' => 'nullable|string|max:20',
+            'stream_id' => 'required|exists:streams,id',
+            'district' => 'nullable|string|max:255',
+            'affiliation_number' => 'nullable|string|max:255',
+            'postal_address' => 'nullable|string|max:255',
+            'principal_name' => 'nullable|string|max:255',
+            'principal_contact' => 'nullable|string|max:20',
+            'vice_principal_name' => 'nullable|string|max:255',
+            'vice_principal_contact' => 'nullable|string|max:20',
+            'office_incharge_name' => 'nullable|string|max:255',
+            'office_incharge_contact' => 'nullable|string|max:20',
+        ]);
 
-    // 1ï¸âƒ£ Create the user first
-    $user = User::create([
-        'name' => $request->name,
-        'email' => $request->email,
-        'password' => Hash::make($request->password),
-        'role' => 'institution',
-    ]);
+        // 1ï¸âƒ£ Create the user first
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'role' => 'institution',
+        ]);
 
-    // 2ï¸âƒ£ Create the institution linked to this user
-    $institution = new Institution([
-        'name' => $request->name,
-        'email' => $request->email,
-        'address' => $request->address,
-        'contact_number' => $request->contact_number,
-        'stream_id' => $request->stream_id,
-        'district' => $request->district,
-        'affiliation_number' => $request->affiliation_number,
-        'postal_address' => $request->postal_address,
-        'principal_name' => $request->principal_name,
-        'principal_contact' => $request->principal_contact,
-        'vice_principal_name' => $request->vice_principal_name,
-        'vice_principal_contact' => $request->vice_principal_contact,
-        'office_incharge_name' => $request->office_incharge_name,
-        'office_incharge_contact' => $request->office_incharge_contact,
-        'is_approved' => false,
-    ]);
+        // 2ï¸âƒ£ Create the institution linked to this user
+        $institution = new Institution([
+            'name' => $request->name,
+            'email' => $request->email,
+            'address' => $request->address,
+            'contact_number' => $request->contact_number,
+            'stream_id' => $request->stream_id,
+            'district' => $request->district,
+            'affiliation_number' => $request->affiliation_number,
+            'postal_address' => $request->postal_address,
+            'principal_name' => $request->principal_name,
+            'principal_contact' => $request->principal_contact,
+            'vice_principal_name' => $request->vice_principal_name,
+            'vice_principal_contact' => $request->vice_principal_contact,
+            'office_incharge_name' => $request->office_incharge_name,
+            'office_incharge_contact' => $request->office_incharge_contact,
+            'is_approved' => false,
+        ]);
 
-    $institution->user_id = $user->id;
-    $institution->save();
+        $institution->user_id = $user->id;
+        $institution->save();
 
-    // 3ï¸âƒ£ Link user back to institution
-    $user->update(['institution_id' => $institution->id]);
+        // 3ï¸âƒ£ Link user back to institution
+        $user->update(['institution_id' => $institution->id]);
 
-    return redirect()
-        ->route('admin.institutions.index')
-        ->with('success', 'Institution and linked user created successfully!');
-}
+        return redirect()
+            ->route('admin.institutions.index')
+            ->with('success', 'Institution and linked user created successfully!');
+    }
 
     /**
      * Show edit form.
@@ -120,69 +120,69 @@ class InstitutionController extends Controller
      * Update institution + linked user.
      */
     public function update(Request $request, Institution $institution)
-{
-    $request->validate([
-        'name' => 'required|string|max:255',
-        'email' => 'required|email|unique:users,email,' . ($institution->user_id ?? 'NULL'),
-        'password' => 'nullable|min:8|confirmed',
-        'address' => 'nullable|string|max:255',
-        'contact_number' => 'nullable|string|max:20',
-        'stream_id' => 'required|exists:streams,id',
-        'district' => 'nullable|string|max:255',
-        'affiliation_number' => 'nullable|string|max:255',
-        'postal_address' => 'nullable|string|max:255',
-        'principal_name' => 'nullable|string|max:255',
-        'principal_contact' => 'nullable|string|max:20',
-        'vice_principal_name' => 'nullable|string|max:255',
-        'vice_principal_contact' => 'nullable|string|max:20',
-        'office_incharge_name' => 'nullable|string|max:255',
-        'office_incharge_contact' => 'nullable|string|max:20',
-    ]);
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,' . ($institution->user_id ?? 'NULL'),
+            'password' => 'nullable|min:8|confirmed',
+            'address' => 'nullable|string|max:255',
+            'contact_number' => 'nullable|string|max:20',
+            'stream_id' => 'required|exists:streams,id',
+            'district' => 'nullable|string|max:255',
+            'affiliation_number' => 'nullable|string|max:255',
+            'postal_address' => 'nullable|string|max:255',
+            'principal_name' => 'nullable|string|max:255',
+            'principal_contact' => 'nullable|string|max:20',
+            'vice_principal_name' => 'nullable|string|max:255',
+            'vice_principal_contact' => 'nullable|string|max:20',
+            'office_incharge_name' => 'nullable|string|max:255',
+            'office_incharge_contact' => 'nullable|string|max:20',
+        ]);
 
-    // ðŸ”¹ Update institution
-    $institution->update([
-        'name' => $request->name,
-        'email' => $request->email,
-        'address' => $request->address,
-        'contact_number' => $request->contact_number,
-        'stream_id' => $request->stream_id,
-        'district' => $request->district,
-        'affiliation_number' => $request->affiliation_number,
-        'postal_address' => $request->postal_address,
-        'principal_name' => $request->principal_name,
-        'principal_contact' => $request->principal_contact,
-        'vice_principal_name' => $request->vice_principal_name,
-        'vice_principal_contact' => $request->vice_principal_contact,
-        'office_incharge_name' => $request->office_incharge_name,
-        'office_incharge_contact' => $request->office_incharge_contact,
-    ]);
-
-    // ðŸ”¹ Sync linked user (if exists)
-    if ($institution->user) {
-        $userData = [
+        // ðŸ”¹ Update institution
+        $institution->update([
             'name' => $request->name,
             'email' => $request->email,
-        ];
+            'address' => $request->address,
+            'contact_number' => $request->contact_number,
+            'stream_id' => $request->stream_id,
+            'district' => $request->district,
+            'affiliation_number' => $request->affiliation_number,
+            'postal_address' => $request->postal_address,
+            'principal_name' => $request->principal_name,
+            'principal_contact' => $request->principal_contact,
+            'vice_principal_name' => $request->vice_principal_name,
+            'vice_principal_contact' => $request->vice_principal_contact,
+            'office_incharge_name' => $request->office_incharge_name,
+            'office_incharge_contact' => $request->office_incharge_contact,
+        ]);
 
-        if ($request->filled('password')) {
-            $userData['password'] = Hash::make($request->password);
+        // ðŸ”¹ Sync linked user (if exists)
+        if ($institution->user) {
+            $userData = [
+                'name' => $request->name,
+                'email' => $request->email,
+            ];
+
+            if ($request->filled('password')) {
+                $userData['password'] = Hash::make($request->password);
+            }
+
+            $institution->user->update($userData);
+        } elseif ($request->filled('password')) {
+            $user = User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+                'role' => 'institution',
+            ]);
+            $institution->update(['user_id' => $user->id]);
         }
 
-        $institution->user->update($userData);
-    } elseif ($request->filled('password')) {
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'role' => 'institution',
-        ]);
-        $institution->update(['user_id' => $user->id]);
+        return redirect()
+            ->route('admin.institutions.index')
+            ->with('success', 'Institution and linked user updated successfully!');
     }
-
-    return redirect()
-        ->route('admin.institutions.index')
-        ->with('success', 'Institution and linked user updated successfully!');
-}
 
 
     /**
@@ -231,7 +231,7 @@ class InstitutionController extends Controller
      */
     public function downloadAttendanceSheet(Institution $institution)
     {
-        ini_set('memory_limit', '512M');
+        ini_set('memory_limit', '256M');
         set_time_limit(300);
 
         $institution->load('stream');
@@ -246,8 +246,8 @@ class InstitutionController extends Controller
 
         $pdf = Pdf::loadView('pdf.attendance-sheet', [
             'institution' => $institution,
-            'students'    => $students,
-            'siteName'    => $siteName,
+            'students' => $students,
+            'siteName' => $siteName,
         ]);
 
         $pdf->setPaper('a4', 'landscape');

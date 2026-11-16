@@ -59,7 +59,8 @@ class SettingController extends Controller
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string',
 
-            'hero_image' => 'nullable|image|mimes:jpeg,png,jpg,svg,avif|max:4096',
+            'hero_image' => 'nullable|image|mimes:jpeg,png,jpg,svg,avif|max:8192',
+            'hero_mobile_image' => 'nullable|image|mimes:jpeg,png,jpg,svg,avif|max:8192',
         ]);
 
         // Fields to save directly (string values)
@@ -153,6 +154,17 @@ class SettingController extends Controller
 
             $path = $request->file('hero_image')->store('settings', 'public');
             Setting::updateOrCreate(['key' => 'hero_image'], ['value' => $path]);
+        }
+
+        // Handle hero mobile image upload
+        if ($request->hasFile('hero_mobile_image')) {
+            $old = Setting::where('key', 'hero_mobile_image')->first();
+            if ($old && $old->value && Storage::disk('public')->exists($old->value)) {
+                Storage::disk('public')->delete($old->value);
+            }
+
+            $path = $request->file('hero_mobile_image')->store('settings', 'public');
+            Setting::updateOrCreate(['key' => 'hero_mobile_image'], ['value' => $path]);
         }
 
         // Handle favicon upload

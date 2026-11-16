@@ -624,6 +624,13 @@ footer {
 }
 
 @media (max-width: 768px) {
+    .hero {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)), url('../images/WebPhone.jpg') !important;
+        background-size: cover !important;
+        background-position: center top !important;
+        background-repeat: no-repeat !important;
+    }
+
     .nav-links {
         position: fixed;
         top: 80px;

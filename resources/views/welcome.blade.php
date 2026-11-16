@@ -640,6 +640,12 @@
         }
 
         @media (max-width: 768px) {
+            .hero {
+                background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)), url('{{ asset('assets/images/WebPhone.jpg') }}') !important;
+                background-size: cover !important;
+                background-position: center top !important;
+            }
+
             .nav-links {
                 position: fixed;
                 top: 80px;
