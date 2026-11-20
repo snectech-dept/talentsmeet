@@ -207,45 +207,74 @@
         .events-box {
             position: absolute;
             left: 33.27%;
-            top: 37.38%;
+            top: 36.5%;
             width: 49.94%;
-            height: 52.54%;
+            height: 54%;
             z-index: 10;
-            padding: 3.5mm 3.5mm;
+            padding: 2mm 3.5mm 1.5mm 3.5mm;
             color: #ffffff;
             overflow: hidden;
         }
 
         .events-header {
             font-family: 'Poppins', sans-serif;
-            font-size: 9.5pt;
+            font-size: 8.8pt;
             font-weight: bold;
             font-style: italic;
             color: #ffffff;
             letter-spacing: 0.3px;
-            margin-bottom: 2mm;
+            margin-bottom: 1.2mm;
         }
 
         .events-list {
             font-family: 'AnekMalayalam', 'Poppins', sans-serif;
-            font-size: 7.5pt;
+            font-size: 7.2pt;
             font-weight: normal;
             color: #ffffff;
-            line-height: 1.4;
-            max-height: 25mm;
+            line-height: 1.25;
             overflow: hidden;
         }
 
         .event-item {
-            margin-bottom: 0.8mm;
+            margin-bottom: 0.5mm;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .event-bullet {
-            display: inline-block;
+            display: inline;
             margin-right: 3px;
+        }
+
+        /* Medium styles when student has 4 events */
+        .events-count-medium .events-header {
+            font-size: 8.5pt;
+            margin-bottom: 1.0mm;
+        }
+
+        .events-count-medium .events-list {
+            font-size: 7.0pt;
+            line-height: 1.22;
+        }
+
+        .events-count-medium .event-item {
+            margin-bottom: 0.4mm;
+        }
+
+        /* Compact styles when student has 5 or more events */
+        .events-count-dense .events-header {
+            font-size: 8.2pt;
+            margin-bottom: 0.8mm;
+        }
+
+        .events-count-dense .events-list {
+            font-size: 6.6pt;
+            line-height: 1.15;
+        }
+
+        .events-count-dense .event-item {
+            margin-bottom: 0.3mm;
         }
     </style>
 </head>
@@ -420,8 +449,12 @@
                     </table>
                 </div>
 
+                @php
+                    $evCount = count($pass['events'] ?? []);
+                    $densityClass = $evCount >= 5 ? 'events-count-dense' : ($evCount == 4 ? 'events-count-medium' : '');
+                @endphp
                 {{-- Translucent Events Container --}}
-                <div class="events-box">
+                <div class="events-box {{ $densityClass }}">
                     <div class="events-header">{{ $pass['header'] }}</div>
                     <div class="events-list">
                         @foreach($pass['events'] as $evName)
@@ -430,7 +463,7 @@
                             </div>
                         @endforeach
                     </div>
-            </div>
+                </div>
             </div>
         </div>
     @endforeach
