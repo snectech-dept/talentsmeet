@@ -254,6 +254,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('points', PointsMasterController::class);
     Route::resource('judges', JudgeController::class);
     // Event Participants Management
+    Route::get('participants/pdf', [EventParticipantController::class, 'downloadPdf'])->name('participants.pdf');
     Route::get('participants', [EventParticipantController::class, 'index'])->name('participants.index');
     Route::patch('participants/{participant}/update-status', [EventParticipantController::class, 'updateStatus'])
     ->name('admin.participants.updateStatus');

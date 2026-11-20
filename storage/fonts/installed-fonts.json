@@ -8,6 +8,8 @@
     },
     "poppins": {
         "bold": "D:\\Laravel Project\\talents_meet\\talents_meet\\storage\\fonts\/poppins_bold_b475bcae3e579b9878143f2dd5d8b22f",
-        "bold_italic": "poppins_bold_italic_dd1921f0f7505e7b14a6551fe1b11b9f"
+        "bold_italic": "D:\\Laravel Project\\talents_meet\\talents_meet\\storage\\fonts\/poppins_bold_italic_dd1921f0f7505e7b14a6551fe1b11b9f",
+        "normal": "D:\\Laravel Project\\talents_meet\\talents_meet\\storage\\fonts\/poppins_normal_d0aea791f3214dd6763311325e805b74",
+        "600": "poppins_600_070191746655884258e879140f31f878"
     }
 }
