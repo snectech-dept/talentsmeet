@@ -276,6 +276,41 @@
         .events-count-dense .event-item {
             margin-bottom: 0.3mm;
         }
+
+        /* Stage-only QR code placement inside right side of translucent box */
+        .events-box.has-qr {
+            width: 37%;
+        }
+
+        .qr-box {
+            position: absolute;
+            left: 71.2%;
+            top: 41.5%;
+            width: 21.5mm;
+            z-index: 11;
+            background: #ffffff;
+            border-radius: 4px;
+            padding: 1.2mm;
+            text-align: center;
+        }
+
+        .qr-box img {
+            width: 19.1mm;
+            height: 19.1mm;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .qr-caption {
+            font-family: 'Poppins', sans-serif;
+            font-size: 4.5pt;
+            font-weight: bold;
+            color: #0f172a;
+            letter-spacing: 0.3px;
+            margin-top: 0.6mm;
+            line-height: 1;
+            text-transform: uppercase;
+        }
     </style>
 </head>
 
@@ -290,37 +325,43 @@
          * - Majesteer:        #F7BD35 -> template_majesteer_{mode}.png
          * - Other sections:   #1DB0A8 -> template_sanaviyya_{mode}.png
          */
-        function getTemplateFile(?string $categoryName, string $mode): string
-        {
-            $raw = strtoupper(trim($categoryName ?? ''));
-            $cname = 'sanaviyya'; // Default / other
+        if (!function_exists('getTemplateFile')) {
+            function getTemplateFile(?string $categoryName, string $mode): string
+            {
+                $raw = strtoupper(trim($categoryName ?? ''));
+                $cname = 'sanaviyya'; // Default / other
 
-            if (str_contains($raw, 'ULYA') || str_contains($raw, 'OOLYA')) {
-                $cname = 'ulya';
-            } elseif (str_contains($raw, 'BAKALOOR') || str_contains($raw, 'DEGREE')) {
-                $cname = 'bakalooriyya';
-            } elseif (str_contains($raw, 'MAJEST') || str_contains($raw, 'PG')) {
-                $cname = 'majesteer';
+                if (str_contains($raw, 'ULYA') || str_contains($raw, 'OOLYA')) {
+                    $cname = 'ulya';
+                } elseif (str_contains($raw, 'BAKALOOR') || str_contains($raw, 'DEGREE')) {
+                    $cname = 'bakalooriyya';
+                } elseif (str_contains($raw, 'MAJEST') || str_contains($raw, 'PG')) {
+                    $cname = 'majesteer';
+                }
+
+                $m = ($mode === 'stage') ? 'stage' : 'nonstage';
+                return "template_{$cname}_{$m}.png";
             }
-
-            $m = ($mode === 'stage') ? 'stage' : 'nonstage';
-            return "template_{$cname}_{$m}.png";
         }
 
         // Helper to convert file to base64
-        function fileToBase64($path, $mime = 'image/png')
-        {
-            if (!file_exists($path)) {
-                return null;
+        if (!function_exists('fileToBase64')) {
+            function fileToBase64($path, $mime = 'image/png')
+            {
+                if (!file_exists($path)) {
+                    return null;
+                }
+                $raw = @file_get_contents($path);
+                return $raw ? "data:{$mime};base64," . base64_encode($raw) : null;
             }
-            $raw = @file_get_contents($path);
-            return $raw ? "data:{$mime};base64," . base64_encode($raw) : null;
         }
 
         // Cache base64 templates so disk is read only once
         $templateCache = [];
+        $cardMode = ($mode ?? 'non-stage') === 'stage' ? 'stage' : 'non-stage';
+        $qrMap = $qrImages ?? [];
 
-        // Build pass list with Stage and Non-Stage split
+        // Build pass list strictly for the requested mode (Stage or Non-Stage)
         $passes = [];
         foreach ($students as $student) {
             // Collect photo
@@ -334,30 +375,27 @@
                 }
             }
 
-            // Separate Stage vs Non-Stage events
-            $stageEvents = $student->participations->filter(fn($p) => strtolower($p->event?->event_mode ?? '') === 'stage');
-            $nonStageEvents = $student->participations->filter(fn($p) => strtolower($p->event?->event_mode ?? '') !== 'stage');
+            if ($cardMode === 'stage') {
+                $stageEvents = $student->participations->filter(fn($p) => strtolower($p->event?->event_mode ?? '') === 'stage');
+                if ($stageEvents->isNotEmpty()) {
+                    $tplName = getTemplateFile($student->category?->name ?? '', 'stage');
+                    if (!isset($templateCache[$tplName])) {
+                        $tplPath = public_path('assets/images/id-cards/' . $tplName);
+                        $templateCache[$tplName] = fileToBase64($tplPath);
+                    }
 
-            // 1. Stage Pass
-            if ($stageEvents->isNotEmpty()) {
-                $tplName = getTemplateFile($student->category?->name ?? '', 'stage');
-                if (!isset($templateCache[$tplName])) {
-                    $tplPath = public_path('assets/images/id-cards/' . $tplName);
-                    $templateCache[$tplName] = fileToBase64($tplPath);
+                    $passes[] = [
+                        'type' => 'stage',
+                        'student' => $student,
+                        'photo' => $photoSrc,
+                        'template' => $templateCache[$tplName],
+                        'qr' => $qrMap[$student->id] ?? null,
+                        'header' => 'Stage Events :',
+                        'events' => $stageEvents->map(fn($p) => $p->event?->name)->filter()->values()->all(),
+                    ];
                 }
-
-                $passes[] = [
-                    'type' => 'stage',
-                    'student' => $student,
-                    'photo' => $photoSrc,
-                    'template' => $templateCache[$tplName],
-                    'header' => 'Stage Events :',
-                    'events' => $stageEvents->map(fn($p) => $p->event?->name)->filter()->values()->all(),
-                ];
-            }
-
-            // 2. Non-Stage Pass
-            if ($nonStageEvents->isNotEmpty()) {
+            } else {
+                $nonStageEvents = $student->participations->filter(fn($p) => strtolower($p->event?->event_mode ?? '') !== 'stage');
                 $tplName = getTemplateFile($student->category?->name ?? '', 'nonstage');
                 if (!isset($templateCache[$tplName])) {
                     $tplPath = public_path('assets/images/id-cards/' . $tplName);
@@ -370,25 +408,9 @@
                     'photo' => $photoSrc,
                     'template' => $templateCache[$tplName],
                     'header' => 'Non-Stage Events :',
-                    'events' => $nonStageEvents->map(fn($p) => $p->event?->name)->filter()->values()->all(),
-                ];
-            }
-
-            // 3. Fallback if no registered events
-            if ($stageEvents->isEmpty() && $nonStageEvents->isEmpty()) {
-                $tplName = getTemplateFile($student->category?->name ?? '', 'nonstage');
-                if (!isset($templateCache[$tplName])) {
-                    $tplPath = public_path('assets/images/id-cards/' . $tplName);
-                    $templateCache[$tplName] = fileToBase64($tplPath);
-                }
-
-                $passes[] = [
-                    'type' => 'non-stage',
-                    'student' => $student,
-                    'photo' => $photoSrc,
-                    'template' => $templateCache[$tplName],
-                    'header' => 'Non-Stage Events :',
-                    'events' => ['General Entry / All Events'],
+                    'events' => $nonStageEvents->isNotEmpty()
+                        ? $nonStageEvents->map(fn($p) => $p->event?->name)->filter()->values()->all()
+                        : ['General Entry / All Events'],
                 ];
             }
         }
@@ -452,9 +474,10 @@
                 @php
                     $evCount = count($pass['events'] ?? []);
                     $densityClass = $evCount >= 5 ? 'events-count-dense' : ($evCount == 4 ? 'events-count-medium' : '');
+                    $hasQr = $isStage && !empty($pass['qr']);
                 @endphp
                 {{-- Translucent Events Container --}}
-                <div class="events-box {{ $densityClass }}">
+                <div class="events-box {{ $densityClass }} {{ $hasQr ? 'has-qr' : '' }}">
                     <div class="events-header">{{ $pass['header'] }}</div>
                     <div class="events-list">
                         @foreach($pass['events'] as $evName)
@@ -464,6 +487,14 @@
                         @endforeach
                     </div>
                 </div>
+
+                {{-- Stage-Only QR Code --}}
+                @if($hasQr)
+                    <div class="qr-box">
+                        <img src="{{ $pass['qr'] }}" alt="Stage Pass QR">
+                        <div class="qr-caption">Scan Pass</div>
+                    </div>
+                @endif
             </div>
         </div>
     @endforeach

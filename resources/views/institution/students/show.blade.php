@@ -5,12 +5,21 @@
 
 @section('content')
     <div class="container mt-4">
+        @php
+            $idCardOpen = \App\Models\Setting::isIdCardDownloadOpen();
+        @endphp
         <div class="card p-4">
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <h4 class="text-primary mb-0">{{ $student->name }}</h4>
-                <a href="{{ route('institution.students.idCard.download', $student->id) }}" class="btn btn-primary">
-                    <i class="fas fa-id-card me-2"></i> Download ID Card
-                </a>
+                @if($idCardOpen)
+                    <a href="{{ route('institution.students.idCard.download', $student->id) }}" class="btn btn-primary">
+                        <i class="fas fa-id-card me-2"></i> Download ID Card
+                    </a>
+                @else
+                    <button class="btn btn-secondary" disabled title="ID Card download is currently closed by admin">
+                        <i class="fas fa-lock me-2"></i> ID Card Download Closed
+                    </button>
+                @endif
             </div>
 
             <table class="table table-bordered">

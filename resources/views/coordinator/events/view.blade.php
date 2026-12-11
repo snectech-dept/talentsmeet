@@ -142,10 +142,13 @@
             @endforelse
         </ul>
 
-        {{-- 🔹 View Participants --}}
-        <div class="mt-4 text-center">
+        {{-- 🔹 View Participants & Scan QR --}}
+        <div class="mt-4 text-center d-flex flex-wrap justify-content-center gap-2">
             <a href="{{ route('coordinator.events.show', $event) }}" class="btn btn-gradient btn-lg">
                 <i class="fas fa-users me-2"></i> View Participants
+            </a>
+            <a href="{{ route('coordinator.events.scan', $event) }}" class="btn btn-success btn-lg text-white">
+                <i class="fas fa-qrcode me-2"></i> Scan QR &amp; Spin Slot
             </a>
         </div>
 

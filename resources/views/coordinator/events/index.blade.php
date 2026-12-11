@@ -37,11 +37,14 @@
                             <td>{{ $event->time ? \Carbon\Carbon::parse($event->time)->format('h:i A') : '—' }}</td>
                             <td>{{ ucfirst($event->event_mode) }}</td>
                             <td>
-                                <a href="{{ route('coordinator.events.view', $event) }}" class="btn btn-sm btn-gradient me-2">
-                                    <i class="fas fa-eye me-1"></i>
+                                <a href="{{ route('coordinator.events.view', $event) }}" class="btn btn-sm btn-gradient me-1" title="View Event">
+                                    <i class="fas fa-eye"></i>
                                 </a>
-                                <a href="{{ route('coordinator.events.show', $event) }}" class="btn btn-sm btn-outline-primary">
+                                <a href="{{ route('coordinator.events.show', $event) }}" class="btn btn-sm btn-outline-primary me-1">
                                     <i class="fas fa-users me-1"></i> Participants
+                                </a>
+                                <a href="{{ route('coordinator.events.scan', $event) }}" class="btn btn-sm btn-success text-white">
+                                    <i class="fas fa-qrcode me-1"></i> Scan QR
                                 </a>
                             </td>
                         </tr>

@@ -128,6 +128,12 @@
                                     <i class="fas fa-eye me-2"></i> View Results
                                 </a>
                             </li>
+                            <li>
+                                <a href="{{ route('admin.results.posters.index') }}"
+                                    class="{{ request()->routeIs('admin.results.posters.*') ? 'active' : '' }}">
+                                    <i class="fas fa-image me-2"></i> Result Posters
+                                </a>
+                            </li>
                         </ul>
                     </div>
                     <a href="{{ route('admin.leaderboard') }}"
@@ -295,8 +301,12 @@
                         <i class="fas fa-user me-2"></i> Profile
                     </a>
                     <a href="{{ route('coordinator.events.index') }}"
-                        class="{{ request()->is('coordinator/events*') ? 'active' : '' }}">
+                        class="{{ request()->is('coordinator/events*') && !request()->routeIs('coordinator.events.scan') ? 'active' : '' }}">
                         <i class="fas fa-calendar-check me-2"></i> My Events
+                    </a>
+                    <a href="{{ route('coordinator.scan.index') }}"
+                        class="{{ request()->routeIs('coordinator.scan.index', 'coordinator.events.scan') ? 'active' : '' }}">
+                        <i class="fas fa-qrcode me-2"></i> Scan &amp; Slot
                     </a>
                 @endif
 

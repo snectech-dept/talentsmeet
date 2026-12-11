@@ -39,33 +39,84 @@
     {{-- 🔹 Display Result --}}
     @if($result)
     <div class="card mt-4 p-3 shadow-sm">
-        <h5 class="mb-3">Current Result</h5>
-        <table class="table table-bordered text-center">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h5 class="mb-0">Current Result</h5>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                    data-bs-target="#eventPosterPreviewModal">
+                    <i class="fas fa-image me-1"></i> Preview Poster
+                </button>
+                <a href="{{ route('admin.results.posters.download', $event) }}" class="btn btn-sm btn-success text-white">
+                    <i class="fas fa-download me-1"></i> Download Result Poster (PNG)
+                </a>
+            </div>
+        </div>
+        <table class="table table-bordered align-middle text-center">
             <thead class="table-light">
                 <tr>
                     <th>Position</th>
-                    <th>Students</th>
+                    <th>Students &amp; College</th>
                     <th>Reg No</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($prizes as $key => $label)
                 <tr>
-                    <td>{{ $label }}</td>
+                    <td class="fw-semibold">{{ $label }}</td>
                     <td>
-                        @foreach($result->$key ?? [] as $id)
-                            {{ \App\Models\Student::find($id)->name ?? '—' }}<br>
-                        @endforeach
+                        @forelse($result->$key ?? [] as $id)
+                            @php $winner = \App\Models\Student::with('institution')->find($id); @endphp
+                            @if($winner)
+                                <div class="d-inline-flex align-items-center gap-2 my-1">
+                                    @if($winner->profile_photo)
+                                        <img src="{{ asset('storage/' . $winner->profile_photo) }}" alt="{{ $winner->name }}"
+                                            class="rounded-circle object-fit-cover border" width="32" height="32">
+                                    @endif
+                                    <div class="text-start lh-sm">
+                                        <div class="fw-semibold">{{ $winner->name }}</div>
+                                        <small class="text-muted">{{ $winner->institution?->name ?? 'N/A' }}</small>
+                                    </div>
+                                </div><br>
+                            @else
+                                —<br>
+                            @endif
+                        @empty
+                            —
+                        @endforelse
                     </td>
                     <td>
-                        @foreach($result->$key ?? [] as $id)
-                            {{ \App\Models\Student::find($id)->id ?? '—' }}<br>
-                        @endforeach
+                        @forelse($result->$key ?? [] as $id)
+                            {{ $id }}<br>
+                        @empty
+                            —
+                        @endforelse
                     </td>
                 </tr>
                 @endforeach
             </tbody>
         </table>
+    </div>
+
+    {{-- Poster Preview Modal --}}
+    <div class="modal fade" id="eventPosterPreviewModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ $event->name }} - Result Poster</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center bg-light">
+                    <img src="{{ route('admin.results.posters.preview', $event) }}?t={{ time() }}"
+                        alt="Result Poster Preview" class="img-fluid rounded shadow-sm" style="max-height: 70vh;">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="{{ route('admin.results.posters.download', $event) }}" class="btn btn-success text-white">
+                        <i class="fas fa-download me-1"></i> Download Poster (PNG)
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
     @endif
 </div>

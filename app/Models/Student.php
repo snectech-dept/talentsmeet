@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Student extends Model
 {
@@ -20,8 +21,39 @@ class Student extends Model
         'institution_id',
         'profile_photo',
         'chest_no',
+        'qr_token',
         'category_id'
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(function (Student $student) {
+            if (empty($student->qr_token)) {
+                $student->qr_token = (string) Str::uuid();
+            }
+        });
+    }
+
+    /**
+     * Ensure the student has a persisted unique QR token (auto-generates for legacy rows).
+     */
+    public function ensureQrToken(): string
+    {
+        if (empty($this->qr_token)) {
+            $this->qr_token = (string) Str::uuid();
+            $this->save();
+        }
+
+        return $this->qr_token;
+    }
+
+    /**
+     * Get the public scan URL for this student's stage pass QR code.
+     */
+    public function getStagePassUrl(): string
+    {
+        return route('stage-pass.show', $this->ensureQrToken());
+    }
 
     public function user()
     {

@@ -8,9 +8,24 @@
         <div class="card p-4">
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <h4 class="text-primary mb-0">{{ $student->name }}</h4>
-                <a href="{{ route('admin.students.idCard.download', $student->id) }}" class="btn btn-primary">
-                    <i class="fas fa-id-card me-2"></i> Download ID Card
-                </a>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ route('admin.students.idCard.download', $student->id) }}" class="btn btn-primary">
+                        <i class="fas fa-id-card me-2"></i> Download ID Card
+                    </a>
+                    @if($hasStageEvents ?? false)
+                        <a href="{{ route('admin.students.stageIdCard.download', $student->id) }}" class="btn btn-success">
+                            <i class="fas fa-id-badge me-2"></i> Download Stage ID Card
+                        </a>
+                        <a href="{{ route('stage-pass.show', $student->ensureQrToken()) }}" target="_blank"
+                            class="btn btn-outline-success">
+                            <i class="fas fa-qrcode me-2"></i> Stage QR Pass
+                        </a>
+                    @else
+                        <button type="button" class="btn btn-outline-secondary" disabled title="No stage events registered">
+                            <i class="fas fa-id-badge me-2"></i> No Stage ID Card
+                        </button>
+                    @endif
+                </div>
             </div>
 
             <table class="table table-bordered">

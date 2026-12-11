@@ -1,4 +1,4 @@
-﻿@extends('layouts.dashboard-layout')
+@extends('layouts.dashboard-layout')
 
 @section('title', 'Manage Students')
 @section('page-title', 'Manage Students')
@@ -46,9 +46,14 @@
             <a href="{{ route('admin.students.create') }}" class="btn btn-gradient">
                 <i class="fas fa-plus me-2"></i> Add Student
             </a>
-            <a href="{{ route('admin.students.idCards.downloadAll') }}" class="btn btn-outline-primary">
-                <i class="fas fa-id-card me-2"></i> Download All ID Cards (PDF)
-            </a>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('admin.students.idCards.downloadAll') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-id-card me-2"></i> Download All ID Cards (PDF)
+                </a>
+                <a href="{{ route('admin.students.stageIdCards.downloadAll') }}" class="btn btn-outline-success">
+                    <i class="fas fa-id-badge me-2"></i> Download All Stage ID Cards (PDF)
+                </a>
+            </div>
         </div>
         <div class="card p-4">
 
@@ -93,6 +98,18 @@
                                         class="btn btn-sm btn-primary text-white" title="Download ID Card">
                                         <i class="fas fa-id-card"></i>
                                     </a>
+                                    @if($student->stage_participations_count > 0)
+                                        <a href="{{ route('admin.students.stageIdCard.download', $student->id) }}"
+                                            class="btn btn-sm btn-success text-white"
+                                            title="Download Stage ID Card ({{ $student->stage_participations_count }} stage event{{ $student->stage_participations_count > 1 ? 's' : '' }})">
+                                            <i class="fas fa-id-badge"></i>
+                                        </a>
+                                    @else
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" disabled
+                                            title="No stage events registered">
+                                            <i class="fas fa-id-badge"></i>
+                                        </button>
+                                    @endif
                                     <a href="{{ route('admin.students.show', $student->id) }}"
                                         class="btn btn-sm btn-info text-white" title="View">
                                         <i class="fas fa-eye"></i>

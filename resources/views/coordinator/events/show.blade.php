@@ -8,6 +8,25 @@
     @if(session('success'))
         <div class="alert alert-success"><i class="fas fa-check-circle me-2"></i>{{ session('success') }}</div>
     @endif
+    @if(session('error'))
+        <div class="alert alert-danger"><i class="fas fa-exclamation-circle me-2"></i>{{ session('error') }}</div>
+    @endif
+
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div class="small text-muted">
+            Available Slots in Spinner:
+            @if(count($availableSlots))
+                @foreach($availableSlots as $slotLetter)
+                    <span class="badge bg-primary ms-1">{{ $slotLetter }}</span>
+                @endforeach
+            @else
+                <span class="badge bg-secondary ms-1">All Assigned</span>
+            @endif
+        </div>
+        <a href="{{ route('coordinator.events.scan', $event) }}" class="btn btn-success text-white">
+            <i class="fas fa-qrcode me-2"></i> Scan QR &amp; Spin Slot
+        </a>
+    </div>
 
     <div class="card shadow-sm p-3">
         <div class="table-responsive">
@@ -19,6 +38,7 @@
                         <th>Reg No</th>
                         <th>Chest No</th>
                         <th>Institution</th>
+                        <th>Slot</th>
                         <th>Status</th>
                         <th>Action</th>
                     </tr>
@@ -31,6 +51,13 @@
                             <td>{{ $participant->student->id ?? '—' }}</td>
                             <td>{{ $participant->student->chest_no ?? '—' }}</td>
                             <td>{{ $participant->institution->name ?? '—' }}</td>
+                            <td>
+                                @if(optional($participant->slot)->slot_no)
+                                    <span class="badge bg-success fs-6">{{ strtoupper($participant->slot->slot_no) }}</span>
+                                @else
+                                    <span class="badge bg-light text-muted border">—</span>
+                                @endif
+                            </td>
                             <td>
                                 <span class="badge 
                                     @if($participant->status == 'registered') bg-primary
@@ -94,8 +121,11 @@
                 <div class="modal-body">
                     <p class="fw-semibold mb-2">Participant: <span id="slotParticipantName" class="text-secondary"></span></p>
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Slot Number</label>
-                        <input type="text" name="slot_no" id="slotNumber" class="form-control" placeholder="Enter slot no" required>
+                        <label class="form-label fw-semibold">Select Available Slot</label>
+                        <select name="slot_no" id="slotNumber" class="form-select" required></select>
+                        <small class="text-muted d-block mt-1">
+                            Selecting a slot manually removes it from the spinner pool.
+                        </small>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -164,12 +194,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const slotForm = document.getElementById('assignSlotForm');
     const slotName = document.getElementById('slotParticipantName');
     const slotInput = document.getElementById('slotNumber');
+    const availableSlots = @json($availableSlots);
 
     slotModal.addEventListener('show.bs.modal', event => {
         const button = event.relatedTarget;
+        const currentSlot = (button.getAttribute('data-slot') || '').trim().toUpperCase();
         slotName.textContent = button.getAttribute('data-name');
-        slotInput.value = button.getAttribute('data-slot') || '';
         slotForm.action = `/coordinator/participants/${button.getAttribute('data-id')}/update-slot`;
+
+        const options = [...availableSlots];
+        if (currentSlot && !options.includes(currentSlot)) {
+            options.unshift(currentSlot);
+        }
+
+        slotInput.innerHTML = '';
+        if (options.length === 0) {
+            const opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = 'No available slots left';
+            slotInput.appendChild(opt);
+        } else {
+            options.forEach(letter => {
+                const opt = document.createElement('option');
+                opt.value = letter;
+                opt.textContent = `Slot ${letter}`;
+                if (letter === currentSlot) {
+                    opt.selected = true;
+                }
+                slotInput.appendChild(opt);
+            });
+        }
     });
 
     new DataTable('.participant-table', { 

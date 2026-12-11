@@ -15,7 +15,13 @@ class StudentController extends Controller
 {
     public function index()
     {
-        $students = Student::with(['user', 'institution'])->get();
+        $students = Student::with(['user', 'institution', 'category'])
+            ->withCount([
+                'participations as stage_participations_count' => function ($q) {
+                    $q->whereHas('event', fn($eq) => $eq->where('event_mode', 'stage'));
+                }
+            ])
+            ->get();
         return view('admin.students.index', compact('students'));
     }
 
@@ -70,8 +76,11 @@ class StudentController extends Controller
 
     public function show(Student $student)
     {
-        $student->load(['user', 'institution']);
-        return view('admin.students.show', compact('student'));
+        $student->load(['user', 'institution', 'category']);
+        $hasStageEvents = $student->participations()
+            ->whereHas('event', fn($eq) => $eq->where('event_mode', 'stage'))
+            ->exists();
+        return view('admin.students.show', compact('student', 'hasStageEvents'));
     }
 
     public function edit(Student $student)

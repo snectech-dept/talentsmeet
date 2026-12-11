@@ -24,6 +24,7 @@ use App\Http\Controllers\Common\ResultController;
 use App\Http\Controllers\Institution\InstitutionResultController;
 use App\Http\Controllers\Student\StudentResultController;
 use App\Http\Controllers\Admin\AdminResultController;
+use App\Http\Controllers\Admin\AdminResultPosterController;
 use App\Http\Controllers\Admin\CoordinatorController;
 use App\Http\Controllers\Coordinator\CoordinatorDashboardController;
 use App\Http\Controllers\Coordinator\CoordinatorProfileController;
@@ -37,6 +38,7 @@ use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Student\StudentDashboardController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\StudentIdCardController;
+use App\Http\Controllers\StagePassController;
 
 
 
@@ -54,6 +56,7 @@ Route::get('/leaderboard/download', [HomeController::class, 'downloadLeaderboard
 Route::get('/leaderboard/full', [HomeController::class, 'fullLeaderboard'])->name('leaderboard.full');
 Route::post('/contact', [ContactMessageController::class, 'store'])->name('contact.store');
 Route::get('/events', [HomeController::class, 'allEvents'])->name('events.all');
+Route::get('/stage-pass/{token}', [StagePassController::class, 'show'])->name('stage-pass.show');
 
 
 
@@ -212,12 +215,17 @@ Route::middleware(['auth','verified'])
     ->name('coordinator.')
     ->group(function () {
         Route::get('/dashboard', [CoordinatorDashboardController::class,'index'])->name('dashboard');
+        Route::get('/scan', [CoordinatorEventController::class, 'scanSelector'])->name('scan.index');
         Route::get('/events', [CoordinatorEventController::class, 'index'])->name('events.index');
+        Route::get('/events/{event}/scan', [CoordinatorEventController::class, 'scan'])->name('events.scan');
+        Route::post('/events/{event}/scan-assign', [CoordinatorEventController::class, 'scanAssign'])->name('events.scanAssign');
         Route::get('/events/{event}', [CoordinatorEventController::class, 'show'])->name('events.show');
         Route::get('/events/{event}/view', [CoordinatorEventController::class, 'view'])->name('events.view');
         Route::patch('/participants/{participant}/update-status', [CoordinatorEventController::class, 'updateStatus'])->name('participants.updateStatus');
         Route::patch('/participants/{participant}/update-slot', [CoordinatorEventController::class, 'updateSlot'])
             ->name('participants.updateSlot');
+        Route::delete('/participants/{participant}/clear-slot', [CoordinatorEventController::class, 'clearSlot'])
+            ->name('participants.clearSlot');
         Route::get('/profile', [CoordinatorProfileController::class,'edit'])->name('profile.edit');
         Route::patch('/profile', [CoordinatorProfileController::class,'update'])->name('profile.update');
 });
@@ -243,7 +251,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         ->name('institutions.reject');
     // Student management (CRUD)
     Route::get('students/id-cards/download-all', [StudentIdCardController::class, 'downloadAllForAdmin'])->name('students.idCards.downloadAll');
+    Route::get('students/stage-id-cards/download-all', [StudentIdCardController::class, 'downloadAllStageForAdmin'])->name('students.stageIdCards.downloadAll');
     Route::get('students/{student}/id-card', [StudentIdCardController::class, 'downloadForAdmin'])->name('students.idCard.download');
+    Route::get('students/{student}/stage-id-card', [StudentIdCardController::class, 'downloadStageForAdmin'])->name('students.stageIdCard.download');
     Route::resource('students', StudentController::class);
     Route::get('/events/print-all', [EventController::class, 'printAll'])->name('events.printAll');
     Route::resource('events', EventController::class);
@@ -266,6 +276,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/results', [ResultController::class, 'index'])->name('results.index');
     Route::get('/results/print', [ResultController::class, 'print'])->name('results.print');
     Route::get('/results/overall', [AdminResultController::class, 'view'])->name('results.view');
+    Route::get('/results/posters', [AdminResultPosterController::class, 'index'])->name('results.posters.index');
+    Route::get('/results/posters/{event}/preview', [AdminResultPosterController::class, 'preview'])->name('results.posters.preview');
+    Route::get('/results/posters/{event}/download', [AdminResultPosterController::class, 'download'])->name('results.posters.download');
     Route::get('/leaderboard', [ResultController::class, 'leaderboard'])
             ->name('leaderboard');
     Route::resource('coordinators', CoordinatorController::class);
