@@ -1,0 +1,52 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Force HTTPS Redirect (safe with reverse proxies/Cloudflare/Hostinger)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
+
+    # 2. Redirect all requests to the Laravel /public/ directory
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>
+
+# Disable Directory Browsing
+Options -Indexes
+
+# Security: Block direct access to hidden files (.env, .git, .htaccess, etc.)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Security: Block direct access to sensitive project files
+<FilesMatch "(composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|\.env.*)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# BEGIN Hostinger PHP Settings
+<IfModule lsapi_module>
+    php_flag display_errors Off
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value max_input_vars 5000
+    php_value memory_limit 256M
+    php_value post_max_size 128M
+    php_value upload_max_filesize 128M
+    php_value session.gc_maxlifetime 1440
+    php_value session.save_path "/var/php_sessions"
+    php_flag zlib.output_compression Off
+</IfModule>
+# END Hostinger PHP Settings
