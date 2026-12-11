@@ -13,6 +13,7 @@ use App\Models\Faq;
 use App\Models\InstitutionLeaderboard;
 use App\Models\CategoryLeaderboard;
 use App\Models\Institution;
+use App\Models\Stream;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class HomeController extends Controller
@@ -21,8 +22,8 @@ class HomeController extends Controller
     {
         // Upcoming events
         $events = Event::with('categories', 'pointsCategory')
-                        ->orderBy('date', 'asc')
-                        ->get();
+            ->orderBy('date', 'asc')
+            ->get();
 
         // Latest gallery images
         $galleries = Gallery::latest()->take(8)->get();
@@ -37,13 +38,15 @@ class HomeController extends Controller
         $faqs = Faq::where('status', 1)->latest()->get();
 
         // Leaderboards
-        $institutionLeaderboard = InstitutionLeaderboard::with('institution')
+        $streams = Stream::orderBy('name')->get();
+
+        $institutionLeaderboard = InstitutionLeaderboard::with(['institution.stream'])
             ->orderBy('total_points', 'desc')
             ->take(10)
             ->get();
 
         // Category leaderboard as matrix per institution
-        $categoryLeaderboard = CategoryLeaderboard::with('institution')
+        $categoryLeaderboard = CategoryLeaderboard::with(['institution.stream'])
             ->orderBy('total_points', 'desc')
             ->get();
 
@@ -61,6 +64,7 @@ class HomeController extends Controller
             'faqs',
             'institutionLeaderboard',
             'categoryLeaderboard',
+            'streams',
             'totalEvents',
             'totalInstitutions'
         ));
@@ -91,17 +95,20 @@ class HomeController extends Controller
      */
     public function downloadLeaderboard()
     {
-        $institutionLeaderboard = InstitutionLeaderboard::with('institution')
+        $streams = Stream::orderBy('name')->get();
+
+        $institutionLeaderboard = InstitutionLeaderboard::with(['institution.stream'])
             ->orderBy('total_points', 'desc')
             ->get();
 
-        $categoryLeaderboard = CategoryLeaderboard::with('institution')
+        $categoryLeaderboard = CategoryLeaderboard::with(['institution.stream'])
             ->orderBy('total_points', 'desc')
             ->get();
 
         $pdf = Pdf::loadView('partials.leaderboard-pdf', compact(
             'institutionLeaderboard',
-            'categoryLeaderboard'
+            'categoryLeaderboard',
+            'streams'
         ));
 
         return $pdf->download('TalentsMeet_Leaderboard.pdf');
@@ -112,25 +119,28 @@ class HomeController extends Controller
      */
     public function fullLeaderboard()
     {
-        $institutionLeaderboard = InstitutionLeaderboard::with('institution')
+        $streams = Stream::orderBy('name')->get();
+
+        $institutionLeaderboard = InstitutionLeaderboard::with(['institution.stream'])
             ->orderByDesc('total_points')
             ->get();
 
-        $categoryLeaderboard = CategoryLeaderboard::with('institution')
+        $categoryLeaderboard = CategoryLeaderboard::with(['institution.stream'])
             ->orderByDesc('total_points')
             ->get();
 
         return view('leaderboard.full', compact(
             'institutionLeaderboard',
-            'categoryLeaderboard'
+            'categoryLeaderboard',
+            'streams'
         ));
     }
 
     public function allEvents()
     {
         $events = Event::with('categories', 'pointsCategory')
-                        ->orderBy('date', 'asc')
-                        ->get();
+            ->orderBy('date', 'asc')
+            ->get();
 
         return view('events.all', compact('events'));
     }

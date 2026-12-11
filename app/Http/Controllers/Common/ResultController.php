@@ -12,6 +12,7 @@ use App\Models\Institution;
 use App\Models\Slot;
 use App\Models\InstitutionLeaderboard;
 use App\Models\CategoryLeaderboard;
+use App\Models\Stream;
 
 class ResultController extends Controller
 {
@@ -31,7 +32,7 @@ class ResultController extends Controller
 
         // 🔹 Filter by event category
         if ($request->filled('category_id')) {
-            $eventsQuery->whereHas('categories', function($q) use ($request) {
+            $eventsQuery->whereHas('categories', function ($q) use ($request) {
                 $q->where('categories.id', $request->category_id);
             });
         }
@@ -69,9 +70,10 @@ class ResultController extends Controller
         $institutionPoints = [];
         foreach ($events as $event) {
             $points = $event->pointsCategory;
-            if (!$points || !$event->result) continue;
+            if (!$points || !$event->result)
+                continue;
 
-            foreach (['first','second','third'] as $pos) {
+            foreach (['first', 'second', 'third'] as $pos) {
                 foreach ($event->result->$pos ?? [] as $sid) {
                     $studentPoints[$sid] = ($studentPoints[$sid] ?? 0) + ($points->$pos ?? 0);
                     $instId = $students[$sid]->institution_id ?? null;
@@ -85,8 +87,14 @@ class ResultController extends Controller
         $institutions = Institution::whereIn('id', array_keys($institutionPoints))->get()->keyBy('id');
 
         return view('components.results.index', compact(
-            'events', 'students', 'studentPoints', 'institutionPoints', 'institutions',
-            'pointsCategories', 'categories', 'allEvents'
+            'events',
+            'students',
+            'studentPoints',
+            'institutionPoints',
+            'institutions',
+            'pointsCategories',
+            'categories',
+            'allEvents'
         ));
     }
 
@@ -130,7 +138,8 @@ class ResultController extends Controller
 
         foreach ($events as $event) {
             $points = $event->pointsCategory;
-            if (!$points || !$event->result) continue;
+            if (!$points || !$event->result)
+                continue;
 
             foreach ($event->result->first ?? [] as $sid) {
                 $studentPoints[$sid] = ($studentPoints[$sid] ?? 0) + $points->first;
@@ -213,8 +222,9 @@ class ResultController extends Controller
                 $slots = collect();
             }
 
-            // Get all institutions and categories
-            $institutions = Institution::orderBy('name')->get()->keyBy('id');
+            // Get all institutions (with stream) and categories
+            $institutions = Institution::with('stream')->orderBy('name')->get()->keyBy('id');
+            $streams = Stream::orderBy('name')->get();
             $allStudentCategories = Category::orderBy('name')->pluck('name')->toArray();
 
             // Initialize points arrays with 0
@@ -230,13 +240,15 @@ class ResultController extends Controller
             // Calculate points
             foreach ($events as $event) {
                 $points = $event->pointsCategory;
-                if (!$points || !$event->result) continue;
+                if (!$points || !$event->result)
+                    continue;
 
                 $prizes = ['first' => $points->first, 'second' => $points->second, 'third' => $points->third];
 
                 foreach ($prizes as $position => $value) {
                     $winnerIds = $event->result->$position ?? [];
-                    if (empty($winnerIds)) continue;
+                    if (empty($winnerIds))
+                        continue;
 
                     $groupedBySlot = [];
                     foreach ($winnerIds as $sid) {
@@ -249,7 +261,8 @@ class ResultController extends Controller
                         $awarded = false;
                         foreach ($members as $sid) {
                             $student = $students[$sid] ?? null;
-                            if (!$student) continue;
+                            if (!$student)
+                                continue;
 
                             $instId = $student->institution_id ?? null;
                             $studentCategory = $student->category->name ?? 'Uncategorized';
@@ -269,7 +282,7 @@ class ResultController extends Controller
             foreach ($institutionPoints as $instId => $points) {
                 InstitutionLeaderboard::create([
                     'institution_id' => $instId,
-                    'total_points'   => $points
+                    'total_points' => $points
                 ]);
             }
 
@@ -277,9 +290,9 @@ class ResultController extends Controller
             foreach ($categoryInstitutionPoints as $cat => $instPoints) {
                 foreach ($instPoints as $instId => $points) {
                     CategoryLeaderboard::create([
-                        'category_name'  => $cat,
+                        'category_name' => $cat,
                         'institution_id' => $instId,
-                        'total_points'   => $points
+                        'total_points' => $points
                     ]);
                 }
             }
@@ -287,10 +300,26 @@ class ResultController extends Controller
             // Sort institution points descending
             arsort($institutionPoints);
 
+            // Stream-wise points calculation
+            $streamInstitutionPoints = [];
+            foreach ($streams as $stream) {
+                $pointsForStream = [];
+                foreach ($institutionPoints as $instId => $points) {
+                    $inst = $institutions->get($instId);
+                    if ($inst && $inst->stream_id == $stream->id) {
+                        $pointsForStream[$instId] = $points;
+                    }
+                }
+                arsort($pointsForStream);
+                $streamInstitutionPoints[$stream->id] = $pointsForStream;
+            }
+
             return view('leaderboard.index', compact(
                 'institutionPoints',
+                'streamInstitutionPoints',
                 'categoryInstitutionPoints',
                 'institutions',
+                'streams',
                 'allStudentCategories'
             ));
         } catch (\Throwable $e) {
@@ -298,15 +327,19 @@ class ResultController extends Controller
                 'trace' => $e->getTraceAsString()
             ]);
 
-            $institutions = Institution::orderBy('name')->get()->keyBy('id');
+            $institutions = Institution::with('stream')->orderBy('name')->get()->keyBy('id');
+            $streams = Stream::orderBy('name')->get();
             $allStudentCategories = Category::orderBy('name')->pluck('name')->toArray();
             $institutionPoints = [];
+            $streamInstitutionPoints = [];
             $categoryInstitutionPoints = [];
 
             return view('leaderboard.index', compact(
                 'institutionPoints',
+                'streamInstitutionPoints',
                 'categoryInstitutionPoints',
                 'institutions',
+                'streams',
                 'allStudentCategories'
             ))->with('error', 'Leaderboard points could not be calculated: ' . $e->getMessage());
         }

@@ -54,7 +54,12 @@
                         @endif</p>
         <p><strong>Date:</strong> {{ $event->date ? $event->date->format('d M Y') : '-' }}</p>
         <p><strong>Time:</strong> {{ $event->time ? \Carbon\Carbon::parse($event->time)->format('h:i A') : '-' }}</p>
-        <p><strong>Max Participants:</strong> {{ $event->max_participants ?? 'Unlimited' }}</p>
+        @if($event->categories->isEmpty() || $event->hasNormalSection())
+            <p><strong>Max Participants (Normal Section):</strong> {{ $event->max_participants ?? 'Unlimited' }}</p>
+        @endif
+        @if($event->hasStarredSection())
+            <p><strong>Max Participants (&#9733; Starred Section):</strong> {{ $event->starred_max_participants ?? 'Unlimited' }}</p>
+        @endif
         <p><strong>Duration:</strong> {{ $event->duration ?? '-' }}</p>
         <p><strong>Description:</strong><br>{{ $event->description ?? '-' }}</p>
         <p><strong>Event Mode:</strong> {{ ucfirst($event->event_mode) }}</p>

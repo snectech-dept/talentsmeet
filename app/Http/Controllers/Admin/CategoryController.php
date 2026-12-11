@@ -24,9 +24,14 @@ class CategoryController extends Controller
         $request->validate([
             'name' => 'required|string|max:255|unique:categories,name',
             'description' => 'nullable|string',
+            'is_starred' => 'nullable|boolean',
         ]);
 
-        Category::create($request->only(['name', 'description']));
+        Category::create([
+            'name' => $request->name,
+            'description' => $request->description,
+            'is_starred' => $request->boolean('is_starred'),
+        ]);
 
         return redirect()->route('admin.categories.index')
             ->with('success', 'Category created successfully!');
@@ -47,9 +52,14 @@ class CategoryController extends Controller
         $request->validate([
             'name' => 'required|string|max:255|unique:categories,name,' . $category->id,
             'description' => 'nullable|string',
+            'is_starred' => 'nullable|boolean',
         ]);
 
-        $category->update($request->only(['name', 'description']));
+        $category->update([
+            'name' => $request->name,
+            'description' => $request->description,
+            'is_starred' => $request->boolean('is_starred'),
+        ]);
 
         return redirect()->route('admin.categories.index')
             ->with('success', 'Category updated successfully!');

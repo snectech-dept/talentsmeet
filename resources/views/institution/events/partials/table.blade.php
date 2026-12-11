@@ -39,44 +39,63 @@
                             @endif
                         <td>
                             <span class="badge 
-                                    @if($event->status == 'upcoming') bg-info text-dark
-                                    @elseif($event->status == 'completed') bg-secondary
-                                    @elseif($event->status == 'result_published') bg-success
-                                    @elseif($event->status == 'ongoing') bg-primary
-                                    @elseif($event->status == 'cancelled') bg-danger
-                                    @endif">
+                                        @if($event->status == 'upcoming') bg-info text-dark
+                                        @elseif($event->status == 'completed') bg-secondary
+                                        @elseif($event->status == 'result_published') bg-success
+                                        @elseif($event->status == 'ongoing') bg-primary
+                                        @elseif($event->status == 'cancelled') bg-danger
+                                        @endif">
                                 {{ ucfirst(str_replace('_', ' ', $event->status)) }}
                             </span>
                         </td>
                         <td>
-                            {{ $event->institution_participants_count ?? 0 }}
+                            @php
+                                $totalCount = $event->institution_participants_count ?? 0;
+                            @endphp
+                            @if($totalCount > 0)
+                                <div class="fw-bold mb-1">Total: {{ $totalCount }}</div>
+                                @php
+                                    $sectionCounts = $event->participants
+                                        ->groupBy(fn($p) => $p->student?->category?->name ?? 'Unassigned')
+                                        ->map->count();
+                                @endphp
+                                <div class="d-flex flex-column gap-1 align-items-center">
+                                    @foreach($sectionCounts as $secName => $secCount)
+                                        <span class="badge bg-light text-dark border fw-normal" style="font-size: 0.75rem;">
+                                            {{ $secName }}: <strong>{{ $secCount }}</strong>
+                                        </span>
+                                    @endforeach
+                                </div>
+                            @else
+                                0
+                            @endif
                         </td>
 
 
                         <td>
-                                <a href="{{ route('institution.events.show', $event) }}"
-                                    class="btn btn-sm btn-info text-white" title="View Details">
-                                    <i class="fas fa-eye"></i>
-                                </a>
+                            <a href="{{ route('institution.events.show', $event) }}" class="btn btn-sm btn-info text-white"
+                                title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </a>
 
-                                @if($event->status === 'upcoming')
-                                    @if($event->isModeRegistrationOpen())
-                                        <a href="{{ route('institution.events.registerForm', $event) }}"
-                                            class="btn btn-sm btn-gradient" title="Register Student">
-                                            <i class="fas fa-user-plus"></i>
-                                        </a>
-                                    @else
-                                        <button class="btn btn-sm btn-secondary" disabled
-                                            title="Registration closed for {{ $event->event_mode }} events">
-                                            <i class="fas fa-ban"></i>
-                                        </button>
-                                    @endif
-                                @elseif($event->status === 'result_published')
-                                        <a href="{{ route('institution.events.result', $event) }}"
-                                            class="btn btn-sm btn-success" title="View Result">
-                                            <i class="fas fa-trophy"></i>
-                                        </a>
+                            @if($event->status === 'upcoming')
+                                @if($event->isModeRegistrationOpen())
+                                    <a href="{{ route('institution.events.registerForm', $event) }}" class="btn btn-sm btn-gradient"
+                                        title="Register Student">
+                                        <i class="fas fa-user-plus"></i>
+                                    </a>
+                                @else
+                                    <button class="btn btn-sm btn-secondary" disabled
+                                        title="Registration closed for {{ $event->event_mode }} events">
+                                        <i class="fas fa-ban"></i>
+                                    </button>
                                 @endif
+                            @elseif($event->status === 'result_published')
+                                <a href="{{ route('institution.events.result', $event) }}" class="btn btn-sm btn-success"
+                                    title="View Result">
+                                    <i class="fas fa-trophy"></i>
+                                </a>
+                            @endif
                         </td>
                     </tr>
                 @empty

@@ -32,37 +32,44 @@
                     </div>
                 </div>
 
-                <div class=" row mb-3">
+                <div class="row mb-3">
                     <div class="col-md-6">
                         <label class="form-label">Phone</label>
                         <input type="text" name="phone" class="form-control" value="{{ old('phone') }}">
                     </div>
-                    <div class=" col-md-6">
-                        <label class="form-label">Chest No</label>
+                    <div class="col-md-6">
+                        <label class="form-label">Chest No (UID) <span class="text-danger">*</span></label>
                         <input type="text" name="chest_no" class="form-control @error('chest_no') is-invalid @enderror"
-                            value=" {{ old('chest_no') }}"> @error('chest_no')
-                                <div class="invalid-feedback">{{ $message }}
-                            </div> @enderror
+                            required placeholder="Enter Chest No (UID)" value="{{ old('chest_no') }}">
+                        @error('chest_no')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Profile Photo <small class="text-muted">(Optional)</small></label>
-                    <input type="file" name="profile_photo"
-                        class="form-control @error('profile_photo') is-invalid @enderror">
-                    @error('profile_photo')
-                    <div class="invalid-feedback">{{ $message }}</div> @enderror
-                </div>
-
-                <div class="col-md-6">
-                    <label class="form-label">Select Section</label>
-                    <select name="category_id" class="form-select">
-                        <option value="">-- Select Section --</option>
-                        @foreach($categories as $category)
-                            <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
-                                {{ $category->name }}
-                        </option> @endforeach
-                    </select>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Select Section <span class="text-danger">*</span></label>
+                        <select name="category_id" class="form-select @error('category_id') is-invalid @enderror" required>
+                            <option value="">-- Select Section --</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('category_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Profile Photo <small class="text-muted">(Optional)</small></label>
+                        <input type="file" name="profile_photo"
+                            class="form-control @error('profile_photo') is-invalid @enderror">
+                        @error('profile_photo')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
                 </div>
 
 

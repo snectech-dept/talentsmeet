@@ -20,6 +20,13 @@
                 <textarea name="description" class="form-control" rows="3">{{ old('description', $category->description) }}</textarea>
             </div>
 
+            <div class="mb-3 form-check form-switch">
+                <input type="checkbox" name="is_starred" id="is_starred" value="1" class="form-check-input" {{ old('is_starred', $category->is_starred) ? 'checked' : '' }}>
+                <label class="form-check-label fw-semibold" for="is_starred">
+                    &#9733; Starred Section <small class="text-muted">(Admin only: allows separate max participants count in events)</small>
+                </label>
+            </div>
+
             <button type="submit" class="btn btn-gradient">Update Section</button>
             <a href="{{ route('admin.categories.index') }}" class="btn btn-outline-secondary">Cancel</a>
         </form>

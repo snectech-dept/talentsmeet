@@ -38,9 +38,12 @@
                             @php
                                 $isRegistered = in_array($student->id, $registeredStudentIds);
                                 $isEligible = $event->isStudentEligible($student);
+                                $limitError = null;
+                                $canRegister = $student->canRegisterForEvent($event, $limitError)
+                                    && !$event->hasReachedMaxParticipantsForStudent($student, $limitError);
                             @endphp
 
-                            <option value="{{ $student->id }}" {{ $isRegistered || !$isEligible ? 'disabled' : '' }}>
+                            <option value="{{ $student->id }}" {{ $isRegistered || !$isEligible || !$canRegister ? 'disabled' : '' }}>
                                 {{ $student->chest_no }} - {{ $student->name }}
                                 ({{ $student->institution->name ?? 'No Institution' }})
                                 — {{ $student->category->name ?? 'No Category' }}
@@ -48,6 +51,8 @@
                                     [Already Registered]
                                 @elseif(!$isEligible)
                                     [Not Eligible]
+                                @elseif(!$canRegister)
+                                    [{{ $limitError }}]
                                 @endif
                             </option>
                         @endforeach

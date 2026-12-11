@@ -21,6 +21,7 @@
                 <tr>
                     <th>#</th>
                     <th>Name</th>
+                    <th>Type</th>
                     <th>Description</th>
                     <th width="200">Actions</th>
                 </tr>
@@ -30,6 +31,13 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $category->name }}</td>
+                        <td>
+                            @if($category->is_starred)
+                                <span class="badge bg-warning text-dark">&#9733; Starred</span>
+                            @else
+                                <span class="badge bg-secondary">Normal</span>
+                            @endif
+                        </td>
                         <td>{{ $category->description ?? '—' }}</td>
                         <td>
                             <a href="{{ route('admin.categories.show', $category) }}" class="btn btn-sm btn-info text-white"><i class="fas fa-eye"></i></a>

@@ -17,7 +17,15 @@ class InstitutionEventController extends Controller
     {
         $institution = Auth::user()->institutionAccount;
 
-        $query = Event::with(['categories', 'pointsCategory', 'streams'])
+        $query = Event::with([
+            'categories',
+            'pointsCategory',
+            'streams',
+            'participants' => function ($q) use ($institution) {
+                $q->where('institution_id', $institution->id)
+                    ->with('student.category');
+            },
+        ])
             ->forInstitution($institution)
             ->withCount([
                 // Count only participants from this institution
@@ -157,10 +165,24 @@ class InstitutionEventController extends Controller
             return back()->with('info', 'Student already registered.');
         }
 
+        // Check program limits (4 stage, 5 off-stage, unlimited general)
+        $limitError = null;
+        if (!$student->canRegisterForEvent($event, $limitError)) {
+            return back()->with('error', "{$student->name}: {$limitError}");
+        }
+
+        // Check max participants limit for student's section (normal vs starred)
+        $event->load('categories');
+        $maxError = null;
+        if ($event->hasReachedMaxParticipantsForStudent($student, $maxError)) {
+            return back()->with('error', $maxError);
+        }
+
         EventParticipant::create([
             'event_id' => $event->id,
             'student_id' => $student->id,
             'institution_id' => $institution->id,
+            'category_id' => $student->category_id,
         ]);
 
         return back()->with('success', "{$student->name} registered successfully!");

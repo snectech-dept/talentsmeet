@@ -78,10 +78,20 @@
                                             </form>
                                         @else
                                             @if($event->isModeRegistrationOpen())
-                                                <form method="POST" action="{{ route('student.events.register', $event) }}">
-                                                    @csrf
-                                                    <button class="btn btn-sm btn-gradient">Register</button>
-                                                </form>
+                                                @php
+                                                    $limitError = null;
+                                                    $canRegister = $student
+                                                        ? ($student->canRegisterForEvent($event, $limitError) && !$event->hasReachedMaxParticipantsForStudent($student, $limitError))
+                                                        : true;
+                                                @endphp
+                                                @if($canRegister)
+                                                    <form method="POST" action="{{ route('student.events.register', $event) }}">
+                                                        @csrf
+                                                        <button class="btn btn-sm btn-gradient">Register</button>
+                                                    </form>
+                                                @else
+                                                    <button class="btn btn-sm btn-secondary" disabled title="{{ $limitError }}">Limit Reached</button>
+                                                @endif
                                             @else
                                                 <button class="btn btn-sm btn-secondary" disabled title="Registration closed for {{ $event->event_mode }} events">Closed</button>
                                             @endif

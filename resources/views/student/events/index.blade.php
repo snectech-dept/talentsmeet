@@ -15,6 +15,61 @@
         <div class="alert alert-info"><i class="fas fa-info-circle me-2"></i>{{ session('info') }}</div>
     @endif
 
+    {{-- Registration Quota Summary --}}
+    @php
+        $studentUser = Auth::user()->studentProfile ?? null;
+        $registeredStage = $studentUser ? $studentUser->getRegisteredStageCount() : 0;
+        $registeredNonStage = $studentUser ? $studentUser->getRegisteredNonStageCount() : 0;
+        $registeredGeneral = $studentUser ? $studentUser->getRegisteredGeneralCount() : 0;
+    @endphp
+    @if($studentUser)
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3 bg-white border-start border-4 border-primary">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small fw-semibold text-uppercase">Stage Programs</div>
+                            <div class="fs-4 fw-bold {{ $registeredStage >= \App\Models\Student::MAX_STAGE_EVENTS ? 'text-danger' : 'text-primary' }}">
+                                {{ $registeredStage }} <span class="fs-6 text-muted fw-normal">/ {{ \App\Models\Student::MAX_STAGE_EVENTS }}</span>
+                            </div>
+                        </div>
+                        <span class="badge {{ $registeredStage >= \App\Models\Student::MAX_STAGE_EVENTS ? 'bg-danger' : 'bg-primary' }} rounded-pill">
+                            {{ $registeredStage >= \App\Models\Student::MAX_STAGE_EVENTS ? 'Limit Reached' : 'Max ' . \App\Models\Student::MAX_STAGE_EVENTS }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3 bg-white border-start border-4 border-success">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small fw-semibold text-uppercase">Off-Stage Programs</div>
+                            <div class="fs-4 fw-bold {{ $registeredNonStage >= \App\Models\Student::MAX_NON_STAGE_EVENTS ? 'text-danger' : 'text-success' }}">
+                                {{ $registeredNonStage }} <span class="fs-6 text-muted fw-normal">/ {{ \App\Models\Student::MAX_NON_STAGE_EVENTS }}</span>
+                            </div>
+                        </div>
+                        <span class="badge {{ $registeredNonStage >= \App\Models\Student::MAX_NON_STAGE_EVENTS ? 'bg-danger' : 'bg-success' }} rounded-pill">
+                            {{ $registeredNonStage >= \App\Models\Student::MAX_NON_STAGE_EVENTS ? 'Limit Reached' : 'Max ' . \App\Models\Student::MAX_NON_STAGE_EVENTS }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3 bg-white border-start border-4 border-info">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small fw-semibold text-uppercase">General Events</div>
+                            <div class="fs-4 fw-bold text-info">
+                                {{ $registeredGeneral }}
+                            </div>
+                        </div>
+                        <span class="badge bg-info text-dark rounded-pill">No Limit</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+
     {{-- 🔹 Filters --}}
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
         <form method="GET" action="{{ route('student.events.index') }}" class="d-flex flex-wrap align-items-center gap-3">

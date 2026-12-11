@@ -41,31 +41,33 @@
                         <input type="text" name="phone" class="form-control" value="{{ old('phone', $student->phone) }}">
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">Chest No</label>
-                        <input type="text" name="chest_no" class="form-control"
+                        <label class="form-label">Chest No (UID) <span class="text-danger">*</span></label>
+                        <input type="text" name="chest_no" class="form-control" required
+                            placeholder="Enter Chest No (UID)"
                             value="{{ old('chest_no', $student->chest_no ?? '') }}">
                     </div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Profile Photo <small class="text-muted">(Optional)</small></label>
-                    <input type="file" name="profile_photo" class="form-control">
-                    @if($student->profile_photo)
-                        <img src="{{ asset('storage/' . $student->profile_photo) }}" alt="Profile Photo" width="80"
-                            class="mt-2">
-                    @endif
-                </div>
-
-                <div class="col-md-6">
-                    <label class="form-label">Select Section</label>
-                    <select name="category_id" class="form-select">
-                        <option value="">-- Select Section --</option>
-                        @foreach($categories as $category)
-                            <option value="{{ $category->id }}" {{ $student->category_id == $category->id ? 'selected' : '' }}>
-                                {{ $category->name }}
-                            </option>
-                        @endforeach
-                    </select>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Select Section <span class="text-danger">*</span></label>
+                        <select name="category_id" class="form-select" required>
+                            <option value="">-- Select Section --</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}" {{ $student->category_id == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Profile Photo <small class="text-muted">(Optional)</small></label>
+                        <input type="file" name="profile_photo" class="form-control">
+                        @if($student->profile_photo)
+                            <img src="{{ asset('storage/' . $student->profile_photo) }}" alt="Profile Photo" width="80"
+                                class="mt-2">
+                        @endif
+                    </div>
                 </div>
 
 

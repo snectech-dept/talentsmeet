@@ -23,7 +23,7 @@ class StudentController extends Controller
     {
         $institutions = Institution::all();
         $categories = Category::all();
-        return view('admin.students.create', compact('institutions','categories'));
+        return view('admin.students.create', compact('institutions', 'categories'));
     }
 
     public function store(Request $request)
@@ -35,8 +35,13 @@ class StudentController extends Controller
             'phone' => 'nullable|string|max:20',
             'institution_id' => 'required|exists:institutions,id',
             'profile_photo' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            'chest_no' => 'nullable|string|unique:students,chest_no,' . ($student->id ?? 'NULL'),
-            'category_id' => 'nullable|exists:categories,id',
+            'chest_no' => 'required|string|max:50|unique:students,chest_no',
+            'category_id' => 'required|exists:categories,id',
+        ], [
+            'category_id.required' => 'The section selection is required.',
+            'category_id.exists' => 'The selected section is invalid.',
+            'chest_no.required' => 'The Chest No (UID) is required.',
+            'chest_no.unique' => 'This Chest No (UID) has already been taken.',
         ]);
 
         \DB::transaction(function () use ($request) {
@@ -47,15 +52,15 @@ class StudentController extends Controller
                 'role' => 'student',
             ]);
 
-            $data = $request->only(['name','email','phone','institution_id','chest_no','category_id']);
-            
+            $data = $request->only(['name', 'email', 'phone', 'institution_id', 'chest_no', 'category_id']);
+
             // Handle profile photo
             if ($request->hasFile('profile_photo')) {
-                $data['profile_photo'] = $request->file('profile_photo')->store('profile_photos','public');
+                $data['profile_photo'] = $request->file('profile_photo')->store('profile_photos', 'public');
             }
 
             $data['user_id'] = $user->id;
-            
+
             Student::create($data);
         });
 
@@ -73,7 +78,7 @@ class StudentController extends Controller
     {
         $institutions = Institution::all();
         $categories = Category::all();
-        return view('admin.students.edit', compact('student', 'institutions','categories'));
+        return view('admin.students.edit', compact('student', 'institutions', 'categories'));
     }
 
     public function update(Request $request, Student $student)
@@ -84,15 +89,20 @@ class StudentController extends Controller
             'phone' => 'nullable|string|max:20',
             'institution_id' => 'required|exists:institutions,id',
             'profile_photo' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            'chest_no' => 'nullable|string|unique:students,chest_no,' . ($student->id ?? 'NULL'),
-            'category_id' => 'nullable|exists:categories,id',
+            'chest_no' => 'required|string|max:50|unique:students,chest_no,' . $student->id,
+            'category_id' => 'required|exists:categories,id',
+        ], [
+            'category_id.required' => 'The section selection is required.',
+            'category_id.exists' => 'The selected section is invalid.',
+            'chest_no.required' => 'The Chest No (UID) is required.',
+            'chest_no.unique' => 'This Chest No (UID) has already been taken.',
         ]);
 
         \DB::transaction(function () use ($request, $student) {
-            $data = $request->only(['name','email','phone','institution_id','chest_no','category_id']);
+            $data = $request->only(['name', 'email', 'phone', 'institution_id', 'chest_no', 'category_id']);
 
             if ($request->hasFile('profile_photo')) {
-                $data['profile_photo'] = $request->file('profile_photo')->store('profile_photos','public');
+                $data['profile_photo'] = $request->file('profile_photo')->store('profile_photos', 'public');
             }
 
             $student->update($data);

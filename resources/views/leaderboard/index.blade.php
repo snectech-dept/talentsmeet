@@ -8,8 +8,10 @@
 
     <x-results.summary 
         :institutionPoints="$institutionPoints" 
+        :streamInstitutionPoints="$streamInstitutionPoints"
         :categoryInstitutionPoints="$categoryInstitutionPoints"
         :institutions="$institutions" 
+        :streams="$streams"
         :allStudentCategories="$allStudentCategories"
     />
 

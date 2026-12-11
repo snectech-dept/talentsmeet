@@ -15,6 +15,7 @@ class Event extends Model
         'date',
         'time',
         'max_participants',
+        'starred_max_participants',
         'duration',
         'status',
         'points_master_id',
@@ -183,5 +184,64 @@ class Event extends Model
         }
 
         return $this->categories->contains('id', $student->category_id);
+    }
+
+    /**
+     * Check if this event includes any starred section.
+     */
+    public function hasStarredSection(): bool
+    {
+        return $this->categories->contains('is_starred', true);
+    }
+
+    /**
+     * Check if this event includes any normal (non-starred) section.
+     */
+    public function hasNormalSection(): bool
+    {
+        return $this->categories->contains('is_starred', false);
+    }
+
+    /**
+     * Get the max participants limit applicable to a given student's section.
+     * Returns null if unlimited.
+     */
+    public function getMaxParticipantsForStudent(Student $student): ?int
+    {
+        $studentSectionIsStarred = (bool) ($student->category?->is_starred ?? false);
+
+        if ($studentSectionIsStarred && $this->hasStarredSection()) {
+            return $this->starred_max_participants;
+        }
+
+        return $this->max_participants;
+    }
+
+    /**
+     * Check if the student's institution has reached the max participants limit
+     * for the student's section in this event.
+     */
+    public function hasReachedMaxParticipantsForStudent(Student $student, ?string &$errorMessage = null): bool
+    {
+        $limit = $this->getMaxParticipantsForStudent($student);
+
+        if (is_null($limit)) {
+            return false;
+        }
+
+        $currentCount = EventParticipant::where('event_id', $this->id)
+            ->where('institution_id', $student->institution_id)
+            ->whereHas('student', function ($q) use ($student) {
+                $q->where('category_id', $student->category_id);
+            })
+            ->count();
+
+        if ($currentCount >= $limit) {
+            $sectionName = $student->category?->name ?? 'this section';
+            $errorMessage = "Maximum participants limit ({$limit}) reached for section {$sectionName} in this event.";
+            return true;
+        }
+
+        return false;
     }
 }

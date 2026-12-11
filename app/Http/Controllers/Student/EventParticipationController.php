@@ -114,6 +114,18 @@ class EventParticipationController extends Controller
             return redirect()->back()->with('info', 'You are already registered for this event.');
         }
 
+        // Check program limits (4 stage, 5 off-stage, unlimited general)
+        $limitError = null;
+        if (!$student->canRegisterForEvent($event, $limitError)) {
+            return redirect()->back()->with('error', $limitError);
+        }
+
+        // Check max participants limit for student's section (normal vs starred)
+        $maxError = null;
+        if ($event->hasReachedMaxParticipantsForStudent($student, $maxError)) {
+            return redirect()->back()->with('error', $maxError);
+        }
+
         EventParticipant::create([
             'event_id' => $event->id,
             'student_id' => $student->id,

@@ -166,12 +166,25 @@
                     </form>
                 @else
                     @if($event->isModeRegistrationOpen())
-                        <form method="POST" action="{{ route('student.events.register', $event) }}">
-                            @csrf
-                            <button class="btn btn-gradient btn-lg">
-                                <i class="fas fa-check me-2"></i> Register Now
+                        @php
+                            $limitError = null;
+                            $canRegister = $student
+                                ? ($student->canRegisterForEvent($event, $limitError) && !$event->hasReachedMaxParticipantsForStudent($student, $limitError))
+                                : true;
+                        @endphp
+                        @if($canRegister)
+                            <form method="POST" action="{{ route('student.events.register', $event) }}">
+                                @csrf
+                                <button class="btn btn-gradient btn-lg">
+                                    <i class="fas fa-check me-2"></i> Register Now
+                                </button>
+                            </form>
+                        @else
+                            <button class="btn btn-secondary btn-lg" disabled>
+                                <i class="fas fa-ban me-2"></i> Limit Reached
                             </button>
-                        </form>
+                            <p class="text-danger small mt-2 mb-0">{{ $limitError }}</p>
+                        @endif
                     @else
                         <button class="btn btn-secondary btn-lg" disabled>
                             <i class="fas fa-ban me-2"></i> Registration Closed ({{ ucfirst($event->event_mode) }})

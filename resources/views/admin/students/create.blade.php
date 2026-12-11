@@ -45,22 +45,22 @@
                         @endif
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">Chest No</label>
-                        <input type="text" name="chest_no" class="form-control"
-                            value="{{ old('chest_no', $student->chest_no ?? '') }}">
+                        <label class="form-label">Chest No (UID) <span class="text-danger">*</span></label>
+                        <input type="text" name="chest_no" class="form-control" required placeholder="Enter Chest No (UID)"
+                            value="{{ old('chest_no') }}">
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">Select Institution</label>
+                        <label class="form-label">Select Institution <span class="text-danger">*</span></label>
                         <select name="institution_id" class="form-select" required>
                             <option value="">-- Select Institution --</option>
                             @foreach($institutions as $institution)
-                                <option value="{{ $institution->id }}">{{ $institution->name }}</option>
+                                <option value="{{ $institution->id }}" {{ old('institution_id') == $institution->id ? 'selected' : '' }}>{{ $institution->name }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">Select Section</label>
-                        <select name="category_id" class="form-select">
+                        <label class="form-label">Select Section <span class="text-danger">*</span></label>
+                        <select name="category_id" class="form-select" required>
                             <option value="">-- Select Section --</option>
                             @foreach($categories as $category)
                                 <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>

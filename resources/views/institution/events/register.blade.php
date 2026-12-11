@@ -37,16 +37,24 @@
 
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Select Student</label>
-                        <select name="student_id" id="studentSelect" class="form-select" required {{ !$event->isModeRegistrationOpen() ? 'disabled' : '' }}>
-                            <option value="">Search by name or reg no...</option>
-                            @forelse($students as $student)
-                                <option value="{{ $student->id }}" {{ in_array($student->id, $registeredStudentIds) ? 'disabled' : '' }}>
-                                    {{ $student->name }} ({{ $student->chest_no ?? 'ID:' . $student->id }}){{ $student->category ? ' — ' . $student->category->name : '' }}{{ in_array($student->id, $registeredStudentIds) ? ' [Already Registered]' : '' }}
-                                </option>
-                            @empty
-                                <option value="">No eligible students found for this event.</option>
-                            @endforelse
-                        </select>
+                    <select name="student_id" id="studentSelect" class="form-select" required {{ !$event->isModeRegistrationOpen() ? 'disabled' : '' }}>
+                        <option value="">Search by name or reg no...</option>
+                        @forelse($students as $student)
+                            @php
+                                $isRegistered = in_array($student->id, $registeredStudentIds);
+                                $limitError = null;
+                                $canRegister = $student->canRegisterForEvent($event, $limitError)
+                                    && !$event->hasReachedMaxParticipantsForStudent($student, $limitError);
+                            @endphp
+                            <option value="{{ $student->id }}" {{ $isRegistered || !$canRegister ? 'disabled' : '' }}>
+                                {{ $student->name }}
+                                ({{ $student->chest_no ?? 'ID:' . $student->id }}){{ $student->category ? ' — ' . $student->category->name : '' }}@if($isRegistered)
+                                [Already Registered]@elseif(!$canRegister) [{{ $limitError }}]@endif
+                            </option>
+                        @empty
+                            <option value="">No eligible students found for this event.</option>
+                        @endforelse
+                    </select>
                 </div>
 
                 @if($event->isModeRegistrationOpen())
@@ -55,6 +63,9 @@
                     <button class="btn btn-secondary" disabled>Registration Closed</button>
                 @endif
                 <a href="{{ route('institution.events.show', $event) }}" class="btn btn-outline-secondary ms-2">Back</a>
+                <a href="{{ route('institution.events.index') }}" class="btn btn-outline-primary ms-2">
+                    <i class="fas fa-list me-1"></i> Events List
+                </a>
             </form>
         </div>
     </div>

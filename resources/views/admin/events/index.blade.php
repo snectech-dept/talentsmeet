@@ -224,7 +224,23 @@
                                 @endif
                             </td>
                             <td>
-                                {{ $event->participants_count }}
+                                @if($event->participants_count > 0)
+                                    <div class="fw-bold mb-1">Total: {{ $event->participants_count }}</div>
+                                    @php
+                                        $sectionCounts = $event->participants
+                                            ->groupBy(fn($p) => $p->student?->category?->name ?? 'Unassigned')
+                                            ->map->count();
+                                    @endphp
+                                    <div class="d-flex flex-column gap-1 align-items-center">
+                                        @foreach($sectionCounts as $secName => $secCount)
+                                            <span class="badge bg-light text-dark border fw-normal" style="font-size: 0.75rem;">
+                                                {{ $secName }}: <strong>{{ $secCount }}</strong>
+                                            </span>
+                                        @endforeach
+                                    </div>
+                                @else
+                                    0
+                                @endif
                             </td>
                             <td>
                                 @if($event->status === 'upcoming')

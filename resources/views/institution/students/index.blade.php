@@ -38,7 +38,7 @@
                         <tr>
                             <th>#</th>
                             <th>Reg No</th>
-                            <th>Chest No</th>
+                            <th>Chest No (UID)</th>
                             <th>Name</th>
                             <th>Email</th>
                             <th>Phone</th>
@@ -59,33 +59,33 @@
                                 <td>{{ $student->category?->name ?? 'N/A' }}</td>
                                 <td>{{ $student->created_at->format('d M Y') }}</td>
                                 <td>
-                                        @if($idCardOpen)
-                                            <a href="{{ route('institution.students.idCard.download', $student->id) }}"
-                                                class="btn btn-sm btn-primary text-white" title="Download ID Card">
-                                                <i class="fas fa-id-card"></i>
-                                            </a>
-                                        @else
-                                            <button class="btn btn-sm btn-secondary" disabled title="ID Card download is closed">
-                                                <i class="fas fa-lock"></i>
-                                            </button>
-                                        @endif
-                                        <a href="{{ route('institution.students.show', $student->id) }}"
-                                            class="btn btn-sm btn-info text-white" title="View">
-                                            <i class="fas fa-eye"></i>
+                                    @if($idCardOpen)
+                                        <a href="{{ route('institution.students.idCard.download', $student->id) }}"
+                                            class="btn btn-sm btn-primary text-white" title="Download ID Card">
+                                            <i class="fas fa-id-card"></i>
                                         </a>
-                                            <a href="{{ route('institution.students.edit', $student->id) }}"
-                                                class="btn btn-sm btn-warning text-white" title="Edit">
-                                                <i class="fas fa-edit"></i>
-                                            </a>
-                                            <form action="{{ route('institution.students.destroy', $student->id) }}"
-                                                method="POST" style="display:inline-block;">
-                                                @csrf
-                                                @method('DELETE')
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger"
-                                                        onclick="return confirm('Delete this student?')" title="Delete">
-                                                        <i class="fas fa-trash"></i>
-                                                    </button>
-                                            </form>
+                                    @else
+                                        <button class="btn btn-sm btn-secondary" disabled title="ID Card download is closed">
+                                            <i class="fas fa-lock"></i>
+                                        </button>
+                                    @endif
+                                    <a href="{{ route('institution.students.show', $student->id) }}"
+                                        class="btn btn-sm btn-info text-white" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="{{ route('institution.students.edit', $student->id) }}"
+                                        class="btn btn-sm btn-warning text-white" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form action="{{ route('institution.students.destroy', $student->id) }}" method="POST"
+                                        style="display:inline-block;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Delete this student?')" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                         @endforeach

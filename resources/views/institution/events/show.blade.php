@@ -169,15 +169,17 @@
 
         {{-- 🔹 Actions --}}
         <div class="mt-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
-            
-            @if($registeredCount > 0)
-                <a href="{{ route('institution.events.participations', ['event_id' => $event->id]) }}" 
-                class="btn btn-outline-primary">
-                    <i class="fas fa-users me-2"></i> View Registered Students
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{{ route('institution.events.index') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Events
                 </a>
-            @else
-                <div></div>
-            @endif
+                @if($registeredCount > 0)
+                    <a href="{{ route('institution.events.participations', ['event_id' => $event->id]) }}" 
+                    class="btn btn-outline-primary">
+                        <i class="fas fa-users me-2"></i> View Registered Students
+                    </a>
+                @endif
+            </div>
 
             @if($event->status === 'upcoming')
                 @if($event->isModeRegistrationOpen())
