@@ -54,6 +54,8 @@ Route::get('/gallery', [HomeController::class, 'gallery'])->name('gallery');
 Route::get('/videos', [HomeController::class, 'videos'])->name('videos');
 Route::get('/leaderboard/download', [HomeController::class, 'downloadLeaderboard'])->name('leaderboard.download');
 Route::get('/leaderboard/full', [HomeController::class, 'fullLeaderboard'])->name('leaderboard.full');
+Route::get('/leaderboard/live', [HomeController::class, 'liveLeaderboard'])->name('leaderboard.live');
+Route::get('/api/leaderboard', [HomeController::class, 'leaderboardData'])->name('api.leaderboard');
 Route::post('/contact', [ContactMessageController::class, 'store'])->name('contact.store');
 Route::get('/events', [HomeController::class, 'allEvents'])->name('events.all');
 Route::get('/stage-pass/{token}', [StagePassController::class, 'show'])->name('stage-pass.show');

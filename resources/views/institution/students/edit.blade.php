@@ -17,8 +17,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('institution.students.update', $student->id) }}" enctype="
-                    multipart/form-data">
+            <form method="POST" action="{{ route('institution.students.update', $student->id) }}" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
 
@@ -62,7 +61,7 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">Profile Photo <small class="text-muted">(Optional)</small></label>
-                        <input type="file" name="profile_photo" class="form-control">
+                        <input type="file" name="profile_photo" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="form-control">
                         @if($student->profile_photo)
                             <img src="{{ asset('storage/' . $student->profile_photo) }}" alt="Profile Photo" width="80"
                                 class="mt-2">

@@ -91,25 +91,35 @@ class HomeController extends Controller
     }
 
     /**
-     * Download full leaderboard as PDF
+     * Fetch shared full leaderboard datasets using existing ranking rules.
      */
-    public function downloadLeaderboard()
+    protected function getLeaderboardData(): array
     {
         $streams = Stream::orderBy('name')->get();
 
         $institutionLeaderboard = InstitutionLeaderboard::with(['institution.stream'])
-            ->orderBy('total_points', 'desc')
+            ->orderByDesc('total_points')
             ->get();
 
         $categoryLeaderboard = CategoryLeaderboard::with(['institution.stream'])
-            ->orderBy('total_points', 'desc')
+            ->orderByDesc('total_points')
             ->get();
 
-        $pdf = Pdf::loadView('partials.leaderboard-pdf', compact(
+        return compact(
             'institutionLeaderboard',
             'categoryLeaderboard',
             'streams'
-        ));
+        );
+    }
+
+    /**
+     * Download full leaderboard as PDF
+     */
+    public function downloadLeaderboard()
+    {
+        $data = $this->getLeaderboardData();
+
+        $pdf = Pdf::loadView('partials.leaderboard-pdf', $data);
 
         return $pdf->download('TalentsMeet_Leaderboard.pdf');
     }
@@ -119,21 +129,28 @@ class HomeController extends Controller
      */
     public function fullLeaderboard()
     {
-        $streams = Stream::orderBy('name')->get();
+        return view('leaderboard.full', $this->getLeaderboardData());
+    }
 
-        $institutionLeaderboard = InstitutionLeaderboard::with(['institution.stream'])
-            ->orderByDesc('total_points')
-            ->get();
+    /**
+     * Public live leaderboard page (auto-updates every 5 seconds without reload).
+     */
+    public function liveLeaderboard()
+    {
+        return view('leaderboard.live', $this->getLeaderboardData());
+    }
 
-        $categoryLeaderboard = CategoryLeaderboard::with(['institution.stream'])
-            ->orderByDesc('total_points')
-            ->get();
+    /**
+     * Public JSON endpoint returning the rendered leaderboard tables partial.
+     */
+    public function leaderboardData()
+    {
+        $html = view('leaderboard.tables', $this->getLeaderboardData())->render();
 
-        return view('leaderboard.full', compact(
-            'institutionLeaderboard',
-            'categoryLeaderboard',
-            'streams'
-        ));
+        return response()
+            ->json(['html' => $html])
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->header('Pragma', 'no-cache');
     }
 
     public function allEvents()

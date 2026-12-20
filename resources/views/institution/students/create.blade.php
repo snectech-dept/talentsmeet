@@ -18,7 +18,7 @@
 
             <!-- <h4 class="mb-4 text-primary">Add New Student</h4> -->
 
-            <form method="POST" action="{{ route('institution.students.store') }}" enctype=" multipart/form-data">
+            <form method="POST" action="{{ route('institution.students.store') }}" enctype="multipart/form-data">
                 @csrf
 
                 <div class="row mb-3">
@@ -64,7 +64,7 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">Profile Photo <small class="text-muted">(Optional)</small></label>
-                        <input type="file" name="profile_photo"
+                        <input type="file" name="profile_photo" accept=".jpg,.jpeg,.png,image/jpeg,image/png"
                             class="form-control @error('profile_photo') is-invalid @enderror">
                         @error('profile_photo')
                             <div class="invalid-feedback">{{ $message }}</div>
