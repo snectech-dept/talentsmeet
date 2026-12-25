@@ -20,53 +20,16 @@ class HomeController extends Controller
 {
     public function index()
     {
-        // Upcoming events
-        $events = Event::with('categories', 'pointsCategory')
-            ->orderBy('date', 'asc')
-            ->get();
-
-        // Latest gallery images
-        $galleries = Gallery::latest()->take(8)->get();
-
-        // Latest videos
-        $videos = Video::latest()->take(6)->get();
-
-        // Dynamic website settings
         $settings = Setting::all()->pluck('value', 'key')->toArray();
-
-        // FAQs
-        $faqs = Faq::where('status', 1)->latest()->get();
-
-        // Leaderboards
-        $streams = Stream::orderBy('name')->get();
-
-        $institutionLeaderboard = InstitutionLeaderboard::with(['institution.stream'])
-            ->orderBy('total_points', 'desc')
-            ->take(10)
-            ->get();
-
-        // Category leaderboard as matrix per institution
-        $categoryLeaderboard = CategoryLeaderboard::with(['institution.stream'])
-            ->orderBy('total_points', 'desc')
-            ->get();
-
-        // Count total events
         $totalEvents = Event::count();
-
-        // Count total institutions
         $totalInstitutions = Institution::count();
+        $totalStreams = Stream::count();
 
-        return view('home', compact(
-            'events',
-            'galleries',
-            'videos',
+        return view('home_screen', compact(
             'settings',
-            'faqs',
-            'institutionLeaderboard',
-            'categoryLeaderboard',
-            'streams',
             'totalEvents',
-            'totalInstitutions'
+            'totalInstitutions',
+            'totalStreams'
         ));
     }
 

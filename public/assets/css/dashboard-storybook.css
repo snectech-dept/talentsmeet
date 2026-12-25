@@ -1,0 +1,362 @@
+/* Storybook Coastal Theme for Student & Institution Portals (preserves sidebar layout) */
+body.story-portal {
+    --ink: #092f49;
+    --line: #103952;
+    --paper: #eaf7fa;
+    --cream: #fffaf0;
+    --sand: #ffe6ab;
+    --gold: #ffcf65;
+    --teal: #1DB0A8;
+    --teal-dark: #106E69;
+    --coral: #E14A4E;
+    font-family: "Open Sans", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 78% 12%, rgba(255, 248, 214, 0.72), transparent 34%),
+        linear-gradient(180deg, #69bcef 0%, #abe3fc 22%, #e8faff 62%, #fff6d9 88%, #ffe6ab 100%);
+    background-attachment: fixed;
+}
+
+/* Keep Exact Sidebar Layout & Links — Restyled in Storybook Coastal Palette */
+body.story-portal .sidebar {
+    background: linear-gradient(180deg, #1DB0A8 0%, #106E69 62%, #0b4c56 100%);
+    border-right: 4px solid var(--line);
+    box-shadow: 4px 0 18px rgba(9, 47, 73, 0.14);
+}
+
+body.story-portal .sidebar .brand {
+    font-family: "Goudy Bookletter 1911", "Sorts Mill Goudy", serif;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    background: var(--gold);
+    border: 3px solid var(--line);
+    border-radius: 16px;
+    padding: 8px 10px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 0 var(--line);
+}
+
+body.story-portal .sidebar .user-sidebar {
+    background: rgba(255, 250, 240, 0.16);
+    border: 2px solid rgba(255, 250, 240, 0.42);
+    border-radius: 14px;
+    color: #ffffff;
+}
+
+body.story-portal .sidebar .user-sidebar .fw-bold {
+    font-size: 0.85rem;
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+}
+
+body.story-portal .sidebar nav a {
+    border: 2px solid transparent;
+    border-radius: 14px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    color: #fffaf0;
+}
+
+body.story-portal .sidebar nav a:hover {
+    background: rgba(255, 250, 240, 0.22);
+    border-color: rgba(255, 250, 240, 0.45);
+    transform: translateX(4px);
+}
+
+body.story-portal .sidebar nav a.active {
+    background: var(--gold);
+    color: var(--ink);
+    border: 2.5px solid var(--line);
+    box-shadow: 0 3px 0 var(--line);
+    transform: none;
+}
+
+body.story-portal .sidebar .submenu a {
+    font-size: 0.8rem;
+    padding: 8px 12px;
+    margin-bottom: 5px;
+}
+
+body.story-portal .sidebar form button {
+    background: var(--coral);
+    border: 2.5px solid var(--line);
+    border-radius: 999px;
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    box-shadow: 0 4px 0 var(--line);
+    transition: transform 0.18s, box-shadow 0.18s;
+}
+
+body.story-portal .sidebar form button:hover {
+    background: #d03c40;
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--line);
+}
+
+/* Main Area */
+body.story-portal .main {
+    background: transparent;
+}
+
+/* Sticky Top Header */
+body.story-portal .header {
+    background: var(--cream);
+    border-bottom: 3.5px solid var(--line);
+    box-shadow: 0 5px 0 rgba(16, 57, 82, 0.12);
+    padding: 12px 26px;
+}
+
+body.story-portal .header h1 {
+    font-family: "Goudy Bookletter 1911", "Sorts Mill Goudy", serif;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+body.story-portal .menu-toggle {
+    color: var(--ink);
+}
+
+/* Storybook Cards */
+body.story-portal .card {
+    background: var(--cream) !important;
+    border: 3px solid var(--line) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 7px 0 -1px var(--paper), 0 7px 0 2px var(--line) !important;
+    color: var(--ink);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.story-portal .card:hover {
+    transform: translateY(-2px);
+}
+
+body.story-portal .card h3,
+body.story-portal .card h4,
+body.story-portal .card h5 {
+    font-family: "Goudy Bookletter 1911", "Sorts Mill Goudy", serif;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+
+body.story-portal .card .fs-2 {
+    font-family: "Goudy Bookletter 1911", "Sorts Mill Goudy", serif;
+    font-size: 2.5rem !important;
+}
+
+body.story-portal .text-primary {
+    color: var(--teal-dark) !important;
+}
+
+body.story-portal .text-success {
+    color: #15803d !important;
+}
+
+/* Storybook Pill Buttons */
+body.story-portal .btn {
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    border: 2.5px solid var(--line);
+    box-shadow: 0 3px 0 var(--line);
+    transition: transform 0.16s, box-shadow 0.16s, background 0.16s;
+}
+
+body.story-portal .btn:hover:not(:disabled) {
+    transform: translateY(1.5px);
+    box-shadow: 0 1.5px 0 var(--line);
+}
+
+body.story-portal .btn-sm {
+    font-size: 0.72rem;
+    padding: 5px 11px;
+    border-width: 2px;
+    box-shadow: 0 2px 0 var(--line);
+}
+
+body.story-portal .btn-gradient,
+body.story-portal .btn-primary {
+    background: var(--gold) !important;
+    color: var(--ink) !important;
+    border-color: var(--line) !important;
+}
+
+body.story-portal .btn-success {
+    background: var(--teal) !important;
+    color: #ffffff !important;
+    border-color: var(--line) !important;
+}
+
+body.story-portal .btn-info {
+    background: #8fd8f8 !important;
+    color: var(--ink) !important;
+    border-color: var(--line) !important;
+}
+
+body.story-portal .btn-warning {
+    background: #F7BD35 !important;
+    color: var(--ink) !important;
+    border-color: var(--line) !important;
+}
+
+body.story-portal .btn-outline-primary,
+body.story-portal .btn-outline-secondary {
+    background: #ffffff !important;
+    color: var(--ink) !important;
+    border-color: var(--line) !important;
+}
+
+body.story-portal .btn-outline-danger {
+    background: #fff1f2 !important;
+    color: #b91c1c !important;
+    border-color: var(--line) !important;
+}
+
+body.story-portal .btn-secondary {
+    background: #e2e8f0 !important;
+    color: #475569 !important;
+    border-color: var(--line) !important;
+}
+
+/* Water-Color Inputs & Selects */
+body.story-portal .form-control,
+body.story-portal .form-select,
+body.story-portal .select2-container--bootstrap-5 .select2-selection {
+    background: linear-gradient(180deg, #effaff 0%, #d8f3fc 100%) !important;
+    background-color: #e4f6fd !important;
+    color: var(--ink) !important;
+    border: 2px solid var(--line) !important;
+    border-radius: 12px !important;
+    font-weight: 600;
+}
+
+body.story-portal .form-control:focus,
+body.story-portal .form-select:focus {
+    background: #f2fbff !important;
+    border-color: var(--teal) !important;
+    box-shadow: 0 0 0 3px rgba(29, 176, 168, 0.25) !important;
+}
+
+body.story-portal .form-label {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 0.86rem;
+    letter-spacing: 0.03em;
+}
+
+/* Storybook Tables & DataTables */
+body.story-portal .table-responsive {
+    border-radius: 14px;
+}
+
+body.story-portal .table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    background: #ffffff;
+}
+
+body.story-portal .table thead,
+body.story-portal .table thead.table-light {
+    background: var(--line) !important;
+    color: var(--cream) !important;
+}
+
+body.story-portal .table thead th,
+body.story-portal .table thead.table-light th {
+    background: var(--line) !important;
+    color: var(--cream) !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 12px 10px;
+    border-color: rgba(255, 250, 240, 0.18) !important;
+}
+
+body.story-portal .table tbody tr {
+    background: #ffffff !important;
+}
+
+body.story-portal .table tbody tr:nth-child(even) {
+    background: #f7fcfe !important;
+}
+
+body.story-portal .table tbody tr:hover {
+    background: #effaff !important;
+}
+
+body.story-portal .table tbody td {
+    border-color: rgba(16, 57, 82, 0.14) !important;
+    color: var(--ink);
+    font-weight: 600;
+    padding: 10px;
+}
+
+body.story-portal .podium-row {
+    background: linear-gradient(90deg, #fff5cf 0%, #ffe89e 100%) !important;
+    font-weight: 700;
+}
+
+/* Nav Tabs & Pills inside Student/Institution pages */
+body.story-portal .nav-tabs {
+    border-bottom: 0;
+    gap: 8px;
+}
+
+body.story-portal .nav-tabs .nav-link,
+body.story-portal .nav-pills .nav-link {
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: #ffffff;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    box-shadow: 0 2px 0 var(--line);
+}
+
+body.story-portal .nav-tabs .nav-link.active,
+body.story-portal .nav-pills .nav-link.active {
+    background: var(--teal);
+    color: #ffffff;
+    border-color: var(--line);
+}
+
+/* Alerts & Modals */
+body.story-portal .alert {
+    border: 2.5px solid var(--line);
+    border-radius: 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 0 rgba(16, 57, 82, 0.16);
+}
+
+body.story-portal .modal-content {
+    background: var(--cream);
+    border: 3px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 10px 0 var(--line);
+}
+
+body.story-portal .modal-header {
+    background: var(--teal-dark);
+    color: #ffffff;
+    border-bottom: 3px solid var(--line);
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+}

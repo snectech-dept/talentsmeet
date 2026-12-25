@@ -44,7 +44,7 @@
         }
 
         body {
-            padding: 14px;
+            padding: 10px;
             background:
                 radial-gradient(ellipse at 78% 12%, rgba(255, 248, 214, 0.72), transparent 34%),
                 linear-gradient(180deg, #69bcef 0%, #abe3fc 26%, #e8faff 62%, #fff6d9 88%, #ffe6ab 100%);
@@ -54,9 +54,9 @@
         /* Outer Storybook Frame from home_screen */
         .story-frame {
             position: relative;
-            min-height: calc(100vh - 28px);
-            border: 6px solid var(--line);
-            border-radius: 34px;
+            min-height: calc(100vh - 20px);
+            border: 5px solid var(--line);
+            border-radius: 26px;
             overflow: hidden;
             background:
                 radial-gradient(ellipse at 82% 8%, rgba(255, 248, 214, 0.78), transparent 28%),
@@ -100,8 +100,8 @@
             position: relative;
             z-index: 2;
             width: 100%;
-            height: 76px;
-            margin-top: 24px;
+            height: 52px;
+            margin-top: 16px;
             overflow: hidden;
             pointer-events: none;
         }
@@ -115,69 +115,60 @@
         .live-inner {
             position: relative;
             z-index: 3;
-            max-width: 1220px;
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 28px 24px 10px;
+            padding: 14px 20px 6px;
         }
 
-        /* Top Hero Header inside frame (no navbar) */
+        /* Compact Top Header inside frame (no navbar) */
         .story-header {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 18px;
-            margin-bottom: 26px;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
         .story-brand {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 12px;
         }
 
         .story-brand-logo {
             background: var(--cream);
-            border: 3px solid var(--line);
-            border-radius: 18px;
-            padding: 8px 14px;
-            box-shadow: 0 5px 0 -1px var(--paper), 0 5px 0 2px var(--line);
+            border: 2.5px solid var(--line);
+            border-radius: 12px;
+            padding: 4px 9px;
+            box-shadow: 0 3px 0 -1px var(--paper), 0 3px 0 1.5px var(--line);
             flex-shrink: 0;
         }
 
         .story-brand-logo img {
-            height: 46px;
+            height: 30px;
             width: auto;
             display: block;
             object-fit: contain;
         }
 
         .story-eyebrow {
-            font: 700 12px/1.2 "Open Sans", sans-serif;
-            letter-spacing: 0.18em;
+            font: 700 10px/1.1 "Open Sans", sans-serif;
+            letter-spacing: 0.15em;
             text-transform: uppercase;
             color: var(--teal-dark);
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .story-title {
             font-family: "Goudy Bookletter 1911", "Sorts Mill Goudy", serif;
             font-weight: 400;
-            font-size: clamp(32px, 4.4vw, 54px);
-            line-height: 0.96;
-            letter-spacing: -0.03em;
+            font-size: clamp(22px, 2.7vw, 32px);
+            line-height: 0.98;
+            letter-spacing: -0.02em;
             text-transform: uppercase;
             color: var(--ink);
             margin: 0;
-        }
-
-        .story-subtitle {
-            margin-top: 6px;
-            font: 700 11.5px/1.45 "Open Sans", sans-serif;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--line);
-            opacity: 0.85;
         }
 
         /* Signature Pill Buttons & Live Status Badge */
@@ -185,43 +176,43 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
         }
 
         .story-pill {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            font: 700 13px/1 "Josefin Sans", sans-serif;
+            gap: 6px;
+            font: 700 11.5px/1 "Josefin Sans", sans-serif;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: var(--ink);
             background: var(--gold);
-            border: 3px solid var(--line);
+            border: 2.5px solid var(--line);
             border-radius: 999px;
-            padding: 11px 22px 9px;
-            box-shadow: 0 6px 0 -1px var(--paper), 0 6px 0 2px var(--line);
+            padding: 7px 15px 6px;
+            box-shadow: 0 3px 0 -1px var(--paper), 0 3px 0 1.5px var(--line);
             text-decoration: none;
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .story-pill:hover {
             color: var(--ink);
-            transform: translateY(3px);
-            box-shadow: 0 3px 0 -1px var(--paper), 0 3px 0 2px var(--line);
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 -1px var(--paper), 0 1px 0 1.5px var(--line);
         }
 
         .live-status-pill {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 10px 18px 9px;
+            gap: 6px;
+            padding: 6px 13px 6px;
             border-radius: 999px;
-            border: 3px solid var(--line);
-            font: 700 12px/1 "Open Sans", sans-serif;
-            letter-spacing: 0.11em;
+            border: 2.5px solid var(--line);
+            font: 700 11px/1 "Open Sans", sans-serif;
+            letter-spacing: 0.09em;
             text-transform: uppercase;
-            box-shadow: 0 6px 0 -1px var(--paper), 0 6px 0 2px var(--line);
+            box-shadow: 0 3px 0 -1px var(--paper), 0 3px 0 1.5px var(--line);
         }
 
         .live-status-connected {
@@ -270,31 +261,31 @@
         }
 
         /* ==============================================================
-           Storybook Styling for tables.blade.php partial inside container
+           Compact Storybook Styling for tables.blade.php partial
            ============================================================== */
         #live-leaderboard-container .nav-tabs {
             border-bottom: 0;
-            gap: 12px;
-            margin-bottom: 1.5rem !important;
+            gap: 8px;
+            margin-bottom: 0.65rem !important;
         }
 
         #live-leaderboard-container .nav-tabs .nav-link {
             font-family: "Josefin Sans", sans-serif;
-            font-size: 15px;
+            font-size: 12.5px;
             font-weight: 700;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.07em;
             color: var(--ink);
             background: var(--cream);
-            border: 3px solid var(--line);
+            border: 2.5px solid var(--line);
             border-radius: 999px;
-            padding: 12px 28px 10px !important;
-            box-shadow: 0 6px 0 -1px var(--paper), 0 6px 0 2px var(--line);
+            padding: 7px 18px 6px !important;
+            box-shadow: 0 3px 0 -1px var(--paper), 0 3px 0 1.5px var(--line);
             transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
         }
 
         #live-leaderboard-container .nav-tabs .nav-link:hover {
             transform: translateY(2px);
-            box-shadow: 0 4px 0 -1px var(--paper), 0 4px 0 2px var(--line);
+            box-shadow: 0 1px 0 -1px var(--paper), 0 1px 0 1.5px var(--line);
         }
 
         #live-leaderboard-container .nav-tabs .nav-link.active {
@@ -304,22 +295,22 @@
         }
 
         #live-leaderboard-container .nav-pills {
-            gap: 10px !important;
-            margin-bottom: 1.5rem !important;
+            gap: 6px !important;
+            margin-bottom: 0.75rem !important;
         }
 
         #live-leaderboard-container .nav-pills .nav-link {
             font-family: "Open Sans", sans-serif;
-            font-size: 12px;
+            font-size: 10.5px;
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.07em;
             text-transform: uppercase;
             color: var(--ink);
-            background: rgba(255, 250, 240, 0.9);
-            border: 2.5px solid var(--line);
+            background: rgba(255, 250, 240, 0.92);
+            border: 2px solid var(--line);
             border-radius: 999px;
-            padding: 8px 18px !important;
-            box-shadow: 0 4px 0 rgba(16, 57, 82, 0.22);
+            padding: 5px 12px !important;
+            box-shadow: 0 2px 0 rgba(16, 57, 82, 0.22);
             transition: transform 0.18s, background 0.18s;
         }
 
@@ -327,17 +318,17 @@
             background: var(--teal);
             color: #ffffff;
             border-color: var(--line);
-            box-shadow: 0 4px 0 var(--line);
+            box-shadow: 0 2px 0 var(--line);
         }
 
         #live-leaderboard-container .table-responsive {
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
             background: var(--cream) !important;
-            border: 3.5px solid var(--line);
-            border-radius: 22px !important;
-            padding: 14px !important;
-            box-shadow: 0 9px 0 -1px var(--paper), 0 9px 0 2px var(--line) !important;
+            border: 3px solid var(--line);
+            border-radius: 18px !important;
+            padding: 10px !important;
+            box-shadow: 0 6px 0 -1px var(--paper), 0 6px 0 2px var(--line) !important;
         }
 
         #live-leaderboard-container .leaderboard-table {
@@ -358,20 +349,20 @@
             background: var(--line) !important;
             color: var(--cream) !important;
             font-family: "Open Sans", sans-serif;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
-            letter-spacing: 0.13em;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            padding: 14px 12px;
+            padding: 11px 10px;
             border-bottom: 3px solid var(--line);
         }
 
         #live-leaderboard-container .leaderboard-table tbody td {
-            padding: 13px 12px;
+            padding: 10px 10px;
             border-color: rgba(16, 57, 82, 0.14);
             color: var(--ink);
             font-weight: 600;
-            font-size: 14.5px;
+            font-size: 14px;
         }
 
         #live-leaderboard-container .leaderboard-table tbody tr {
@@ -432,51 +423,56 @@
             }
 
             .live-inner {
-                padding: 18px 14px 8px;
+                padding: 12px 12px 6px;
+            }
+
+            .story-header {
+                gap: 8px;
+                margin-bottom: 10px;
             }
 
             .story-brand {
-                gap: 12px;
+                gap: 10px;
             }
 
             .story-brand-logo {
-                padding: 6px 10px;
-                border-radius: 14px;
+                padding: 4px 8px;
+                border-radius: 10px;
             }
 
             .story-brand-logo img {
-                height: 34px;
-            }
-
-            .story-subtitle {
-                font-size: 10.5px;
-                letter-spacing: 0.08em;
+                height: 26px;
             }
 
             .live-status-pill,
             .story-pill {
-                padding: 9px 15px 8px;
-                font-size: 11.5px;
+                padding: 6px 12px 5px;
+                font-size: 10.5px;
             }
 
             #live-leaderboard-container .nav-tabs .nav-link {
-                font-size: 13px;
-                padding: 10px 18px 8px !important;
+                font-size: 12px;
+                padding: 6px 14px 5px !important;
+            }
+
+            #live-leaderboard-container .nav-pills .nav-link {
+                font-size: 10px;
+                padding: 4px 10px !important;
             }
 
             #live-leaderboard-container .table-responsive {
-                padding: 8px !important;
-                border-radius: 16px !important;
+                padding: 7px !important;
+                border-radius: 14px !important;
             }
 
             #live-leaderboard-container .leaderboard-table thead th {
-                font-size: 11px;
-                padding: 10px 8px;
+                font-size: 10.5px;
+                padding: 9px 8px;
             }
 
             #live-leaderboard-container .leaderboard-table tbody td {
-                font-size: 13px;
-                padding: 10px 8px;
+                font-size: 12.5px;
+                padding: 9px 8px;
             }
         }
     </style>
@@ -504,7 +500,6 @@
                     <div>
                         <div class="story-eyebrow">{{ \App\Models\Setting::get('site_name', "SNEC TALENTS' MEET • EDITION 03") }}</div>
                         <h1 class="story-title">Live Leaderboard</h1>
-                        <div class="story-subtitle">Real-time standings across institutions, streams &amp; sections</div>
                     </div>
                 </div>
 

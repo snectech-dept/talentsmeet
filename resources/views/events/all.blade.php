@@ -1,35 +1,32 @@
 @extends('layouts.master')
 
-@section('title', 'All Events - Talents Meet 2025')
+@section('title', "All Events - SNEC Talents' Meet 2026")
 
 @section('content')
-<section class="section" style="padding: 150px 0;">
-    <div class="container">
-        <div class="section-title" data-aos="fade-up">
-            <h2>All Events</h2>
-            <p>List of all events with their section, mode, and category.</p>
-        </div>
+<div class="container">
+    <div class="story-page-head">
+        <div class="story-eyebrow">Competition Schedule &amp; Categories</div>
+        <h1 class="story-heading">All Events</h1>
+        <p class="story-lead">Explore every stage and non-stage competition with its category and section.</p>
+    </div>
 
-        <div class="table-responsive" data-aos="fade-up">
-            <table class="table table-bordered table-hover">
-                <thead class="table-light">
-                    <tr>
-                        <th>#</th>
-                        <th>Name</th>
-                        <th>Category</th>
-                        <th>Section</th>
-                        <th>Mode</th>
-                        
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($events as $event)
+    <div class="story-table-wrap">
+        <table class="table table-hover align-middle text-center story-table">
+            <thead>
+                <tr>
+                    <th style="width: 7%;">#</th>
+                    <th class="text-start ps-3">Event Name</th>
+                    <th>Category</th>
+                    <th>Section</th>
+                    <th>Mode</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($events as $event)
                     <tr>
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $event->name }}</td>
-                        <td>
-                            {{ $event->pointsCategory?->point_category ?? '—' }}
-                        </td>
+                        <td class="text-start ps-3 fw-bold">{{ $event->name }}</td>
+                        <td>{{ $event->pointsCategory?->point_category ?? '—' }}</td>
                         <td>
                             @if($event->categories->count())
                                 {{ $event->categories->pluck('name')->join(', ') }}
@@ -37,13 +34,30 @@
                                 —
                             @endif
                         </td>
-                        <td>{{ $event->event_mode ?? 'N/A' }}</td>
-                        
+                        <td>
+                            @if($event->event_mode)
+                                <span class="story-badge">{{ ucfirst($event->event_mode) }}</span>
+                            @else
+                                <span class="text-muted">N/A</span>
+                            @endif
+                        </td>
                     </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
+                @empty
+                    <tr>
+                        <td colspan="5" class="text-muted py-4">No events available yet.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
     </div>
-</section>
+
+    <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+        <a href="{{ route('home') }}" class="story-pill story-pill-cream">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+        <a href="{{ route('leaderboard.full') }}" class="story-pill">
+            <i class="fas fa-trophy"></i> Leaderboard
+        </a>
+    </div>
+</div>
 @endsection

@@ -4,7 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <title>Saltwake — Tales of the Open Sea</title>
+    <title>{{ $settings['site_name'] ?? "SNEC Talents' Meet • Edition 03" }}</title>
+    <link rel="icon" type="image/png"
+        href="{{ !empty($settings['favicon']) ? asset('storage/' . $settings['favicon']) : asset('assets/images/1-01.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -1576,40 +1578,38 @@
             </filter>
         </defs>
     </svg>
+    @php
+        $siteLogoUrl = !empty($settings['logo']) ? asset('storage/' . $settings['logo']) : asset('assets/images/1-01.png');
+    @endphp
     <div id="arrival" role="status">
-        <img class="loading-logo" src="snec_logo.png" alt="SNEC Talents' Meet Edition 03" fetchpriority="high"
+        <img class="loading-logo" src="{{ $siteLogoUrl }}" alt="SNEC Talents' Meet Edition 03" fetchpriority="high"
             onerror="this.hidden=true;this.nextElementSibling.hidden=false">
         <span hidden>SNEC Talents’ Meet · Edition 03</span>
         <strong>SPEAK GOOD</strong>Loading the scene…
         <progress aria-label="Loading artwork"></progress>
     </div>
     <main class="frame" id="frame">
-        <div class="logo" id="logo">
-            <img src="snec_logo.png" alt="SNEC Talents' Meet Edition 03">
-        </div>
+        <a href="{{ route('home') }}" class="logo" id="logo" aria-label="Home">
+            <img src="{{ $siteLogoUrl }}" alt="SNEC Talents' Meet Edition 03">
+        </a>
 
         <nav>
-            <a href="#" data-go="0">Voyages<svg viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6"
-                    stroke-linecap="round">
+            <a href="{{ route('events.all') }}">Events<svg viewBox="0 0 26 30" fill="none" stroke="currentColor"
+                    stroke-width="2.6" stroke-linecap="round">
                     <circle cx="13" cy="4.5" r="2.8" />
                     <path d="m1 21 1.500-2.500L5 20.500M25 21l-1.500-2.500-2.500 2" />
                 </svg></a>
-            <a href="#" data-go="2">Wisdom<svg viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6"
-                    stroke-linecap="round">
+            <a href="{{ route('leaderboard.full') }}">Leaderboard<svg viewBox="0 0 26 30" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
                     <path d="M5 10c4-4 8-3 8 3 0-6 4-7 8-3M13 13c0 7 4 10 8 10M13 13c0 7-4 10-8 10" />
                 </svg></a>
-            <a href="#" data-go="1">Crew<svg viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6"
-                    stroke-linecap="round">
+            <a href="{{ route('gallery') }}">Gallery<svg viewBox="0 0 26 30" fill="none" stroke="currentColor"
+                    stroke-width="2.6" stroke-linecap="round">
                     <circle cx="13" cy="4.5" r="2.8" />
                     <path d="m1 21 1.500-2.500L5 20.500M25 21l-1.500-2.500-2.500 2" />
                 </svg></a>
-            <a href="#" data-go="4">Map<svg viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6"
-                    stroke-linecap="round">
-                    <circle cx="13" cy="4.5" r="2.8" />
-                    <path d="m1 21 1.500-2.500L5 20.500M25 21l-1.500-2.500-2.500 2" />
-                </svg></a>
-            <a href="#">Contact<svg viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6"
-                    stroke-linecap="round">
+            <a href="{{ auth()->check() ? route('dashboard') : route('login') }}">{{ auth()->check() ? 'Dashboard' : 'Login' }}<svg
+                    viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
                     <circle cx="13" cy="4.5" r="2.8" />
                     <path d="m1 21 1.500-2.500L5 20.500M25 21l-1.500-2.500-2.500 2" />
                 </svg></a>
@@ -1621,12 +1621,11 @@
         </button>
 
         <div class="mob-nav" id="mobNav" aria-label="Mobile navigation">
-            <a href="#" data-go="0">Voyages</a>
-            <a href="#" data-go="1">Crew</a>
-            <a href="#" data-go="2">Wisdom</a>
-            <a href="#" data-go="3">Stats</a>
-            <a href="#" data-go="4">Map</a>
-            <a href="#">Contact</a>
+            <a href="{{ route('events.all') }}">Events</a>
+            <a href="{{ route('leaderboard.full') }}">Leaderboard</a>
+            <a href="{{ route('gallery') }}">Gallery</a>
+            <a
+                href="{{ auth()->check() ? route('dashboard') : route('login') }}">{{ auth()->check() ? 'Dashboard' : 'Login' }}</a>
         </div>
 
         <div id="scene">
@@ -1901,7 +1900,7 @@
                         </g>
                         <text class="num" y="66">01</text>
                         <text class="name" y="92">Think Before<tspan x="0" dy="24" font-weight="400">You Speak</tspan>
-                            </text>
+                        </text>
                     </g>
                     <g class="map-node" tabindex="0" role="button" aria-pressed="false" aria-label="02 Speak the Truth">
                         <circle r="53" stroke="none" fill="transparent" />
@@ -2059,7 +2058,6 @@
             const pagerBtns = [...document.querySelectorAll('#pager button')];
             const navToggle = document.getElementById('navToggle');
             const mobNav = document.getElementById('mobNav');
-            const mobLinks = [...mobNav.querySelectorAll('a[data-go]')];
             const rockEls = ['rock1', 'rock2', 'rock3'].map(id => document.getElementById(id));
             const shade = document.getElementById('shade');
             const curEl = document.getElementById('cur');
@@ -2072,6 +2070,45 @@
 
             // Apply static backgrounds
             shipEl.style.backgroundImage = `url("${SHIP}")`;
+            // Separate the cloth from the original 1254px ship, following the rigging.
+            const shipArt = new Image();
+            let flutter = null;
+            shipArt.onload = () => {
+                const layer = (w, h) => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.style.cssText = 'position:absolute;left:0;top:0;width:' +
+                        (100 * w / 1254) + '%;height:' + (100 * h / 1254) + '%';
+                    return canvas.getContext('2d');
+                };
+                const hull = layer(1254, 1254);
+                const cloth = layer(694, 400);
+                const wave = layer(694, 400);
+                const outline = new Path2D('M40 40 H675 L694 76 L692 300 L689 368 L683 373 L635 357 L570 326 L550 318 L520 319 L450 308 H40 Z');
+                hull.drawImage(shipArt, 0, 0);
+                hull.clip(outline);
+                hull.clearRect(0, 0, 694, 400);
+                cloth.clip(outline);
+                cloth.drawImage(shipArt, 0, 0);
+
+                // Two travelling waves grow towards the loose green tip.
+                flutter = t => {
+                    const phase = 7.6 * t + .38 * Math.sin(1.9 * t);
+                    const lift = 16 + 3 * Math.sin(2.3 * t);
+                    wave.clearRect(0, 0, 694, 400);
+                    for (let x = 48; x < 694; x += 2) {
+                        const u = Math.min(1, (694 - x) / 620);
+                        const dy = u * (lift * Math.sin(phase - 8.7 * u) +
+                            4 * u * Math.sin(1.71 * phase - 15 * u));
+                        wave.drawImage(cloth.canvas, x, 30, 2, 350, x, 30 + dy, 2, 350);
+                    }
+                };
+                hull.canvas.hidden = wave.canvas.hidden = true;
+                shipEl.append(hull.canvas, wave.canvas);
+            };
+            shipArt.src = SHIP;
+
             for (const [id, [url, x, y, w, h]] of Object.entries(BOX)) {
                 const el = sprEls[id];
                 el.style.backgroundImage = `url("${url}")`;
@@ -2308,7 +2345,7 @@
                 if (trigger) {
                     go(Number(trigger.dataset.go), performance.now());
                     setMobNav(false);
-                } else if (!e.target.closest('#mobNav, #navToggle')) {
+                } else if (e.target.closest('#mobNav a') || !e.target.closest('#mobNav, #navToggle')) {
                     setMobNav(false);
                 }
             });
@@ -2405,7 +2442,6 @@
                 p = mix(pFrom, pTo, io(k));
                 const activePage = Math.round(p);
                 pagerBtns.forEach((b, i) => b.classList.toggle('on', i === activePage));
-                mobLinks.forEach(a => a.classList.toggle('on', Number(a.dataset.go) === activePage));
 
                 const t = reduced ? 0 : (now - t0) / 1000;
                 const p1 = clamp(p, 0, 1);
@@ -2419,6 +2455,14 @@
                 beach.style.transform = 'translateY(' + mix(L.h + DY + 150, L.wave.y1 + (portrait ? 198 : 178) + 3 * Math.sin(t * 1.25), landfall) + 'px)';
 
                 // Ship
+                if (flutter) {
+                    const moving = !reduced && p2 < .45;
+                    if (moving) flutter(t);
+                    if (shipEl.firstElementChild.hidden === moving) {
+                        shipEl.style.backgroundImage = moving ? 'none' : `url("${SHIP}")`;
+                        for (const part of shipEl.children) part.hidden = !moving;
+                    }
+                }
                 const c = L.ship;
                 const sp = seg(p1, .02, .9);
                 const sx = mix(c.x0, c.x1, io(sp));

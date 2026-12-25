@@ -1,61 +1,34 @@
 @php
-    // Footer usually shown, but keep ability to hide via contact/sections
-    $footerText = $settings['footer_text'] ?? 'Talents Meet 2025';
+    $footerText = $settings['footer_text'] ?? \App\Models\Setting::get('footer_text', "SNEC Talents' Meet • Edition 03");
 @endphp
 
-<!-- Footer -->
-<footer>
-    <div class="container">
-        <div class="footer-content">
-            <div class="footer-column" data-aos="fade-up" data-aos-delay="100">
-                <h3>{{ $footerText }}</h3>
-                <p>Where Creativity Meets Opportunity - A Platform for Young Talents to Shine</p>
-                <div class="social-links">
-                    @if(!empty($settings['facebook']))
-                        <a href="{{ $settings['facebook'] }}" target="_blank" class="text-white mx-2"><i class="fab fa-facebook"></i></a>
-                    @endif
-                    @if(!empty($settings['twitter']))
-                        <a href="{{ $settings['twitter'] }}" target="_blank" class="text-white mx-2"><i class="fab fa-youtube"></i></a>
-                    @endif
-                    @if(!empty($settings['instagram']))
-                        <a href="{{ $settings['instagram'] }}" target="_blank" class="text-white mx-2"><i class="fab fa-instagram"></i></a>
-                    @endif
-                    @if(empty($settings['facebook']) && empty($settings['twitter']) && empty($settings['instagram']))
-                        {{-- placeholders --}}
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                    @endif
-                </div>
-            </div>
+<footer class="story-footer">
+    <div class="beach-footer-wave" aria-hidden="true">
+        <svg viewBox="0 0 1600 90" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="storyWetSand" x2="0" y2="1">
+                    <stop stop-color="#f7ce88" />
+                    <stop offset="0.7" stop-color="#ffe6ab" />
+                </linearGradient>
+                <path id="storyTideline"
+                    d="M-10 38 Q120 14 260 40 T540 35 T840 34 T1120 29 T1400 42 Q1510 56 1610 26 V95 H-10Z" />
+            </defs>
+            <use href="#storyTideline" fill="#57d6d5" transform="translate(0 -12)" opacity="0.75" />
+            <use href="#storyTideline" fill="url(#storyWetSand)" stroke="#fffdf1" stroke-width="6" />
+        </svg>
+    </div>
 
-            <div class="footer-column" data-aos="fade-up" data-aos-delay="300">
-                <h3>Contact</h3>
-                <div class="contact-details">
-                    <div>
-                        <i class="fas fa-phone-alt"></i>
-                        <a href="tel:{{ $settings['contact_phone'] ?? '+91 9876543210' }}">{{ $settings['contact_phone'] ?? '+91 9876543210' }}</a>
-                    </div>
-                    <div>
-                        <i class="fas fa-envelope"></i>
-                        <a href="mailto:{{ $settings['contact_email'] ?? 'info@talentsmeet.com' }}">{{ $settings['contact_email'] ?? 'info@talentsmeet.com' }}</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-column" data-aos="fade-up" data-aos-delay="200">
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a href="{{ route('events.all') }}">Events</a></li>
-                    <li><a href="{{ route('gallery') }}">Gallery</a></li>
-                    <li><a href="{{ route('videos') }}">Videos</a></li>
-                    <li><a href="{{ route('leaderboard.full') }}">Leaderboard</a></li>
-                </ul>
-            </div>
+    <div class="story-footer-bar">
+        <div class="story-footer-links">
+            <a href="{{ route('home') }}">Home</a>
+            <a href="{{ route('events.all') }}">Events</a>
+            <a href="{{ route('leaderboard.live') }}">Live Leaderboard</a>
+            <a href="{{ route('leaderboard.full') }}">Full Leaderboard</a>
+            <a href="{{ route('gallery') }}">Gallery</a>
+            <a href="{{ route('videos') }}">Videos</a>
         </div>
-
-        <div class="copyright">
-            <p>&copy; {{ date('Y') }} {{ $footerText }}. All Rights Reserved.</p>
+        <div class="story-footer-copy">
+            &copy; {{ date('Y') }} {{ $footerText }}
         </div>
     </div>
 </footer>

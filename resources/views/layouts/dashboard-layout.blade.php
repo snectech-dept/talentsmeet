@@ -22,9 +22,18 @@
     <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css"
         rel="stylesheet" />
 
+    @if(Auth::check() && in_array(Auth::user()->role, ['student', 'institution']))
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&family=Sorts+Mill+Goudy&family=Josefin+Sans:wght@600;700&family=Open+Sans:wght@600;700&display=swap"
+            rel="stylesheet">
+        <link href="{{ asset('assets/css/dashboard-storybook.css') }}" rel="stylesheet">
+    @endif
+
 </head>
 
-<body>
+<body class="{{ Auth::check() && in_array(Auth::user()->role, ['student', 'institution']) ? 'story-portal' : '' }}">
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
     <!-- Sidebar -->
